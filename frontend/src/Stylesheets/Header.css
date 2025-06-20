@@ -1,0 +1,67 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 8vh;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  margin-bottom: 5px;
+  width: 100%;
+}
+
+
+.greeting h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  margin-left: 20px;
+}
+
+.profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.profile img {
+  border-radius: 50%;
+}
+
+.add-widget-btn {
+  background-color: #6c63ff;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 12px;
+  margin-right: 20px;
+}
+
+
+@media (max-width: 768px) {
+  .greeting {
+    display: none;
+  }
+
+  .header {
+    height: 5vh;
+    padding: 8px 0px;
+    gap: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .profile-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .profile {
+    display: none;
+  }
+  
+}

@@ -1,0 +1,113 @@
+.sidepanel {
+  width: 220px;
+  background: #fff;
+  padding-bottom: 20px;
+  padding-left: 20px;
+  padding-right: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  object-fit: cover;
+}
+
+.logo img {
+  height: 100px;
+  width: 200px;
+  align-self: center;
+}
+
+.nav-links {
+  list-style: none;
+  padding: 0;
+}
+
+.nav-links li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 6px;
+  font-size: 17px;
+  margin-bottom: 10px;
+  color: #333;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.active-link {
+  background-color: #6c63ff;
+  color: white;
+}
+
+.active-link .link-text {
+  color: white;
+}
+
+.active-link svg {
+  color: white;
+}
+
+.bottom-links {
+  margin-top: auto;
+}
+
+
+/* Hide sidebar on mobile by default */
+@media (max-width: 768px) {
+  .sidepanel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    transform: translateX(-100%);
+  }
+
+  .sidepanel.open {
+    transform: translateX(0);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    object-fit: cover;
+  }
+
+  .logo img {
+    margin-top: 50px;
+    height: 80px;
+    width: 180px;
+    align-self: center;
+  }
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  z-index: 1000;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: block;
+  }
+}
+
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  z-index: 998;
+}
