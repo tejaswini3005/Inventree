@@ -1,0 +1,99 @@
+/* Container */
+.add-product-form-container {
+  background-color: #fff;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  max-width: 700px;
+  width: 100%;
+  margin: 40px auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Heading */
+.add-product-form-container h2 {
+  margin-bottom: 24px;
+  font-size: 1.8rem;
+  color: #333;
+  text-align: center;
+  width: 100%;
+}
+
+/* Form layout */
+.add-product-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Input & Select fields */
+.add-product-form input,
+.add-product-form select {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.add-product-form input:focus,
+.add-product-form select:focus {
+  border-color: #6c63ff;
+  outline: none;
+}
+
+/* Category choice radio buttons */
+.category-choice {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #444;
+}
+
+/* Label wrapping for category radios */
+.category-choice label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Submit Button */
+.submit-btn {
+  background-color: #6c63ff;
+  color: white;
+  padding: 12px 24px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: block;
+  width: 100%;
+  max-width: 200px;
+  margin: 20px auto 0;
+}
+
+.submit-btn:hover {
+  background-color: #584cf5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .add-product-form-container {
+    padding: 24px;
+    max-width: 90%;
+  }
+
+  .submit-btn {
+    width: 100%;
+    max-width: none;
+  }
+}

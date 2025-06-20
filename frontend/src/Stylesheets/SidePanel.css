@@ -44,8 +44,14 @@
   color: white;
 }
 
+.link-text {
+  text-decoration: none;
+  color: black;
+} 
+
 .active-link .link-text {
   color: white;
+  text-decoration: none;
 }
 
 .active-link svg {
