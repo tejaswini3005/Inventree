@@ -74,29 +74,32 @@ const CategoriesPanel = () => {
 
   const addProduct = () => {
     navigate("/admin/add");
-  }
-
+  };
 
   return (
-    <div className="categories-panel">
-      <div className="categories-header">
-        <h2>Product Categories</h2>
-        <button className="add-btn" onClick={addProduct}>Add Product</button>
-      </div>
-
-      <div className="dropdown-container">
-        <label htmlFor="category-select">Filter by category:</label>
-        <select
-          id="category-select"
-          value={selectedCategory}
-          onChange={(e) => setSelectedCategory(e.target.value)}
-        >
-          {mockCategories.map((cat) => (
-            <option key={cat} value={cat}>
-              {cat}
-            </option>
-          ))}
-        </select>
+    <div className="dashboard-content admin-categories-content">
+      <div className="categories-header-bar">
+        <div className="categories-header-left">
+          <h2>Product Categories</h2>
+          <p className="sub-text">Manage products and filter by categories</p>
+        </div>
+        <div className="categories-header-actions">
+          <label htmlFor="category-select">Filter by:</label>
+          <select
+            id="category-select"
+            value={selectedCategory}
+            onChange={(e) => setSelectedCategory(e.target.value)}
+          >
+            {mockCategories.map((cat) => (
+              <option key={cat} value={cat}>
+                {cat}
+              </option>
+            ))}
+          </select>
+          <button className="add-product-btn" onClick={addProduct}>
+            + Add Product
+          </button>
+        </div>
       </div>
 
       <div className="product-grid">

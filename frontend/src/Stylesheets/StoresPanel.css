@@ -1,98 +1,111 @@
-.categories-panel {
-    padding: 20px;
+/* Sidebar Base */
+.sidepanel {
+  width: 220px;
+  background: #ffffff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+  z-index: 999;
 }
 
-.categories-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
+.logo {
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
 }
 
-.categories-header h2 {
-    font-size: 1.8rem;
+.logo img {
+  height: 100px;
+  width: 180px;
+  object-fit: contain;
 }
 
-.add-btn {
-    background-color: #6c63ff;
-    color: white;
-    padding: 10px 16px;
-    border: none;
-    border-radius: 12px;
-    font-size: 14px;
-    cursor: pointer;
-    margin-top: 10px;
+.nav-links {
+  list-style: none;
+  padding: 0;
 }
 
-.dropdown-container {
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+.nav-links li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 10px;
+  font-size: 16px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.2s;
 }
 
-.dropdown-container label {
-    font-weight: 500;
-    font-size: 14px;
+.nav-links li:hover {
+  background-color: #f0f0ff;
 }
 
-.dropdown-container select {
-    padding: 8px 12px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    font-size: 14px;
-    background-color: white;
+.active-link {
+  background-color: #6c63ff;
+  color: white;
 }
 
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 16px;
+.link-text {
+  text-decoration: none;
+  color: inherit;
 }
 
-.product-card {
-    padding: 16px;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-    transition: transform 0.2s ease;
+.active-link .link-text {
+  color: white;
 }
 
-.product-card:hover {
-    transform: translateY(-4px);
+.active-link svg {
+  color: white;
 }
 
-.product-card h4 {
-    margin: 0 0 10px 0;
-    font-size: 1.1rem;
-    color: #333;
+/* Backdrop for mobile */
+.backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 100vw;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 998;
 }
 
-.product-card p {
-    margin: 4px 0;
-    font-size: 0.9rem;
-    color: #555;
+/* Hamburger Toggle Button (unstyled, original version) */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  position: fixed;
+  top: 15px;
+  left: 20px;
+  z-index: 1001;
+  cursor: pointer;
 }
 
 @media (max-width: 768px) {
-    .categories-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
+  .hamburger {
+    display: block;
+  }
 
-    .add-btn {
-        width: 100%;
-    }
+  .sidepanel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    transform: translateX(-100%);
+  }
 
-    .dropdown-container {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+  .sidepanel.open {
+    transform: translateX(0);
+    background-color: #fff;
+  }
 
-    .dropdown-container select {
-        width: 100%;
-    }
+  .logo img {
+    margin-top: 30px;
+    height: 80px;
+    width: 160px;
+  }
 }

@@ -1,0 +1,101 @@
+.section-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.cards-container-horizontal {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Each column */
+.log-column {
+  flex: 1;
+  min-width: 300px;
+  background: #f3f4f6;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  max-height: 500px;
+  overflow: hidden;
+}
+
+.log-column:hover {
+  transform: translateY(-4px);
+}
+
+.log-column h3 {
+  font-size: 18px;
+  margin-bottom: 14px;
+  text-align: center;
+  font-weight: 600;
+  color: #222;
+}
+
+.card-table-wrapper {
+  flex: 1;
+  overflow-y: auto;
+}
+
+/* Custom colors per column */
+.log-column.success {
+  background-color: #e6f7f1;
+  border-left: 6px solid #10b981;
+}
+
+.log-column.pending {
+  background-color: #fff9db;
+  border-left: 6px solid #fbbf24;
+}
+
+.log-column.failed {
+  background-color: #fde8e8;
+  border-left: 6px solid #ef4444;
+}
+
+/* Table styling */
+.logs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.logs-table th,
+.logs-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.logs-table th {
+  background-color: #e2e8f0;
+  font-weight: 600;
+  color: #444;
+}
+
+.logs-table tr:hover {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Scrollbar */
+.card-table-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+.card-table-wrapper::-webkit-scrollbar-thumb {
+  background: #bbb;
+  border-radius: 4px;
+}
+
+/* Responsive stacking */
+@media (max-width: 1024px) {
+  .cards-container-horizontal {
+    flex-direction: column;
+  }
+}

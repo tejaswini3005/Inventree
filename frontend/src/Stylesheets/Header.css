@@ -39,6 +39,12 @@
   border-radius: 12px;
   margin-right: 20px;
 }
+.notification-link {
+  margin-right: 16px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
 
 
 @media (max-width: 768px) {

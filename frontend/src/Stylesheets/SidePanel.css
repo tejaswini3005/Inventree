@@ -1,27 +1,37 @@
+/* SidePanel.css - Enhanced UI */
+
+/* Sidebar Styling */
 .sidepanel {
-  width: 220px;
-  background: #fff;
-  padding-bottom: 20px;
-  padding-left: 20px;
-  padding-right: 20px;
+  width: 240px;
+  background: #ffffff;
+  padding: 30px 20px;
   display: flex;
   flex-direction: column;
-  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.05);
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.05);
+  position: relative;
+  transition: transform 0.3s ease-in-out;
+  z-index: 999;
 }
 
+.sidepanel.open {
+  transform: translateX(0);
+}
+
+/* Logo Styling */
 .logo {
   margin-bottom: 2rem;
   display: flex;
+  justify-content: center;
   align-items: center;
-  object-fit: cover;
 }
 
 .logo img {
-  height: 100px;
-  width: 200px;
-  align-self: center;
+  height: 80px;
+  width: auto;
+  max-width: 180px;
 }
 
+/* Navigation Links */
 .nav-links {
   list-style: none;
   padding: 0;
@@ -30,40 +40,57 @@
 .nav-links li {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 6px;
-  font-size: 17px;
+  gap: 12px;
+  padding: 12px 14px;
+  font-size: 16px;
   margin-bottom: 10px;
   color: #333;
-  border-radius: 8px;
+  border-radius: 10px;
+  transition: background 0.3s, color 0.3s;
   cursor: pointer;
 }
 
-.active-link {
-  background-color: #6c63ff;
-  color: white;
+.nav-links li:hover {
+  background-color: #f1f1ff;
 }
 
 .link-text {
   text-decoration: none;
-  color: black;
-} 
-
-.active-link .link-text {
-  color: white;
-  text-decoration: none;
+  color: #333;
+  font-weight: 500;
 }
 
+.active-link {
+  background-color: #6c63ff;
+  color: #ffffff;
+}
+
+.active-link .link-text,
 .active-link svg {
-  color: white;
+  color: #ffffff;
 }
 
-.bottom-links {
-  margin-top: auto;
+/* Hamburger Button */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1001;
+  cursor: pointer;
+  background-color: #6c63ff;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
+.hamburger svg {
+  color: #fff;
+}
 
-/* Hide sidebar on mobile by default */
+/* Mobile Styles */
 @media (max-width: 768px) {
   .sidepanel {
     position: fixed;
@@ -71,49 +98,33 @@
     left: 0;
     height: 100vh;
     transform: translateX(-100%);
+    border-radius: 0 12px 12px 0;
   }
 
-  .sidepanel.open {
-    transform: translateX(0);
-  }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    object-fit: cover;
-  }
-
-  .logo img {
-    margin-top: 50px;
-    height: 80px;
-    width: 180px;
-    align-self: center;
-  }
-}
-
-/* Hamburger Menu */
-.hamburger {
-  display: none;
-  background: none;
-  border: none;
-  position: fixed;
-  top: 15px;
-  left: 20px;
-  z-index: 1000;
-  cursor: pointer;
-}
-
-@media (max-width: 768px) {
   .hamburger {
     display: block;
   }
+
+  .logo img {
+    height: 60px;
+    max-width: 150px;
+  }
 }
 
+/* Backdrop */
 .backdrop {
   position: fixed;
   top: 0;
   left: 0;
   height: 100vh;
   width: 100vw;
+  background-color: rgba(0, 0, 0, 0.4);
   z-index: 998;
+  backdrop-filter: blur(2px);
+}
+
+/* Transition for smooth effect */
+.sidepanel,
+.hamburger {
+  transition: all 0.3s ease-in-out;
 }
