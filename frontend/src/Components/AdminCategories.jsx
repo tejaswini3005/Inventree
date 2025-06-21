@@ -10,7 +10,7 @@ const AdminCategories = () => {
       <SidePanel active="Categories" />
       <div className="main-section">
         <Header />
-        <div className="panel-content">{/* ✅ Required wrapper */}
+        <div className="panel-content">
           <AdminCategoriesPanel />
         </div>
       </div>

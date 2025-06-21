@@ -25,7 +25,7 @@ const SidePanel = ({ active }) => {
   };
 
   return (
-    <>
+    <>  
       {/* Simple Hamburger */}
       <button className="hamburger" onClick={toggleSidebar}>
         <Menu size={28} />

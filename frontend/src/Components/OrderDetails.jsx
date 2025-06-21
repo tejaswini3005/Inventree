@@ -21,8 +21,8 @@ const OrderDetails = ({ order, onClose }) => {
           <button onClick={onClose} className="close">Close</button>
         </div>
       </div>
-    </div>
+    </div> 
   );
 };
-
+  
 export default OrderDetails;

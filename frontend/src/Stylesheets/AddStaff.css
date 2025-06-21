@@ -1,0 +1,81 @@
+.add-staff-container {
+  padding: 40px 20px;
+  background: #f9f9fb;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.form-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: #333;
+  text-align: center;
+}
+
+.add-staff-form {
+  width: 100%;
+  max-width: 600px; /* Limits the width on large screens */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #555;
+}
+
+input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.error-text {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.submit-btn {
+  padding: 12px 20px;
+  background: #5b54d4;
+  color: white;
+  border: none;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  justify-self: start;
+}
+
+.submit-btn:hover {
+  background: #4c47bd;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .add-staff-form {
+    padding: 20px;
+  }
+
+  .submit-btn {
+    width: 100%;
+    justify-self: stretch;
+  }
+}
