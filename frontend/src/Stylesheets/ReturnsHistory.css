@@ -1,0 +1,117 @@
+.returns-history-container {
+  padding: 30px 40px;
+  background: linear-gradient(135deg, #f7f9fc, #eef2f5);
+  flex: 1;
+  overflow-y: auto;
+  animation: fadeInSlide 0.5s ease-in-out;
+  border-radius: 8px;
+}
+
+.returns-history-container h2 {
+  font-size: 26px;
+  color: #3d3d5c;
+  margin-bottom: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.return-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.return-history-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  border-left: 6px solid #ccc;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.4s ease-in-out;
+}
+
+.return-history-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+.return-history-card.approved {
+  border-color: #2ecc71;
+}
+.return-history-card.rejected {
+  border-color: #e74c3c;
+}
+.return-history-card.pending {
+  border-color: #f39c12;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.request-id {
+  font-size: 14px;
+  color: #888;
+  font-weight: 500;
+}
+
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: white;
+  animation: pulse 2s infinite;
+}
+
+.status-badge.approved {
+  background-color: #2ecc71;
+}
+
+.status-badge.rejected {
+  background-color: #e74c3c;
+}
+
+.status-badge.pending {
+  background-color: #f39c12;
+  color: #fff;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}

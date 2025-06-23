@@ -1,0 +1,128 @@
+/* src/Stylesheets/storeManagerRegister.css */
+
+.manager-register-container {
+  height: 100vh;
+  background: linear-gradient(to right, #6c63ff, #a594f9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.register-card {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  width: 100%;
+  max-width: 420px;
+  animation: fadeInSlide 0.6s ease-in-out;
+  text-align: center;
+}
+
+.logo-wrapper img {
+  height: 60px;
+  margin-bottom: 20px;
+}
+
+.register-card h2 {
+  margin-bottom: 8px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 24px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.form-group {
+  position: relative;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  background-color: #f9f9f9;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  border-color: #6c63ff;
+  outline: none;
+  box-shadow: 0 0 6px rgba(108, 99, 255, 0.3);
+}
+
+input.error {
+  border-color: #e63946;
+  background-color: #fff0f0;
+}
+
+.error-msg {
+  font-size: 13px;
+  color: #e63946;
+  margin-top: 5px;
+  display: block;
+}
+
+button {
+  padding: 12px;
+  background-color: #6c63ff;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #5148d1;
+}
+
+.bottom-text {
+  font-size: 14px;
+  color: #444;
+  margin-top: 18px;
+}
+
+.bottom-text .link {
+  font-weight: bold;
+  color: #6c63ff;
+  text-decoration: none;
+}
+
+.bottom-text .link:hover {
+  text-decoration: underline;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .register-card {
+    padding: 30px 20px;
+    width: 90%;
+  }
+}

@@ -1,0 +1,123 @@
+.return-requests-container {
+  padding: 30px 40px;
+  background: linear-gradient(135deg, #eef2f5, #f7f9fc);
+  flex: 1;
+  overflow-y: auto;
+  animation: fadeInSlide 0.5s ease-in-out;
+  border-radius: 8px;
+}
+
+.return-requests-container h2 {
+  font-size: 26px;
+  color: #3d3d5c;
+  margin-bottom: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.return-request-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.return-request-form input {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  width: 210px;
+  transition: border-color 0.3s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  background: #fff;
+}
+
+.return-request-form input:focus {
+  outline: none;
+  border-color: #5b54d4;
+}
+
+.return-request-form button {
+  background: linear-gradient(to right, #5b54d4, #6a5acd);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(91, 84, 212, 0.3);
+  transition: all 0.3s ease;
+}
+
+.return-request-form button:hover {
+  background: linear-gradient(to right, #4c47bd, #5b54d4);
+  transform: scale(1.03);
+}
+
+.submitted-requests {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.submitted-request-card {
+  background: white;
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  border-left: 5px solid #6a5acd;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.4s ease-in-out;
+}
+
+.submitted-request-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.status-badge {
+  background-color: #ffeaa7;
+  color: #6c5ce7;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.request-id {
+  font-size: 13px;
+  font-weight: 500;
+  color: #999;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}

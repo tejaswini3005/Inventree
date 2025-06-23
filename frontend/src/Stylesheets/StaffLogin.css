@@ -1,0 +1,149 @@
+/* src/Stylesheets/staffLogin.css */
+
+.staff-login-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, #6c63ff, #a29bfe);
+  padding: 20px;
+}
+
+.login-card {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  animation: fadeInSlide 0.5s ease-in-out;
+  text-align: center;
+}
+
+.logo-wrapper img {
+  height: 60px;
+  margin-bottom: 20px;
+}
+
+.login-card h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 24px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: left;
+}
+
+.form-group {
+  position: relative;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+}
+
+input:focus {
+  border-color: #6c63ff;
+  outline: none;
+  box-shadow: 0 0 6px rgba(108, 99, 255, 0.3);
+}
+
+input.error {
+  border-color: #e63946;
+  background-color: #fff0f0;
+}
+
+.error-msg {
+  font-size: 13px;
+  color: #e63946;
+  margin-top: 5px;
+  display: block;
+}
+
+.password-group .toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #6c63ff;
+}
+
+.actions-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.link {
+  font-size: 13px;
+  color: #6c63ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+button {
+  padding: 12px;
+  border: none;
+  background-color: #6c63ff;
+  color: white;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #524bd1;
+}
+
+.bottom-text {
+  font-size: 14px;
+  color: #444;
+  margin-top: 18px;
+}
+
+.bottom-text .link {
+  font-weight: bold;
+  color: #6c63ff;
+}
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 20px;
+    width: 90%;
+  }
+}

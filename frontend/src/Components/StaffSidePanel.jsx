@@ -1,0 +1,77 @@
+// StaffSidePanel.jsx
+import React, { useState } from 'react';
+import '../Stylesheets/StaffSidePanel.css';
+import logo from '../assets/logo.png';
+import {
+  LayoutDashboard,
+  ClipboardList,
+  Package,
+  Boxes,
+  LogOut,
+  Menu,
+  Eye
+} from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+const StaffSidePanel = ({ active }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleSidebar = () => setIsOpen(!isOpen);
+  const handleNavClick = () => {
+    if (window.innerWidth < 768) setIsOpen(false);
+  };
+
+  return (
+    <>
+      <button className="hamburger" onClick={toggleSidebar}>
+        <Menu size={28} />
+      </button>
+
+      {isOpen && <div className="backdrop" onClick={handleNavClick}></div>}
+
+      <aside className={`sidepanel ${isOpen ? 'open' : ''}`}>
+        <div className="logo">
+          <img src={logo} alt="logo" />
+        </div>
+        <ul className="nav-links">
+          <li className={active === 'Dashboard' ? 'active-link' : ''}>
+            <LayoutDashboard />
+            <span className="link-text">
+              <Link to="/staff/dashboard" className="link-text" onClick={handleNavClick}>Dashboard</Link>
+            </span>
+          </li>
+          <li className={active === 'Assigned Tasks' ? 'active-link' : ''}>
+            <ClipboardList />
+            <span className="link-text">
+              <Link to="/staff/tasks" className="link-text" onClick={handleNavClick}>Assigned Tasks</Link>
+            </span>
+          </li>
+          <li className={active === 'Requests' ? 'active-link' : ''}>
+            <Package />
+            <span className="link-text">
+              <Link to="/staff/requests" className="link-text" onClick={handleNavClick}>Requests</Link>
+            </span>
+          </li>
+          <li className={active === 'Inventory' ? 'active-link' : ''}>
+            <Boxes />
+            <span className="link-text">
+              <Link to="/staff/inventory" className="link-text" onClick={handleNavClick}>Inventory</Link>
+            </span>
+          </li>
+          <li className={active === 'Product View' ? 'active-link' : ''}>
+            <Eye />
+            <span className="link-text">
+              <Link to="/staff/product-view" className="link-text" onClick={handleNavClick}>Product View</Link>
+            </span>
+          </li>
+          <li>
+            <LogOut />
+            <span className="link-text">Logout</span>
+          </li>
+        </ul>
+      </aside>
+    </>
+  );
+};
+
+export default StaffSidePanel;

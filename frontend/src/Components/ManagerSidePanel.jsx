@@ -10,6 +10,9 @@ import {
   RotateCcw,
   LogOut,
   Menu,
+  ClipboardList,
+  Warehouse,
+  History,
 } from 'lucide-react';
 
 import { Link } from 'react-router-dom';
@@ -20,12 +23,15 @@ const ManagerSidePanel = ({ active }) => {
   const toggleSidebar = () => setIsOpen(!isOpen);
 
   const handleNavClick = () => {
-    setTimeout(() => setIsOpen(false), 100); // auto-close menu on click
+    // Keep sidebar open on desktop view, only toggle on mobile
+    if (window.innerWidth <= 768) {
+      setTimeout(() => setIsOpen(false), 100);
+    }
   };
 
   return (
     <>
-      {/* Simple Hamburger */}
+      {/* Hamburger button for mobile */}
       <button className="hamburger" onClick={toggleSidebar}>
         <Menu size={28} />
       </button>
@@ -75,6 +81,26 @@ const ManagerSidePanel = ({ active }) => {
               <Link to="/manager/returns" className="link-text">Returns</Link>
             </span>
           </li>
+
+          <li className={active === 'Returns History' ? 'active-link' : ''}>
+            <History />
+            <span className="link-text">
+              <Link to="/manager/returnshistory" className="link-text">Returns History</Link>
+            </span>
+          </li>
+          <li className={active === 'Restock' ? 'active-link' : ''}>
+            <Warehouse />
+            <span className="link-text">
+              <Link to="/manager/request" className="link-text">Restock</Link>
+            </span>
+          </li>
+          <li className={active === 'Assign Tasks' ? 'active-link' : ''}>
+            <ClipboardList />
+            <span className="link-text">
+              <Link to="/manager/assigntask" className="link-text">Assign Tasks</Link>
+            </span>
+          </li>
+
           <li>
             <LogOut />
             <span className="link-text">Logout</span>

@@ -21,11 +21,28 @@ import StoreSalesPage from './Components/StoreSalesPage';
 import StoreOrdersPage from './Components/StoreOrdersPage';
 import PlaceOrdersPage from './Components/PlaceOrdersPage';
 
+import AssignTask from './Components/AssignTask';
+import ReturnRequests from './Components/ReturnRequests';
+import ReturnsHistory from './Components/ReturnsHistory';
+import RestockRequest from './Components/RestockRequest';
+import StaffDashboardPage from './Components/StaffDashboardPage';
+import StaffItems from './Components/StaffItems';
+import ProductView from './Components/ProductView';
+import StaffRequests from './Components/StaffRequests';
+import StaffAssignTask from './Components/StaffAssignTask';
+import RoleSelection from './Components/RoleSelection';
+import AdminLogin from './Components/AdminLogin';
+import StoreManagerRegister from './Components/StoreManagerRegister';
+import StoreManagerLogin from './Components/StoreManagerLogin';
+import StaffRegister from './Components/StaffRegister';
+import StaffLogin from './Components/StaffLogin';
+
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path='/' element={<AdminDashboard />} />
+        <Route path='/admin/dashboard' element={<AdminDashboard />} />
+        <Route path='/' element={<RoleSelection />} />
         <Route path='/admin/categories' element={<AdminCategories />} />
         <Route path='/admin/add' element={<AddProductPage />} />
         <Route path='/admin/stores' element={<StoresPage />} />
@@ -38,20 +55,35 @@ function App() {
         <Route path='/admin/restock' element={<AdminRestock />} />
         <Route path="/logs" element={<Logs />} />
         <Route path="/notifications" element={<Notifications />} />
+        <Route path='/admin/login' element={<AdminLogin />} />
 
 
         {/* Store Manager pages. */}
-        <Route path='/manager' element={<StoreManagerPage/>}/>
-        <Route path='/manager/staff' element={<ManageStaffPage/>}/>
-        <Route path='/manager/addstaff' element={<AddStaffPage/>}/>
-        <Route path='/manager/products' element={<StoreProductsPage/>}/>
-        <Route path='/manager/sales' element={<StoreSalesPage/>}/>
-        <Route path='/manager/orders' element={<StoreOrdersPage/>}/>
-        <Route path='/manager/placeorder' element={<PlaceOrdersPage/>}/>
-        
+        <Route path="/manager/register" element={<StoreManagerRegister />} />
+        <Route path="/manager/login" element={<StoreManagerLogin />} />
+        <Route path='/manager' element={<StoreManagerPage />} />
+        <Route path='/manager/staff' element={<ManageStaffPage />} />
+        <Route path='/manager/addstaff' element={<AddStaffPage />} />
+        <Route path='/manager/products' element={<StoreProductsPage />} />
+        <Route path='/manager/sales' element={<StoreSalesPage />} />
+        <Route path='/manager/orders' element={<StoreOrdersPage />} />
+        <Route path='/manager/placeorder' element={<PlaceOrdersPage />} />
+        <Route path='/manager/assigntask' element={<AssignTask />} />
+        <Route path='/manager/returns' element={<ReturnRequests />} />
+        <Route path='/manager/returnshistory' element={<ReturnsHistory />} />
+        <Route path='/manager/request' element={<RestockRequest />} />
+
+        {/* Staff pages. */}
+        <Route path='/staff/dashboard' element={<StaffDashboardPage />} />
+        <Route path="/staff/register" element={<StaffRegister />} />
+        <Route path="/staff/login" element={<StaffLogin />} />
+        <Route path='/staff/inventory' element={<StaffItems />} />
+        <Route path='/staff/product-view' element={<ProductView />} />
+        <Route path='/staff/requests' element={<StaffRequests />} />
+        <Route path='/staff/tasks' element={<StaffAssignTask />} />
       </Routes>
     </BrowserRouter>
-  ); 
+  );
 }
 
 export default App;
