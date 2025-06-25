@@ -26,15 +26,12 @@ const SidePanel = ({ active }) => {
 
   return (
     <>  
-      {/* Simple Hamburger */}
       <button className="hamburger" onClick={toggleSidebar}>
         <Menu size={28} />
       </button>
 
-      {/* Backdrop for mobile */}
       {isOpen && <div className="backdrop" onClick={handleNavClick}></div>}
 
-      {/* Sidebar */}
       <aside className={`sidepanel ${isOpen ? 'open' : ''}`}>
         <div className="logo">
           <img src={logo} alt="logo" />

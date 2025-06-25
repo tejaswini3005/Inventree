@@ -1,6 +1,6 @@
 import React from 'react';
 import { Bell } from 'lucide-react';
-import { Link } from 'react-router-dom'; // ✅ Import Link
+import { Link } from 'react-router-dom';
 import '../Stylesheets/Header.css';
 
 const Header = () => {
@@ -15,7 +15,7 @@ const Header = () => {
         </Link>
         <div className="profile">
           <div className="details">
-            <span>Adaline Lively</span>
+            <span>Taylor Swift </span>
           </div>
         </div>
         <Link to="/logs">
