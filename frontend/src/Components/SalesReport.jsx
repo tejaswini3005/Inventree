@@ -10,7 +10,7 @@ const SalesReport = () => {
       <div className="main-section">
         <Header />
         <div className="dashboard-content">
-          {/* Summary Cards */}
+ 
           <div className="summary-cards">
             <div className="card">
               <div className="card-title">Total Sales</div>
@@ -51,7 +51,7 @@ const SalesReport = () => {
             </div>
           </div>
 
-          {/* Lower Section */}
+          
           <div className="lower-section">
             <div className="recent-transactions">
               <h3>Customer Growth</h3>
