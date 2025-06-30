@@ -22,7 +22,7 @@ const StoreSchema = new mongoose.Schema({
   },
 
   staffs: [{
-    type: mongoose.Schema.Types.ObjectId,l
+    type: mongoose.Schema.Types.ObjectId,
   }],
 
   products: [
@@ -33,7 +33,7 @@ const StoreSchema = new mongoose.Schema({
         type: String,
         enum: ["IN_STOCK", "OUT_OF_STOCK", "LOW_STOCK"],
         default: "IN_STOCK"
-      },
+      },  
       color: String,
       category: String
     }
