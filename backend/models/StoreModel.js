@@ -22,7 +22,7 @@ const StoreSchema = new mongoose.Schema({
   },
 
   staffs: [{
-    type: mongoose.Schema.Types.ObjectId,l
+    type: mongoose.Schema.Types.ObjectId,
   }],
 
   products: [

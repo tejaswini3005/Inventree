@@ -4,6 +4,8 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import connectDB from './config/db.js';
 import LoginRoutes from "./routes/LoginRoutes.js";
+import StaffRoutes from "./routes/StaffRoutes.js";
+import StoreManagerRoutes from "./routes/StoreManagerRoutes.js";
 const app = express();
 
 connectDB();
@@ -21,6 +23,7 @@ dotenv.config();
 
 app.use("/admin", LoginRoutes);
 app.use("/storemanger", StoreManagerRoutes);
+app.use("/staff",StaffRoutes);
 
 app.listen(process.env.PORT, () => {
   console.log(`Server listening`);
