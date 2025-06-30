@@ -13,16 +13,35 @@ import {
   Menu,
 } from 'lucide-react';
 
-import { Link } from 'react-router-dom';
-
+import { Link , useNavigate} from 'react-router-dom';
 const SidePanel = ({ active }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleSidebar = () => setIsOpen(!isOpen);
-
+  const navigate = useNavigate();
   const handleNavClick = () => {
     setTimeout(() => setIsOpen(false), 100); // auto-close menu on click
   };
+
+  const handleLogout = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/admin/logout", {
+        method: 'GET',
+        credentials: 'include'
+      });
+
+      if (response.ok) {
+        navigate("/")
+      }
+      else {
+        alert("logout failed");
+      }
+    }
+    catch (error) {
+      console.error("Logout error:", error);
+      alert("Network error. Try again.");
+    }
+  }
 
   return (
     <>  
@@ -81,7 +100,7 @@ const SidePanel = ({ active }) => {
           </li>
           <li>
             <LogOut />
-            <span className="link-text">Logout</span>
+            <span className="link-text" onClick={handleLogout}>Logout</span>
           </li>
         </ul>
       </aside>

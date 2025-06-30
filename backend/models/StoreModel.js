@@ -33,7 +33,7 @@ const StoreSchema = new mongoose.Schema({
         type: String,
         enum: ["IN_STOCK", "OUT_OF_STOCK", "LOW_STOCK"],
         default: "IN_STOCK"
-      },
+      },  
       color: String,
       category: String
     }

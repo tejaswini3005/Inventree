@@ -11,7 +11,7 @@ import {
   Menu,
   Eye
 } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const StaffSidePanel = ({ active }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -20,6 +20,28 @@ const StaffSidePanel = ({ active }) => {
   const handleNavClick = () => {
     if (window.innerWidth < 768) setIsOpen(false);
   };
+
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/staff/logout", {
+        method: 'GET',
+        credentials: 'include'
+      });
+
+      if (response.ok) {
+        navigate("/")
+      }
+      else {
+        alert("logout failed");
+      }
+    }
+    catch (error) {
+      console.error("Logout error:", error);
+      alert("Network error. Try again.");
+    }
+  }
 
   return (
     <>
@@ -66,7 +88,7 @@ const StaffSidePanel = ({ active }) => {
           </li>
           <li>
             <LogOut />
-            <span className="link-text">Logout</span>
+            <span className="link-text" onClick={handleLogout}>Logout</span>
           </li>
         </ul>
       </aside>

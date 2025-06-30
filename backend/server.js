@@ -22,8 +22,8 @@ app.use(cors({
 dotenv.config();
 
 app.use("/admin", LoginRoutes);
-app.use("/storemanger", StoreManagerRoutes);
-app.use("/staff",StaffRoutes);
+app.use("/storemanager", StoreManagerRoutes);
+app.use("/staff", StaffRoutes);
 
 app.listen(process.env.PORT, () => {
   console.log(`Server listening`);

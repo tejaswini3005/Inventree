@@ -15,7 +15,7 @@ import {
   History,
 } from 'lucide-react';
 
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const ManagerSidePanel = ({ active }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,6 +28,27 @@ const ManagerSidePanel = ({ active }) => {
       setTimeout(() => setIsOpen(false), 100);
     }
   };
+
+  const navigate = useNavigate();
+  const handleLogout = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/storemanager/logout", {
+        method: 'GET',
+        credentials: 'include'
+      });
+
+      if (response.ok) {
+        navigate("/")
+      }
+      else {
+        alert("logout failed");
+      }
+    }
+    catch (error) {
+      console.error("Logout error:", error);
+      alert("Network error. Try again.");
+    }
+  }
 
   return (
     <>
@@ -103,7 +124,7 @@ const ManagerSidePanel = ({ active }) => {
 
           <li>
             <LogOut />
-            <span className="link-text">Logout</span>
+            <span className="link-text" onClick={handleLogout}>Logout</span>
           </li>
         </ul>
       </aside>
