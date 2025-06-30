@@ -1,6 +1,5 @@
 import mongoose from "mongoose";
 
-
 const NotificationSchema = new mongoose.Schema({
     message : String,
     type : String,
