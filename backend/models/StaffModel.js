@@ -11,7 +11,10 @@ const StaffSchema = new  mongoose.Schema({
         description : String,
         assignedAt : Date,
         dueDate : Date
-    }]
+    }],
+    storeid : {
+        type : mongoose.Schema.Types.ObjectId
+    }
 });
 
 const StaffModel = mongoose.model("StaffModel", StaffSchema);

@@ -21,17 +21,13 @@ const StoreSchema = new mongoose.Schema({
     default: Date.now
   },
 
-  staffs: [
-    {
-      staff_id: {
-        type: mongoose.Schema.Types.ObjectId,l
-      }
-    }
-  ],
+  staffs: [{
+    type: mongoose.Schema.Types.ObjectId,l
+  }],
 
   products: [
     {
-      modelName: { type: String, required: true },
+      modelName: { type: mongoose.Schema.Types.ObjectId },
       quantity: { type: Number, required: true },
       status: {
         type: String,

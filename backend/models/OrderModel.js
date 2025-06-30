@@ -24,7 +24,7 @@ const OrderSchema = new mongoose.Schema({
 
   products: [
     {
-      modelName: { type: String, required: true },
+      modelName: { type : mongoose.Schema.Types.ObjectId },
       quantity: { type: Number, required: true },
       receivedOn: { type: Date }, 
       expectedDate: { type: Date, required: true }

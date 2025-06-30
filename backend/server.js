@@ -4,8 +4,6 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import connectDB from './config/db.js';
 import LoginRoutes from "./routes/LoginRoutes.js";
-import bcrypt from 'bcrypt';
-import AdminModel from './models/AdminModel.js';
 const app = express();
 
 connectDB();
@@ -21,9 +19,8 @@ app.use(cors({
 
 dotenv.config();
 
-
-
 app.use("/admin", LoginRoutes);
+app.use("/storemanger", StoreManagerRoutes);
 
 app.listen(process.env.PORT, () => {
   console.log(`Server listening`);

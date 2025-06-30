@@ -7,7 +7,12 @@ const StoreManagerSchema = new mongoose.Schema({
     name : String,
     PhoneNo : Number,
     email : String,
-    
+    storeid : {
+        type : mongoose.Schema.Types.ObjectId
+    },
+    staff : [{
+        type : mongoose.Schema.Types.ObjectId
+    }]
 });
 
 const StoreManagerModel = mongoose.model("StoreManagerModel", StoreManagerSchema);

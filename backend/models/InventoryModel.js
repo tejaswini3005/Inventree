@@ -8,15 +8,15 @@ const InventorySchema = new mongoose.Schema({
 
   products: [
     {
-      modelName: { type: String, required: true },
+      modelName: { type: mongoose.Schema.Types.ObjectId },
       quantity: { type: Number, required: true },
       status: {
         type: String,
         enum: ["IN_STOCK", "OUT_OF_STOCK", "LOW_STOCK"],
         default: "IN_STOCK",
-      },
-      color: { type: String },
-      category: { type: String }
+      }, 
+      color: String,
+      category: String     
     }
   ],
 
