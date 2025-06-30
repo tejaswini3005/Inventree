@@ -24,17 +24,33 @@ const AdminLogin = () => {
     setErrors({ ...errors, [e.target.name]: '' });
   };
 
-  const handleLogin = (e) => {
-    e.preventDefault();
-    if (!validate()) return;
+const handleLogin = async (e) => {
+  e.preventDefault();
+  if (!validate()) return;
 
-    // 🔐 Replace with real auth later
-    if (credentials.username === 'admin' && credentials.password === 'admin123') {
-      navigate('/admin/dashboard');
+  try {
+    const response = await fetch("http://localhost:5000/admin/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      credentials: "include", // ✅ important to allow cookies
+      body: JSON.stringify(credentials)
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      navigate("/admin/dashboard");
     } else {
-      alert('Invalid username or password!');
+      alert(data.message || "Login failed");
     }
-  };
+  } catch (error) {
+    console.error("Login error:", error);
+    alert("Something went wrong. Please try again.");
+  }
+};
+
 
   return (
     <div className="admin-login-container">

@@ -40,7 +40,7 @@ const SidePanel = ({ active }) => {
           <li className={active === 'Dashboard' ? 'active-link' : ''}>
             <LayoutDashboard />
             <span className="link-text">
-              <Link to="/" className="link-text">Dashboard</Link>
+              <Link to="/admin/dashboard" className="link-text">Dashboard</Link>
             </span>
           </li>
           <li className={active === 'Categories' ? 'active-link' : ''}>

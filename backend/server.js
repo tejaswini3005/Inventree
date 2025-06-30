@@ -21,19 +21,7 @@ app.use(cors({
 
 dotenv.config();
 
-app.get("/", async (req, res) => {
-    const username = "vaishnavi84";
-    const password = "vvs2485@";
 
-    const hashedPassword = await bcrypt.hash(password, 10);
-
-    const user = await AdminModel.create({
-        username,
-        password : hashedPassword
-    });
-
-    res.send("Done!");
-});
 
 app.use("/admin", LoginRoutes);
 
