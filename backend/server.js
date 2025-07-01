@@ -3,7 +3,7 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import connectDB from './config/db.js';
-import LoginRoutes from "./routes/LoginRoutes.js";
+import AdminRoutes from "./routes/LoginRoutes.js";
 import StaffRoutes from "./routes/StaffRoutes.js";
 import StoreManagerRoutes from "./routes/StoreManagerRoutes.js";
 const app = express();
@@ -21,7 +21,7 @@ app.use(cors({
 
 dotenv.config();
 
-app.use("/admin", LoginRoutes);
+app.use("/admin", AdminRoutes);
 app.use("/storemanager", StoreManagerRoutes);
 app.use("/staff", StaffRoutes);
 

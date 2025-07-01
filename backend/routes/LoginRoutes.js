@@ -1,7 +1,8 @@
 import express from 'express';
 import AdminModel from '../models/AdminModel.js';
 import jwt from 'jsonwebtoken';
-import bcrypt from 'bcryptjs'; // ✅ ADD THIS
+import bcrypt from 'bcryptjs'; 
+import { AdminAuth } from '../middlewares/AdminAuth.js';
 
 const router = express.Router();
 
@@ -28,14 +29,37 @@ router.post("/login", async (req, res) => {
 
     res.cookie("token", token, {
       httpOnly: true,
-      secure: false, // ✅ Use true if HTTPS in production
+      secure: false, // set true if HTTPS in production
       sameSite: 'lax',
     });
 
     return res.status(200).json({ message: "Login Successful" });
   } catch (e) {
-    console.error("Login error:", e); // ✅ Better logging
+    console.error("Login error:", e); 
     return res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+router.post("/changepassword", AdminAuth, async(req, res) => {
+  try {
+    const {oldpassword, newpassword} = req.body;
+
+    const admin = await AdminModel.findOne({username : req.admin.user});
+    const isPasswordValid = await bcrypt.compare(oldpassword, admin.password);
+    
+    if(!isPasswordValid) {
+      return res.status(401).json({message : "Please make sure your old password matches"});
+    }
+
+    const hashedPassword = await bcrypt.hash(newpassword, 10);
+    admin.password = hashedPassword;
+    await admin.save();
+
+    res.status(201).json({message : "Password changed successfully"});
+  }
+
+  catch (e) {
+    res.status(404).json({message : "Internal server error "});
   }
 });
 
