@@ -6,7 +6,7 @@ const ProductSchema = new mongoose.Schema({
     category : String,
     costPrice : Number,
     manufacturingDate : Date,
-    color : String
+    dimensions : String
 });
 
 const ProductModel = mongoose.model("ProductModel", ProductSchema);

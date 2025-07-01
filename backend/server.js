@@ -8,6 +8,9 @@ import connectDB from './config/db.js';
 import AdminRoutes from "./routes/LoginRoutes.js";
 import StaffRoutes from "./routes/StaffRoutes.js";
 import StoreManagerRoutes from "./routes/StoreManagerRoutes.js";
+
+//import ProductModel from './models/ProductModel.js';
+//import InventoryModel from './models/InventoryModel.js';
 const app = express();
 
 connectDB();
@@ -20,7 +23,6 @@ app.use(cors({
   origin: 'http://localhost:3000', 
   credentials: true, 
 }));
-
 
 
 app.use("/admin", AdminRoutes);

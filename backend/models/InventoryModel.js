@@ -15,7 +15,6 @@ const InventorySchema = new mongoose.Schema({
         enum: ["IN_STOCK", "OUT_OF_STOCK", "LOW_STOCK"],
         default: "IN_STOCK",
       }, 
-      color: String,
       category: String     
     }
   ],
