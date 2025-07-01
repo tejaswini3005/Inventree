@@ -9,7 +9,8 @@ import {
   Boxes,
   LogOut,
   Menu,
-  Eye
+  Eye,
+  KeyRound
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -84,6 +85,12 @@ const StaffSidePanel = ({ active }) => {
             <Eye />
             <span className="link-text">
               <Link to="/staff/product-view" className="link-text" onClick={handleNavClick}>Product View</Link>
+            </span>
+          </li>
+            <li className={active === 'Change Password' ? 'active-link' : ''}>
+            <KeyRound />
+            <span className="link-text">
+              <Link to="/staff/changepw" className="link-text">Change Password</Link>
             </span>
           </li>
           <li>

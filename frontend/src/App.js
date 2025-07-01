@@ -36,6 +36,9 @@ import StoreManagerRegister from './Components/StoreManagerRegister';
 import StoreManagerLogin from './Components/StoreManagerLogin';
 import StaffRegister from './Components/StaffRegister';
 import StaffLogin from './Components/StaffLogin';
+import ChangePw from './Components/ChangePw';
+import StaffChangePw from './Components/StaffChangePw';
+import ManagerChangePw from './Components/ManagerChangePw';
 
 function App() {
   return (
@@ -56,7 +59,7 @@ function App() {
         <Route path="/logs" element={<Logs />} />
         <Route path="/notifications" element={<Notifications />} />
         <Route path='/admin/login' element={<AdminLogin />} />
-
+        <Route path='/admin/changepw' element={<ChangePw />} />
 
         {/* Store Manager pages. */}
         <Route path="/manager/register" element={<StoreManagerRegister />} />
@@ -72,6 +75,7 @@ function App() {
         <Route path='/manager/returns' element={<ReturnRequests />} />
         <Route path='/manager/returnshistory' element={<ReturnsHistory />} />
         <Route path='/manager/request' element={<RestockRequest />} />
+        <Route path='/manager/changepw' element={<ManagerChangePw />} />
 
         {/* Staff pages. */}
         <Route path='/staff/dashboard' element={<StaffDashboardPage />} />
@@ -81,6 +85,7 @@ function App() {
         <Route path='/staff/product-view' element={<ProductView />} />
         <Route path='/staff/requests' element={<StaffRequests />} />
         <Route path='/staff/tasks' element={<StaffAssignTask />} />
+        <Route path='/staff/changepw' element={<StaffChangePw />} />
       </Routes>
     </BrowserRouter>
   );

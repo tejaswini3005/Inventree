@@ -11,6 +11,7 @@ import {
   RefreshCw,
   LogOut,
   Menu,
+  KeyRound,
 } from 'lucide-react';
 
 import { Link , useNavigate} from 'react-router-dom';
@@ -96,6 +97,12 @@ const SidePanel = ({ active }) => {
             <RefreshCw />
             <span className="link-text">
               <Link to="/admin/restock" className="link-text">Restocks</Link>
+            </span>
+          </li>
+            <li className={active === 'Change Password' ? 'active-link' : ''}>
+            <KeyRound />
+            <span className="link-text">
+              <Link to="/admin/changepw" className="link-text">Change Password</Link>
             </span>
           </li>
           <li>

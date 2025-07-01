@@ -13,6 +13,7 @@ import {
   ClipboardList,
   Warehouse,
   History,
+  KeyRound,
 } from 'lucide-react';
 
 import { Link, useNavigate } from 'react-router-dom';
@@ -121,7 +122,12 @@ const ManagerSidePanel = ({ active }) => {
               <Link to="/manager/assigntask" className="link-text">Assign Tasks</Link>
             </span>
           </li>
-
+          <li className={active === 'Change Password' ? 'active-link' : ''}>
+            <KeyRound />
+            <span className="link-text">
+              <Link to="/manager/changepw" className="link-text">Change Password</Link>
+            </span>
+          </li>
           <li>
             <LogOut />
             <span className="link-text" onClick={handleLogout}>Logout</span>

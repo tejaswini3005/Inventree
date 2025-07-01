@@ -1,7 +1,9 @@
+import dotenv from 'dotenv';
+dotenv.config();
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
-import dotenv from 'dotenv';
+
 import connectDB from './config/db.js';
 import AdminRoutes from "./routes/LoginRoutes.js";
 import StaffRoutes from "./routes/StaffRoutes.js";
@@ -19,7 +21,7 @@ app.use(cors({
   credentials: true, 
 }));
 
-dotenv.config();
+
 
 app.use("/admin", AdminRoutes);
 app.use("/storemanager", StoreManagerRoutes);
