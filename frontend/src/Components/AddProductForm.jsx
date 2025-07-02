@@ -1,32 +1,103 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import '../Stylesheets/AddProductForm.css';
-
-const mockCategories = ['Electronics', 'Clothing', 'Furniture', 'Appliances'];
+import { useNavigate } from 'react-router-dom';
 
 const AddProductForm = () => {
+  const [mockCategories, setCategories] = useState([]);
   const [useExistingCategory, setUseExistingCategory] = useState(true);
   const [formData, setFormData] = useState({
     category: '',
     newCategory: '',
-    name: '',
+    companyName: '',
+    modelName: '',
     quantity: '',
-    color: '',
-    price: '',
-    company: '',
-    model: '',
-    productionDate: '',
+    costPrice: '',
+    manufacturingDate: '',
+    dimensions: '',
   });
+
+  const navigate = useNavigate();
+
+  const fetchCategories = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/admin/getcategories", {
+        credentials: 'include',
+        method: 'GET',
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      const data = await response.json();
+
+      if (response.status === 401) {
+        alert("You need to login first.");
+        navigate("/");
+      }
+
+      if (response.status === 201) {
+        setCategories(data.categories);
+      }
+    } catch (e) {
+      alert("Internal server error");
+    }
+  };
+
+  useEffect(() => {
+    fetchCategories();
+  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
     const finalCategory = useExistingCategory ? formData.category : formData.newCategory;
-    console.log({ ...formData, category: finalCategory });
-    // Submit logic here
+
+    const payload = {
+      companyName: formData.companyName,
+      modelName: formData.modelName,
+      category: finalCategory,
+      costPrice: Number(formData.costPrice),
+      quantity: Number(formData.quantity),
+      manufacturingDate: formData.manufacturingDate || null,
+      dimensions: formData.dimensions || '',
+    };
+
+    try {
+      const response = await fetch("http://localhost:5000/admin/products/add-or-update", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        alert(data.message);
+        setFormData({
+          category: '',
+          newCategory: '',
+          companyName: '',
+          modelName: '',
+          quantity: '',
+          costPrice: '',
+          manufacturingDate: '',
+          dimensions: '',
+        });
+      } else {
+        alert(data.message || "Error occurred");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Server error");
+    }
   };
 
   return (
@@ -76,9 +147,18 @@ const AddProductForm = () => {
 
         <input
           type="text"
-          name="name"
-          placeholder="Product Name"
-          value={formData.name}
+          name="companyName"
+          placeholder="Company Name"
+          value={formData.companyName}
+          onChange={handleChange}
+          required
+        />
+
+        <input
+          type="text"
+          name="modelName"
+          placeholder="Model Number"
+          value={formData.modelName}
           onChange={handleChange}
           required
         />
@@ -93,41 +173,26 @@ const AddProductForm = () => {
         />
 
         <input
-          type="text"
-          name="color"
-          placeholder="Color"
-          value={formData.color}
+          type="number"
+          name="costPrice"
+          placeholder="Cost Price"
+          value={formData.costPrice}
           onChange={handleChange}
-        />
-
-        <input
-          type="text"
-          name="price"
-          placeholder="Price (e.g. $500)"
-          value={formData.price}
-          onChange={handleChange}
-        />
-
-        <input
-          type="text"
-          name="company"
-          placeholder="Company"
-          value={formData.company}
-          onChange={handleChange}
-        />
-
-        <input
-          type="text"
-          name="model"
-          placeholder="Model No."
-          value={formData.model}
-          onChange={handleChange}
+          required
         />
 
         <input
           type="date"
-          name="productionDate"
-          value={formData.productionDate}
+          name="manufacturingDate"
+          value={formData.manufacturingDate}
+          onChange={handleChange}
+        />
+
+        <input
+          type="text"
+          name="dimensions"
+          placeholder="Dimensions (optional)"
+          value={formData.dimensions}
           onChange={handleChange}
         />
 
