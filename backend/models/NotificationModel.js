@@ -19,3 +19,4 @@ const NotificationSchema = new mongoose.Schema({
 
 const NotificationModel = mongoose.model("NotificationModel", NotificationSchema);
 export default NotificationModel;
+

@@ -1,95 +1,120 @@
-/* Container for the whole form */
+/* src/Stylesheets/AddStoreForm.css */
+
 .add-store-form-container {
-    background-color: #fff;
-    padding: 32px;
-    border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    max-width: 700px;
-    width: 100%;
-    margin: 40px auto;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  background-color: #ffffff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  max-width: 720px;
+  width: 100%;
+  margin: 40px auto;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-/* Heading */
 .add-store-form-container h2 {
-    margin-bottom: 24px;
-    font-size: 1.8rem;
-    color: #333;
-    text-align: center;
-    width: 100%;
+  margin-bottom: 28px;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: #2d2e32;
+  text-align: center;
+  width: 100%;
 }
 
-/* The form itself */
 .add-store-form {
-    width: 100%;
+  width: 100%;
 }
 
-/* Each form group (label + input) */
 .form-group {
-    margin-bottom: 20px;
-    width: 100%;
+  margin-bottom: 22px;
+  width: 100%;
 }
 
-/* Label styling */
 .add-store-form label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: 500;
-    font-size: 15px;
-    color: #444;
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+  font-size: 15px;
+  color: #444;
 }
 
-/* Input field styling */
 .add-store-form input {
-    width: 100%;
-    padding: 12px 16px;
-    font-size: 15px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    background-color: #f9f9f9;
-    transition: border-color 0.2s ease;
-    box-sizing: border-box;
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 15px;
+  border: 1px solid #d1d1d1;
+  border-radius: 10px;
+  background-color: #f9f9f9;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
 }
 
-/* Focus effect */
 .add-store-form input:focus {
-    border-color: #6c63ff;
-    outline: none;
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.1);
+  outline: none;
 }
 
-/* Submit button */
+.password-toggle-group .password-input-wrapper {
+  position: relative;
+}
+
+.password-toggle-group input {
+  padding-right: 44px;
+}
+
+.toggle-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #6c63ff;
+}
+
 .submit-btn {
-    background-color: #6c63ff;
-    color: #fff;
-    padding: 12px 24px;
-    font-size: 16px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    display: block;
-    width: 100%;
-    max-width: 200px;
-    margin: 20px auto 0;
+  background: linear-gradient(to right, #6c63ff, #8576ff);
+  color: #fff;
+  padding: 12px 28px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  margin: 30px auto 0;
+  font-weight: 500;
 }
 
-/* Hover effect */
 .submit-btn:hover {
-    background-color: #584cf5;
+  background: linear-gradient(to right, #5b54e7, #7663f2);
+  transform: scale(1.02);
 }
 
-/* Responsive layout for smaller screens */
-@media (max-width: 768px) {
-    .add-store-form-container {
-        padding: 24px;
-        max-width: 90%;
-    }
+.response-msg {
+  margin-top: 24px;
+  font-size: 15px;
+  text-align: center;
+  color: #2e2e2e;
+  white-space: pre-line;
+  background-color: #f3f3ff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px dashed #c8c8ff;
+}
 
-    .submit-btn {
-        width: 100%;
-        max-width: none;
-    }
+@media (max-width: 768px) {
+  .add-store-form-container {
+    padding: 24px;
+    max-width: 92%;
+  }
+
+  .submit-btn {
+    width: 100%;
+    max-width: none;
+  }
 }

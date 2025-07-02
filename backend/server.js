@@ -8,6 +8,10 @@ import connectDB from './config/db.js';
 import AdminRoutes from "./routes/LoginRoutes.js";
 import StaffRoutes from "./routes/StaffRoutes.js";
 import StoreManagerRoutes from "./routes/StoreManagerRoutes.js";
+import AddStoreRoute from './routes/AddStore.js';
+//import StoreManagerAuthRoute from './routes/StoreManagerRoutes.js';
+
+
 
 //import ProductModel from './models/ProductModel.js';
 //import InventoryModel from './models/InventoryModel.js';
@@ -28,6 +32,9 @@ app.use(cors({
 app.use("/admin", AdminRoutes);
 app.use("/storemanager", StoreManagerRoutes);
 app.use("/staff", StaffRoutes);
+app.use('/admin', AddStoreRoute); // Merges under /admin/add-store
+ // /storemanager/login
+
 
 app.listen(process.env.PORT, () => {
   console.log(`Server listening`);

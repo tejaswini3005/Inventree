@@ -19,3 +19,4 @@ const StaffSchema = new  mongoose.Schema({
 
 const StaffModel = mongoose.model("StaffModel", StaffSchema);
 export default StaffModel;
+

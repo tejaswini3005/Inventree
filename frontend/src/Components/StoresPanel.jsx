@@ -1,104 +1,135 @@
-  import React, { useState } from 'react';
-  import '../Stylesheets/StoresPanel.css';
-  import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import '../Stylesheets/StoresPanel.css';
+import { useNavigate } from 'react-router-dom';
 
-  const mockStores = [
-    {
-      id: 1,
-      name: 'Downtown Store',
-      address: '123 Main St, City Center',
-      sales: '$12,000',
-      stocks: [
-        { name: 'Smartphone', quantity: 40 },
-        { name: 'Laptop', quantity: 25 },
-      ],
-    },
-    {
-      id: 2,
-      name: 'Suburban Store',
-      address: '456 Elm St, Suburbia',
-      sales: '$8,500',
-      stocks: [
-        { name: 'T-shirt', quantity: 150 },
-        { name: 'Sofa', quantity: 10 },
-      ],
-    },
-    {
-      id: 3,
-      name: 'Mall Kiosk',
-      address: '789 Mall Ave, Uptown',
-      sales: '$5,200',
-      stocks: [
-        { name: 'Washing Machine', quantity: 5 },
-        { name: 'Headphones', quantity: 60 },
-      ],
-    },
-  ];
+const StoresPanel = () => {
+  const [stores, setStores] = useState([]);
+  const [selectedStoreId, setSelectedStoreId] = useState('all');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const navigate = useNavigate();
 
-  const StoresPanel = () => {
-    const [selectedStoreId, setSelectedStoreId] = useState('all');
+  useEffect(() => {
+    fetchStores();
+  }, []);
 
-    const handleStoreChange = (e) => {
-      setSelectedStoreId(e.target.value);
-    };
-
-    const selectedStore = mockStores.find((store) => store.id === Number(selectedStoreId));
-
-    const navigate = useNavigate();
-
-    const addstore = () => {
-      navigate("/admin/addstore");
+  const fetchStores = async () => {
+    try {
+      const res = await axios.get('http://localhost:5000/admin/stores');
+      setStores(res.data);
+      setLoading(false);
+    } catch (err) {
+      console.error('❌ Error fetching stores:', err);
+      setError('Failed to load stores');
+      setLoading(false);
     }
-
-    return (
-      <div className="categories-panel">
-        <div className="categories-header">
-          <h2>Store Management</h2>
-          <button className="add-btn" onClick={addstore}>Add Store</button>
-        </div>
-
-        <div className="dropdown-container">
-          <label htmlFor="store-select">Select Store:</label>
-          <select id="store-select" value={selectedStoreId} onChange={handleStoreChange}>
-            <option value="all">All Stores</option>
-            {mockStores.map((store) => (
-              <option key={store.id} value={store.id}>
-                {store.name}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {selectedStoreId === 'all' ? (
-          <div className="product-grid">
-            {mockStores.map((store) => (
-              <div className="product-card" key={store.id}>
-                <h4>{store.name}</h4>
-                <p><strong>Address:</strong> {store.address}</p>
-                <p><strong>Sales:</strong> {store.sales}</p>
-                <p><strong>Total Products:</strong> {store.stocks.reduce((sum, item) => sum + item.quantity, 0)}</p>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="product-grid">
-            <div className="product-card">
-              <h4>{selectedStore.name}</h4>
-              <p><strong>Address:</strong> {selectedStore.address}</p>
-              <p><strong>Sales:</strong> {selectedStore.sales}</p>
-              <p><strong>Stock Details:</strong></p>
-              <ul style={{ paddingLeft: '20px' }}>
-                {selectedStore.stocks.map((stock, index) => (
-                  <li key={index}>
-                    {stock.name}: {stock.quantity}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        )}
-      </div>
-    );
   };
 
-  export default StoresPanel;
+  const handleStoreChange = (e) => {
+    setSelectedStoreId(e.target.value);
+  };
+
+  const handleEdit = (store) => {
+    const updatedName = prompt('New Store Name:', store.name);
+    const updatedAddress = prompt('New Address:', store.address);
+    const updatedManager = prompt('New Manager Name:', store.manager?.name || '');
+    const updatedEmail = prompt('New Email:', store.manager?.email || '');
+    const updatedPhone = prompt('New Phone:', store.manager?.PhoneNo || '');
+
+    axios
+      .put(`http://localhost:5000/admin/edit-store/${store._id}`, {
+        storeName: updatedName,
+        address: updatedAddress,
+        managerName: updatedManager,
+        email: updatedEmail,
+        phone: updatedPhone,
+      })
+      .then((res) => {
+        alert(res.data.message);
+        fetchStores();
+      })
+      .catch((err) => {
+        alert('Error updating store');
+        console.error(err);
+      });
+  };
+
+  const handleDelete = (id) => {
+    if (window.confirm('Are you sure you want to delete this store?')) {
+      axios
+        .delete(`http://localhost:5000/admin/delete-store/${id}`)
+        .then((res) => {
+          alert(res.data.message);
+          fetchStores();
+        })
+        .catch((err) => {
+          alert('Error deleting store');
+          console.error(err);
+        });
+    }
+  };
+
+  const selectedStore = stores.find((store) => store._id === selectedStoreId);
+
+  const addStore = () => {
+    navigate('/admin/addstore');
+  };
+
+  return (
+    <div className="categories-panel">
+      <div className="categories-header">
+        <h2>Store Management</h2>
+        <button className="add-btn" onClick={addStore}>Add Store</button>
+      </div>
+
+      <div className="dropdown-container">
+        <label htmlFor="store-select">Select Store:</label>
+        <select id="store-select" value={selectedStoreId} onChange={handleStoreChange}>
+          <option value="all">All Stores</option>
+          {stores.map((store) => (
+            <option key={store._id} value={store._id}>{store.name}</option>
+          ))}
+        </select>
+      </div>
+
+      {loading ? (
+        <p>Loading stores...</p>
+      ) : error ? (
+        <p className="error-msg">{error}</p>
+      ) : selectedStoreId === 'all' ? (
+        <div className="product-grid">
+          {stores.map((store) => (
+            <div className="product-card" key={store._id}>
+              <h4>{store.name}</h4>
+              <p><strong>Address:</strong> {store.address}</p>
+              <p><strong>Manager:</strong> {store.manager?.name || 'Not Assigned'}</p>
+              <p><strong>Email:</strong> {store.manager?.email || '—'}</p>
+              <p><strong>Username:</strong> {store.manager?.username || '—'}</p>
+              <div className="store-actions">
+                <button onClick={() => handleEdit(store)}>Edit</button>
+                <button onClick={() => handleDelete(store._id)}>Delete</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="product-grid">
+          <div className="product-card">
+            <h4>{selectedStore?.name}</h4>
+            <p><strong>Address:</strong> {selectedStore?.address}</p>
+            <p><strong>Manager:</strong> {selectedStore?.manager?.name || 'Not Assigned'}</p>
+            <p><strong>Email:</strong> {selectedStore?.manager?.email || '—'}</p>
+            <p><strong>Username:</strong> {selectedStore?.manager?.username || '—'}</p>
+            <div className="store-actions">
+              <button onClick={() => handleEdit(selectedStore)}>Edit</button>
+              <button onClick={() => handleDelete(selectedStore._id)}>Delete</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default StoresPanel;

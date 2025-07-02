@@ -11,3 +11,4 @@ import mongoose from "mongoose";
 
 const ProductModel = mongoose.model("ProductModel", ProductSchema);
 export default ProductModel;
+
