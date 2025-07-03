@@ -1,8 +1,8 @@
-// src/Components/StoreManagerLogin.jsx
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import '../Stylesheets/StoreManagerLogin.css';
 import logo from '../assets/logo.png';
+import axios from 'axios';
 import { Eye, EyeOff } from 'lucide-react';
 
 const StoreManagerLogin = () => {
@@ -18,11 +18,9 @@ const StoreManagerLogin = () => {
     } else if (!/\S+@\S+\.\S+/.test(credentials.email)) {
       newErrors.email = 'Invalid email';
     }
-
     if (!credentials.password.trim()) {
       newErrors.password = 'Password is required';
     }
-
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -32,19 +30,20 @@ const StoreManagerLogin = () => {
     setErrors({ ...errors, [e.target.name]: '' });
   };
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
-    // Static check — replace with real backend auth
-    if (
-      credentials.email === 'tejaswinihanwate05@gmail.com' &&
-      credentials.password === 'store123'
-    ) {
-      alert('Login successful!');
-      navigate('/manager'); // Redirect to store manager dashboard
-    } else {
-      alert('Invalid email or password.');
+    try {
+      const res = await axios.post('http://localhost:5000/storemanager/login', credentials, {
+        withCredentials: true,
+      });
+
+      alert('✅ Login successful');
+      navigate('/manager'); // or '/manager/dashboard' based on your routes
+    } catch (err) {
+      const message = err.response?.data?.message || '❌ Login failed';
+      alert(message);
     }
   };
 
@@ -78,10 +77,7 @@ const StoreManagerLogin = () => {
               onChange={handleChange}
               className={errors.password ? 'error' : ''}
             />
-            <span
-              className="toggle-password"
-              onClick={() => setShowPassword((prev) => !prev)}
-            >
+            <span className="toggle-password" onClick={() => setShowPassword((prev) => !prev)}>
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </span>
             {errors.password && <span className="error-msg">{errors.password}</span>}

@@ -10,32 +10,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
   margin-bottom: 24px;
-  gap: 12px;
 }
 
 .categories-header h2 {
   font-size: 2rem;
   color: #333;
   font-weight: 600;
-}
-
-.add-btn {
-  background-color: #6c63ff;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 10px;
-  font-size: 15px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-.add-btn:hover {
-  background-color: #574cf3;
-  transform: scale(1.03);
 }
 
 .dropdown-container {
@@ -99,6 +80,29 @@
   line-height: 1.4;
 }
 
+.store-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.store-actions button {
+  background-color: #6c63ff;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.store-actions button:hover {
+  background-color: #574cf3;
+  transform: scale(1.03);
+}
+
 .error-msg {
   color: #e74c3c;
   font-size: 0.95rem;
@@ -113,11 +117,6 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
-  }
-
-  .add-btn {
-    width: 100%;
-    text-align: center;
   }
 
   .dropdown-container {

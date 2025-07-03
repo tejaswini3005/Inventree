@@ -153,7 +153,7 @@ router.post("/products/add-or-update", AdminAuth, async (req, res) => {
     console.log(inventory);
 
     if (existingProduct) {
-      if(existingProduct.costPrice != 0) {existingProduct.costPrice = parsedCostPrice;} 
+      if (existingProduct.costPrice != 0) { existingProduct.costPrice = parsedCostPrice; }
       if (manufacturingDate) existingProduct.manufacturingDate = new Date(manufacturingDate);
       if (dimensions) existingProduct.dimensions = dimensions;
       await existingProduct.save();
@@ -164,7 +164,7 @@ router.post("/products/add-or-update", AdminAuth, async (req, res) => {
 
       if (invProd) {
         invProd.quantity += parsedQuantity;
-      } 
+      }
       await inventory.save();
 
       return res.status(200).json({ message: "Product updated successfully" });

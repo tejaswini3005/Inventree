@@ -1,48 +1,129 @@
+/* Container for all notifications */
 .notifications-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 25px 30px;
+  gap: 20px;
+  padding: 30px 40px;
   background: #f9f9fb;
-  animation: fadeInSlide 0.6s ease-in-out;
+  animation: fadeInSlide 0.5s ease-in-out;
 }
 
 @keyframes fadeInSlide {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
+/* Card for each notification */
 .notification-card {
   background-color: #ffffff;
   border-radius: 16px;
-  padding: 18px 20px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 20px 24px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
   border-left: 6px solid #6c63ff;
   transition: transform 0.3s ease, background-color 0.3s ease;
-  cursor: pointer;
 }
 
 .notification-card:hover {
-  background-color: #f0f4ff;
-  transform: scale(1.015);
+  background-color: #f3f4ff;
+  transform: scale(1.012);
 }
 
+/* Message content */
 .message {
   font-size: 16px;
   color: #333;
-  margin-bottom: 6px;
-  font-weight: 600;
-  line-height: 1.4;
+  font-weight: 500;
+  margin-bottom: 10px;
+  line-height: 1.5;
 }
 
-.time {
-  font-size: 13px;
-  color: #888;
+.message strong {
+  color: #222;
+}
+
+/* Action buttons */
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.approve-btn,
+.reject-btn {
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.approve-btn {
+  background-color: #28a745;
+}
+
+.approve-btn:hover {
+  background-color: #218838;
+  transform: scale(1.03);
+}
+
+.reject-btn {
+  background-color: #e53935;
+}
+
+.reject-btn:hover {
+  background-color: #c62828;
+  transform: scale(1.03);
+}
+
+/* Fallback text */
+.dashboard-content p {
+  font-size: 15px;
+  color: #555;
   font-style: italic;
+  margin-top: 10px;
+  padding: 0 10px;
+}
+
+/* Section title styling */
+.section-title {
+  font-size: 24px;
+  color: #333;
+  font-weight: 600;
+  margin: 20px 0 10px 40px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .notifications-list {
+    padding: 20px;
+  }
+
+  .notification-card {
+    padding: 18px;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .approve-btn,
+  .reject-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .section-title {
+    margin-left: 20px;
+  }
 }

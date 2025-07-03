@@ -1,24 +1,3 @@
-// import mongoose from "mongoose";
-
-// const StoreManagerSchema = new mongoose.Schema({
-//     storeCode : String,
-//     username : String,
-//     password : String, 
-//     name : String,
-//     PhoneNo : Number,
-//     email : String,
-//     storeid : {
-//         type : mongoose.Schema.Types.ObjectId
-//     },
-//     staff : [{
-//         type : mongoose.Schema.Types.ObjectId
-//     }]
-// });
-
-// const StoreManagerModel = mongoose.model("StoreManagerModel", StoreManagerSchema);
-// export default StoreManagerModel;
-
-// ✅ StoreManagerModel.js
 import mongoose from 'mongoose';
 
 const StoreManagerSchema = new mongoose.Schema({
@@ -28,6 +7,11 @@ const StoreManagerSchema = new mongoose.Schema({
   name: { type: String, required: true },
   PhoneNo: { type: String, required: true },
   email: { type: String, required: true },
+  status: { type: String, enum: ['pending', 'approved'], default: 'pending' },
+  requestedStore: {
+    name: String,
+    address: String
+  },
   storeid: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Store',

@@ -72,15 +72,10 @@ const StoresPanel = () => {
 
   const selectedStore = stores.find((store) => store._id === selectedStoreId);
 
-  const addStore = () => {
-    navigate('/admin/addstore');
-  };
-
   return (
     <div className="categories-panel">
       <div className="categories-header">
         <h2>Store Management</h2>
-        <button className="add-btn" onClick={addStore}>Add Store</button>
       </div>
 
       <div className="dropdown-container">

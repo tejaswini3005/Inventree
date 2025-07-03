@@ -7,10 +7,10 @@ import StoresPanel from './StoresPanel';
 const StoresPage = () => {
   return (
     <div className="admin-dashboard">
-      <SidePanel active="Stores"/>
+      <SidePanel active="Stores" />
       <div className="main-section">
         <Header />
-        <StoresPanel/>
+        <StoresPanel />
       </div>
     </div>
   );

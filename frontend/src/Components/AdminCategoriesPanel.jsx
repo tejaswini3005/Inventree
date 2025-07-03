@@ -144,7 +144,7 @@ const CategoriesPanel = () => {
           },
         });
 
-        if(response.status === 401) {
+        if (response.status === 401) {
           alert("You need to login first");
           navigate("/");
         }
@@ -160,7 +160,7 @@ const CategoriesPanel = () => {
       } finally {
         setLoading(false);
       }
-    };  
+    };
 
     fetchCategoriesData();
   }, []);
