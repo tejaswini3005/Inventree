@@ -39,8 +39,16 @@ const StoreManagerLogin = () => {
         withCredentials: true,
       });
 
-      alert('✅ Login successful');
-      navigate('/manager'); // or '/manager/dashboard' based on your routes
+      const data = res.data;
+
+      if (data.redirect) {
+        alert("Please complete your store details first ");
+        navigate(`/manager/completedetails/${data.id}`);
+      } else {
+        alert('✅ Login successful');
+        navigate('/manager');
+      }
+
     } catch (err) {
       const message = err.response?.data?.message || '❌ Login failed';
       alert(message);

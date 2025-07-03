@@ -196,7 +196,6 @@ router.post("/products/add-or-update", AdminAuth, async (req, res) => {
   }
 });
 
-
 router.get("/logout", (req, res) => {
   res.clearCookie("token", {
     httpOnly: true,

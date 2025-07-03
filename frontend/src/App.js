@@ -39,6 +39,7 @@ import StaffLogin from './Components/StaffLogin';
 import ChangePw from './Components/ChangePw';
 import StaffChangePw from './Components/StaffChangePw';
 import ManagerChangePw from './Components/ManagerChangePw';
+import CompleteDetails from './Components/CompleteDetails';
 
 function App() {
   return (
@@ -75,7 +76,8 @@ function App() {
         <Route path='/manager/returns' element={<ReturnRequests />} />
         <Route path='/manager/returnshistory' element={<ReturnsHistory />} />
         <Route path='/manager/request' element={<RestockRequest />} />
-        <Route path='/manager/changepw' element={<ManagerChangePw />} />
+        <Route path='/manager/changepw' element={<ManagerChangePw />} />  
+        <Route path='/manager/completedetails/:storeId' element={<CompleteDetails/>}/>
 
         {/* Staff pages. */}
         <Route path='/staff/dashboard' element={<StaffDashboardPage />} />
