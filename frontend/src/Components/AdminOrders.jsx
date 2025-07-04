@@ -1,55 +1,33 @@
-// import React, { useState } from "react";
+
+
+// import React, { useState, useEffect } from "react";
+// import axios from "axios";
 // import SidePanel from "../Components/SidePanel";
 // import Header from "../Components/Header";
 // import NewOrderModal from "../Components/NewOrderAdmin";
 // import OrderDetailsModal from "../Components/OrderDetails";
 // import "../Stylesheets/AdminOrders.css";
 
-// const AdminOrders = () => {
-//   const [orders, setOrders] = useState([
-//     {
-//       id: "#SO-00001",
-//       company: "Gaspar Antunes",
-//       status: "Fulfilled",
-//       total: "2,674.56 $",
-//       created: "May 10, 2019",
-//       updated: "Today",
-//       category: "Electronics",
-//     },
-//     {
-//       id: "#SO-00002",
-//       company: "Trienke van Aartsen",
-//       status: "Confirmed",
-//       total: "1,478.48 $",
-//       created: "May 12, 2019",
-//       updated: "Yesterday",
-//       category: "Clothing",
-//     },
-//     {
-//       id: "#SO-00003",
-//       company: "Trashee Hubbard",
-//       status: "Partially Shipped",
-//       total: "245.12 $",
-//       created: "May 14, 2019",
-//       updated: "Jun 12, 2019",
-//       category: "Appliances",
-//     },
-//     {
-//       id: "#SO-00004",
-//       company: "NewCo Startup",
-//       status: "New",
-//       total: "3,214.00 $",
-//       created: "Jun 15, 2025",
-//       updated: "Just now",
-//       category: "New Order Requests",
-//     }
-//   ]);
 
+// const AdminOrders = () => {
+//   const [orders, setOrders] = useState([]);
 //   const [selectedOrders, setSelectedOrders] = useState([]);
 //   const [filterCategory, setFilterCategory] = useState("");
 //   const [showNewOrderModal, setShowNewOrderModal] = useState(false);
 //   const [showDetailsModal, setShowDetailsModal] = useState(false);
 //   const [activeOrder, setActiveOrder] = useState(null);
+
+//   useEffect(() => {
+//     const fetchOrders = async () => {
+//       try {
+//         const res = await axios.get("http://localhost:5000/api/orders");
+//         setOrders(res.data);
+//       } catch (err) {
+//         console.error("Failed to fetch orders", err);
+//       }
+//     };
+//     fetchOrders();
+//   }, []);
 
 //   const toggleSelect = (id) => {
 //     setSelectedOrders((prev) =>
@@ -57,35 +35,58 @@
 //     );
 //   };
 
-//   const handleClose = () => {
-//     setSelectedOrders([]);
-//   }
-
-//   const handleAddOrder = (newOrder) => {
-//     setOrders([...orders, newOrder]);
-//     setShowNewOrderModal(false);
-//   };
-
-//   const handleAccept = (id) => {
-//     alert(`Accepted order ${id}`);
-//     // Additional logic here
-//   };
-
-//   const handleReject = (id) => {
-//     alert(`Rejected order ${id}`);
-//     // Additional logic here
-//   };
+//   const handleClose = () => setSelectedOrders([]);
 
 //   const openDetails = (order) => {
-//     if (!selectedOrders.includes(order.id)) {
+//     if (!selectedOrders.includes(order._id)) {
 //       setActiveOrder(order);
 //       setShowDetailsModal(true);
 //     }
 //   };
 
+//   const handleStatusChange = async (id, newStatus) => {
+//     try {
+//       const res = await axios.put(`http://localhost:5000/api/orders/${id}`, {
+//         status: newStatus
+//       });
+//       setOrders((prev) =>
+//         prev.map((order) => (order._id === id ? res.data : order))
+//       );
+//     } catch (err) {
+//       console.error(`Failed to update status to ${newStatus}`, err);
+//     }
+//   };
+
 //   const filteredOrders = filterCategory
-//     ? orders.filter((o) => o.category === filterCategory)
+//     ? orders.filter((order) =>
+//         order.products.some((p) => p.modelName?.category === filterCategory)
+//       )
 //     : orders;
+
+//   const allCategories = Array.from(
+//     new Set(
+//       orders
+//         .flatMap((o) => o.products.map((p) => p.modelName?.category))
+//         .filter(Boolean)
+//     )
+//   );
+
+//   const getBadgeClass = (status) => {
+//     switch (status) {
+//       case "Accepted":
+//         return "badge accepted";
+//       case "Rejected":
+//         return "badge rejected";
+//       case "Partially Shipped":
+//         return "badge partially";
+//       case "Out for Delivery":
+//         return "badge delivery";
+//       case "Fulfilled":
+//         return "badge fulfilled";
+//       default:
+//         return "badge pending";
+//     }
+//   };
 
 //   return (
 //     <div className="admin-dashboard">
@@ -96,7 +97,9 @@
 //           <div className="restock-header-bar">
 //             <div className="restock-header-left">
 //               <h2>Orders Overview</h2>
-//               <p className="sub-text">Track and manage all sales orders from customers.</p>
+//               <p className="sub-text">
+//                 Track and manage all sales orders from store managers.
+//               </p>
 //             </div>
 //             <div className="restock-header-actions">
 //               <select
@@ -105,11 +108,11 @@
 //                 value={filterCategory}
 //               >
 //                 <option value="">All Categories</option>
-//                 <option value="Electronics">Electronics</option>
-//                 <option value="Clothing">Clothing</option>
-//                 <option value="Appliances">Appliances</option>
-//                 <option value="Furniture">Furniture</option>
-//                 <option value="New Order Requests">New Order Requests</option>
+//                 {allCategories.map((cat) => (
+//                   <option key={cat} value={cat}>
+//                     {cat}
+//                   </option>
+//                 ))}
 //               </select>
 //             </div>
 //           </div>
@@ -118,49 +121,67 @@
 //             <thead>
 //               <tr>
 //                 <th></th>
-//                 <th>Order #</th>
-//                 <th>Company name</th>
+//                 <th>Order ID</th>
+//                 <th>Products</th>
 //                 <th>Status</th>
 //                 <th>Total</th>
 //                 <th>Created</th>
-//                 <th>Last updated</th>
-//                 <th>Actions</th>
+//                 <th>Actions</th> {/* ✅ Added back */}
 //               </tr>
 //             </thead>
 //             <tbody>
 //               {filteredOrders.map((order) => (
 //                 <tr
-//                   key={order.id}
-//                   className={selectedOrders.includes(order.id) ? "selected-row" : ""}
+//                   key={order._id}
+//                   className={selectedOrders.includes(order._id) ? "selected-row" : ""}
 //                   onClick={() => openDetails(order)}
 //                 >
 //                   <td>
 //                     <input
 //                       type="checkbox"
-//                       checked={selectedOrders.includes(order.id)}
+//                       checked={selectedOrders.includes(order._id)}
 //                       onChange={(e) => {
 //                         e.stopPropagation();
-//                         toggleSelect(order.id);
+//                         toggleSelect(order._id);
 //                       }}
 //                     />
 //                   </td>
-//                   <td>{order.id}</td>
-//                   <td>{order.company}</td>
+//                   <td>{order._id.slice(-6).toUpperCase()}</td>
 //                   <td>
-//                     <span
-//                       className={`badge ${order.status.toLowerCase().replace(/\s+/g, '-')}`}
-//                     >
+//                     {order.products && order.products.length > 0
+//                       ? order.products
+//                           .map((p) => p.modelName?.modelName || "Unnamed")
+//                           .join(", ")
+//                       : "No Products"}
+//                   </td>
+//                   <td>
+//                     <span className={getBadgeClass(order.status)}>
 //                       {order.status}
 //                     </span>
 //                   </td>
-//                   <td>{order.total}</td>
-//                   <td>{order.created}</td>
-//                   <td>{order.updated}</td>
+//                   <td>₹ {order.cost}</td>
+//                   <td>{new Date(order.orderPlacedAt).toLocaleDateString()}</td>
 //                   <td>
-//                     {order.category === "New Order Requests" && (
+//                     {order.status === "Pending" && (
 //                       <>
-//                         <button className="accept-btn" onClick={(e) => { e.stopPropagation(); handleAccept(order.id); }}>Accept</button>
-//                         <button className="reject-btn" onClick={(e) => { e.stopPropagation(); handleReject(order.id); }}>Reject</button>
+//                         <button
+//                           className="accept-btn"
+//                           onClick={(e) => {
+//                             e.stopPropagation();
+//                             handleStatusChange(order._id, "Accepted");
+//                           }}
+//                         >
+//                           Accept
+//                         </button>
+//                         <button
+//                           className="reject-btn"
+//                           onClick={(e) => {
+//                             e.stopPropagation();
+//                             handleStatusChange(order._id, "Rejected");
+//                           }}
+//                         >
+//                           Reject
+//                         </button>
 //                       </>
 //                     )}
 //                   </td>
@@ -174,14 +195,31 @@
 //               <span>{selectedOrders.length} items selected</span>
 //               <div className="footer-actions">
 //                 <button>Edit</button>
-//                 <button className="danger" onClick={handleClose}>Close</button>
+//                 <button className="danger" onClick={handleClose}>
+//                   Close
+//                 </button>
 //               </div>
 //             </div>
 //           )}
 //         </div>
 //       </div>
-//       {showNewOrderModal && <NewOrderModal onClose={() => setShowNewOrderModal(false)} onAdd={handleAddOrder} />}
-//       {showDetailsModal && <OrderDetailsModal order={activeOrder} onClose={() => setShowDetailsModal(false)} />}
+
+//       {showNewOrderModal && (
+//         <NewOrderModal
+//           onClose={() => setShowNewOrderModal(false)}
+//           onAdd={(order) => {
+//             setOrders((prev) => [...prev, order]);
+//             setShowNewOrderModal(false);
+//           }}
+//         />
+//       )}
+
+//       {showDetailsModal && (
+//         <OrderDetailsModal
+//           order={activeOrder}
+//           onClose={() => setShowDetailsModal(false)}
+//         />
+//       )}
 //     </div>
 //   );
 // };
@@ -189,7 +227,8 @@
 // export default AdminOrders;
 
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
 import SidePanel from "../Components/SidePanel";
 import Header from "../Components/Header";
 import NewOrderModal from "../Components/NewOrderAdmin";
@@ -197,97 +236,101 @@ import OrderDetailsModal from "../Components/OrderDetails";
 import "../Stylesheets/AdminOrders.css";
 
 const AdminOrders = () => {
-  const [orders, setOrders] = useState([
-    {
-      id: "#SO-00001",
-      company: "Gaspar Antunes",
-      status: "Fulfilled",
-      total: "2,674.56 $",
-      created: "May 10, 2019",
-      updated: "Today",
-      category: "Electronics",
-    },
-    {
-      id: "#SO-00002",
-      company: "Trienke van Aartsen",
-      status: "Confirmed",
-      total: "1,478.48 $",
-      created: "May 12, 2019",
-      updated: "Yesterday",
-      category: "Clothing",
-    },
-    {
-      id: "#SO-00003",
-      company: "Trashee Hubbard",
-      status: "Partially Shipped",
-      total: "245.12 $",
-      created: "May 14, 2019",
-      updated: "Jun 12, 2019",
-      category: "Appliances",
-    },
-    {
-      id: "#SO-00004",
-      company: "NewCo Startup",
-      status: "New",
-      total: "3,214.00 $",
-      created: "Jun 15, 2025",
-      updated: "Just now",
-      category: "New Order Requests",
-    },
-  ]);
-
+  const [orders, setOrders] = useState([]);
   const [selectedOrders, setSelectedOrders] = useState([]);
   const [filterCategory, setFilterCategory] = useState("");
   const [showNewOrderModal, setShowNewOrderModal] = useState(false);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
   const [activeOrder, setActiveOrder] = useState(null);
 
+  // Fetch orders
+  useEffect(() => {
+    const fetchOrders = async () => {
+      try {
+        const res = await axios.get("http://localhost:5000/api/orders");
+        setOrders(res.data);
+      } catch (err) {
+        console.error("Failed to fetch orders", err);
+      }
+    };
+    fetchOrders();
+  }, []);
+
+  // Toggle selection
   const toggleSelect = (id) => {
     setSelectedOrders((prev) =>
       prev.includes(id) ? prev.filter((orderId) => orderId !== id) : [...prev, id]
     );
   };
 
-  const handleClose = () => {
-    setSelectedOrders([]);
-  };
-
-  const handleAddOrder = (newOrder) => {
-    setOrders([...orders, newOrder]);
-    setShowNewOrderModal(false);
-  };
-
-  const handleAccept = (id) => {
-    alert(`Accepted order ${id}`);
-  };
-
-  const handleReject = (id) => {
-    alert(`Rejected order ${id}`);
-  };
+  const handleClose = () => setSelectedOrders([]);
 
   const openDetails = (order) => {
-    if (!selectedOrders.includes(order.id)) {
+    if (!selectedOrders.includes(order._id)) {
       setActiveOrder(order);
       setShowDetailsModal(true);
     }
   };
 
+  // Update status
+  const handleStatusChange = async (id, newStatus) => {
+    try {
+      const res = await axios.put(`http://localhost:5000/api/orders/${id}`, {
+        status: newStatus,
+      });
+      setOrders((prev) =>
+        prev.map((order) => (order._id === id ? res.data : order))
+      );
+    } catch (err) {
+      console.error(`Failed to update status to ${newStatus}`, err);
+    }
+  };
+
+  // Filtered orders
   const filteredOrders = filterCategory
-    ? orders.filter((o) => o.category === filterCategory)
+    ? orders.filter((order) =>
+        order.products.some((p) => p.modelName?.category === filterCategory)
+      )
     : orders;
+
+  // All categories for dropdown
+  const allCategories = Array.from(
+    new Set(
+      orders
+        .flatMap((o) => o.products.map((p) => p.modelName?.category))
+        .filter(Boolean)
+    )
+  );
+
+  // Badge styling based on status
+  const getBadgeClass = (status) => {
+    switch (status) {
+      case "Accepted":
+        return "badge accepted";
+      case "Rejected":
+        return "badge rejected";
+      case "Partially Shipped":
+        return "badge partially";
+      case "Out for Delivery":
+        return "badge delivery";
+      case "Fulfilled":
+        return "badge fulfilled";
+      default:
+        return "badge pending";
+    }
+  };
 
   return (
     <div className="admin-dashboard">
       <SidePanel active="Orders" />
       <div className="main-section">
         <Header />
+
         <div className="dashboard-content admin-orders-content">
           <div className="restock-header-bar">
             <div className="restock-header-left">
               <h2>Orders Overview</h2>
-              <p className="sub-text">
-                Track and manage all sales orders from customers.
-              </p>
+              <p className="sub-text">Track and manage all sales orders from store managers.</p>
             </div>
             <div className="restock-header-actions">
               <select
@@ -296,11 +339,11 @@ const AdminOrders = () => {
                 value={filterCategory}
               >
                 <option value="">All Categories</option>
-                <option value="Electronics">Electronics</option>
-                <option value="Clothing">Clothing</option>
-                <option value="Appliances">Appliances</option>
-                <option value="Furniture">Furniture</option>
-                <option value="New Order Requests">New Order Requests</option>
+                {allCategories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
               </select>
             </div>
           </div>
@@ -309,54 +352,50 @@ const AdminOrders = () => {
             <thead>
               <tr>
                 <th></th>
-                <th>Order #</th>
-                <th>Company name</th>
+                <th>Order ID</th>
+                <th>Model Names</th>
                 <th>Status</th>
                 <th>Total</th>
                 <th>Created</th>
-                <th>Last updated</th>
                 <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               {filteredOrders.map((order) => (
                 <tr
-                  key={order.id}
-                  className={selectedOrders.includes(order.id) ? "selected-row" : ""}
+                  key={order._id}
+                  className={selectedOrders.includes(order._id) ? "selected-row" : ""}
                   onClick={() => openDetails(order)}
                 >
-                  <td data-label="">
+                  <td>
                     <input
                       type="checkbox"
-                      checked={selectedOrders.includes(order.id)}
+                      checked={selectedOrders.includes(order._id)}
                       onChange={(e) => {
                         e.stopPropagation();
-                        toggleSelect(order.id);
+                        toggleSelect(order._id);
                       }}
                     />
                   </td>
-                  <td data-label="Order #">{order.id}</td>
-                  <td data-label="Company">{order.company}</td>
-                  <td data-label="Status">
-                    <span
-                      className={`badge ${order.status
-                        .toLowerCase()
-                        .replace(/\s+/g, "-")}`}
-                    >
-                      {order.status}
-                    </span>
+                  <td>{order._id.slice(-6).toUpperCase()}</td>
+                  <td>
+                    {order.products && order.products.length > 0
+                      ? order.products.map((p) => p.modelName?.modelName || "Unnamed").join(", ")
+                      : "No Products"}
                   </td>
-                  <td data-label="Total">{order.total}</td>
-                  <td data-label="Created">{order.created}</td>
-                  <td data-label="Updated">{order.updated}</td>
-                  <td data-label="Actions">
-                    {order.category === "New Order Requests" && (
+                  <td>
+                    <span className={getBadgeClass(order.status)}>{order.status}</span>
+                  </td>
+                  <td>₹ {order.cost}</td>
+                  <td>{new Date(order.orderPlacedAt).toLocaleDateString()}</td>
+                  <td>
+                    {order.status === "Pending" && (
                       <>
                         <button
                           className="accept-btn"
                           onClick={(e) => {
                             e.stopPropagation();
-                            handleAccept(order.id);
+                            handleStatusChange(order._id, "Accepted");
                           }}
                         >
                           Accept
@@ -365,7 +404,7 @@ const AdminOrders = () => {
                           className="reject-btn"
                           onClick={(e) => {
                             e.stopPropagation();
-                            handleReject(order.id);
+                            handleStatusChange(order._id, "Rejected");
                           }}
                         >
                           Reject
@@ -391,12 +430,17 @@ const AdminOrders = () => {
           )}
         </div>
       </div>
+
       {showNewOrderModal && (
         <NewOrderModal
           onClose={() => setShowNewOrderModal(false)}
-          onAdd={handleAddOrder}
+          onAdd={(order) => {
+            setOrders((prev) => [...prev, order]);
+            setShowNewOrderModal(false);
+          }}
         />
       )}
+
       {showDetailsModal && (
         <OrderDetailsModal
           order={activeOrder}

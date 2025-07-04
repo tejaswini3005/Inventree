@@ -40,7 +40,7 @@ import ChangePw from './Components/ChangePw';
 import StaffChangePw from './Components/StaffChangePw';
 import ManagerChangePw from './Components/ManagerChangePw';
 import CompleteDetails from './Components/CompleteDetails';
-
+import EditOrder from './Components/EditOrder';
 function App() {
   return (
     <BrowserRouter>
@@ -78,6 +78,8 @@ function App() {
         <Route path='/manager/request' element={<RestockRequest />} />
         <Route path='/manager/changepw' element={<ManagerChangePw />} />  
         <Route path='/manager/completedetails/:storeId' element={<CompleteDetails/>}/>
+        <Route path="/manager/editorder/:orderId" element={<EditOrder />} />
+
 
         {/* Staff pages. */}
         <Route path='/staff/dashboard' element={<StaffDashboardPage />} />

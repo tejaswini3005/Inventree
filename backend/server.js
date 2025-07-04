@@ -10,6 +10,8 @@ import StoreManagerRoutes from "./routes/StoreManagerRoutes.js";
 import AddStoreRoutes from './routes/AddStore.js';
 import PendingRequestRoutes from './routes/PendingRequestRoutes.js';
 import NotificationAndLogs from "./routes/NotificationAndLogs.js";
+import ProductRoutes from './routes/ProductRoutes.js';
+import OrderRoutes from './routes/OrderRoutes.js'; // adjust path
 
 const app = express();
 
@@ -29,6 +31,8 @@ app.use('/admin', AddStoreRoutes);
 app.use('/storemanager', StoreManagerRoutes);
 app.use('/staff', StaffRoutes);
 app.use("/notification-logs", NotificationAndLogs);
+app.use('/api/products', ProductRoutes);
+app.use('/api/orders', OrderRoutes); 
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {

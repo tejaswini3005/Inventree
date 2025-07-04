@@ -1,70 +1,98 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "../Stylesheets/StoreOrder.css";
 import { useNavigate } from "react-router-dom";
-
-const dummyOrders = [
-  {
-    id: "ORD001",
-    date: "2025-06-19",
-    product: "Wireless Mouse",
-    quantity: 10,
-    status: "Delivered",
-  },
-  {
-    id: "ORD002",
-    date: "2025-06-18",
-    product: "Keyboard",
-    quantity: 5,
-    status: "Pending",
-  },
-  {
-    id: "ORD003",
-    date: "2025-06-17",
-    product: "Laptop Stand",
-    quantity: 8,
-    status: "Shipped",
-  },
-];
+import axios from "axios";
 
 const StoreOrder = () => {
-
+  const [orders, setOrders] = useState([]);
   const navigate = useNavigate();
 
   const placeOrder = () => {
     navigate("/manager/placeorder");
-  }
+  };
+
+  useEffect(() => {
+    const fetchOrders = async () => {
+      try {
+        const res = await axios.get("http://localhost:5000/api/orders");
+        setOrders(res.data);
+      } catch (err) {
+        console.error("❌ Error fetching orders:", err);
+      }
+    };
+    fetchOrders();
+  }, []);
+
+  const handleEdit = (order) => {
+    navigate(`/manager/editorder/${order._id}`, { state: { order } });
+  };
+
+  const handleDelete = async (orderId) => {
+    const confirmDelete = window.confirm("Are you sure you want to delete this order?");
+    if (!confirmDelete) return;
+
+    try {
+      await axios.delete(`http://localhost:5000/api/orders/${orderId}`);
+      setOrders(prev => prev.filter(o => o._id !== orderId));
+      alert("🗑️ Order deleted successfully.");
+    } catch (err) {
+      console.error("❌ Error deleting order:", err);
+      alert("Failed to delete order.");
+    }
+  };
+
+  const renderOrderRows = (order) => {
+    return order.products.map((prod, idx) => (
+      <tr key={`${order._id}-${idx}`}>
+        <td>{order._id.slice(-6).toUpperCase()}</td>
+        <td>{new Date(order.orderPlacedAt).toLocaleString()}</td>
+        <td>{prod.modelName?.modelName || '—'}</td>
+        <td>{prod.quantity}</td>
+        <td className={`status ${order.status}`}>{order.status}</td>
+        {idx === 0 ? (
+          <td rowSpan={order.products.length} className="action-buttons">
+            <button className="edit-btn" onClick={() => handleEdit(order)}>
+              Edit
+            </button>
+            <button className="delete-btn" onClick={() => handleDelete(order._id)}>
+              Delete
+            </button>
+          </td>
+        ) : null}
+      </tr>
+    ));
+  };
 
   return (
     <div className="store-order-container">
       <div className="orders-header">
         <h2>Store Orders</h2>
-        <button className="place-order-btn" onClick={placeOrder}>Place Order</button>
+        <button className="place-order-btn" onClick={placeOrder}>
+          + Place Order
+        </button>
       </div>
 
-      <div className="orders-table">
-        <table>
-          <thead>
-            <tr>
-              <th>Order ID</th>
-              <th>Date</th>
-              <th>Product</th>
-              <th>Quantity</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {dummyOrders.map((order) => (
-              <tr key={order.id}>
-                <td>{order.id}</td>
-                <td>{order.date}</td>
-                <td>{order.product}</td>
-                <td>{order.quantity}</td>
-                <td className={`status ${order.status.toLowerCase()}`}>{order.status}</td>
+      {orders.length === 0 ? (
+        <p className="no-orders">📭 No orders placed yet.</p>
+      ) : (
+        <div className="orders-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Placed On</th>
+                <th>Model Name</th>
+                <th>Quantity</th>
+                <th>Status</th>
+                <th>Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {orders.map(renderOrderRows)}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 };

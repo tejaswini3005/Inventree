@@ -1,116 +1,145 @@
 .place-order-container {
-  padding: 30px;
-  background: #f9f9fb;
+  padding: 30px 40px;
+  background: linear-gradient(135deg, #eef2f5, #f7f9fc);
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  box-sizing: border-box;
+  overflow-y: auto;
+  animation: fadeInSlide 0.5s ease-in-out;
+  border-radius: 8px;
 }
 
-.form-title {
-  font-size: 24px;
-  color: #333;
-  margin-bottom: 20px;
+.place-order-container h2 {
+  font-size: 26px;
+  color: #3d3d5c;
+  margin-bottom: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .place-order-form {
   background: white;
-  width: 100%;
-  max-width: 800px;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 28px 24px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
   display: flex;
   flex-direction: column;
   gap: 20px;
-  box-sizing: border-box;
+  animation: fadeInUp 0.4s ease-in-out;
 }
 
-.product-block {
+.order-row {
   display: flex;
-  flex-direction: column;
-}
-
-.product-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px 30px;
+  align-items: center;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
-.form-group {
-  display: flex;
-  flex-direction: column;
-}
-
-label {
-  margin-bottom: 6px;
-  font-weight: 500;
-  color: #555;
-}
-
-input,
-select {
-  padding: 10px 12px;
+.order-row select,
+.order-row input[type='number'] {
+  padding: 12px 14px;
+  border-radius: 10px;
   border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 14px;
-  background: white;
+  font-size: 15px;
+  min-width: 180px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.3s ease;
 }
 
-select:invalid {
-  color: #999;
+.order-row select:focus,
+.order-row input[type='number']:focus {
+  outline: none;
+  border-color: #5b54d4;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
 }
 
 .add-product-btn {
-  background-color: transparent;
+  background: transparent;
   color: #5b54d4;
   border: 2px dashed #5b54d4;
-  padding: 10px;
-  border-radius: 8px;
-  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
   cursor: pointer;
-  width: fit-content;
+  transition: all 0.3s ease;
 }
 
 .add-product-btn:hover {
   background-color: #f0f0ff;
+  transform: scale(1.02);
 }
 
 .submit-btn {
-  padding: 12px 20px;
-  background: #5b54d4;
+  background: linear-gradient(to right, #5b54d4, #6a5acd);
   color: white;
   border: none;
+  padding: 12px 24px;
+  border-radius: 10px;
   font-weight: 600;
-  border-radius: 8px;
+  font-size: 15px;
   cursor: pointer;
-  margin-top: 10px;
-  align-self: flex-end;
+  box-shadow: 0 4px 12px rgba(91, 84, 212, 0.3);
+  transition: all 0.3s ease;
 }
 
 .submit-btn:hover {
-  background: #4c47bd;
+  background: linear-gradient(to right, #4c47bd, #5b54d4);
+  transform: scale(1.03);
+}
+.order-summary {
+  text-align: right;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
 }
 
-.divider {
-  margin-top: 20px;
-  border: none;
-  border-top: 1px solid #e0e0e0;
+/* Animations */
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
 }
 
 /* Responsive */
 @media (max-width: 768px) {
-  .product-row {
-    grid-template-columns: 1fr;
+  .order-row {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .place-order-form {
-    padding: 20px;
+  .btn-group {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .submit-btn {
+  .submit-btn,
+  .add-product-btn {
     width: 100%;
   }
 }

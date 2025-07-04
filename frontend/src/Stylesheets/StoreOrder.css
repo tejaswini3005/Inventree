@@ -29,6 +29,7 @@
   border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.3s ease;
 }
 
 .place-order-btn:hover {
@@ -48,7 +49,7 @@
 
 .orders-table table {
   width: 100%;
-  min-width: 600px; /* Keeps layout readable but prevents full overflow */
+  min-width: 600px;
   border-collapse: collapse;
 }
 
@@ -88,15 +89,112 @@
   color: #004085;
 }
 
-.status.delivered {
+.status.delivered,
+.status.placed {
   background-color: #d4edda;
   color: #155724;
+}
+
+/* New Action Buttons */
+.edit-btn,
+.delete-btn {
+  padding: 6px 12px;
+  font-size: 13px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 4px 4px 0 0;
+  transition: background-color 0.2s ease;
+}
+
+.edit-btn {
+  background-color: #00bcd4;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #0097a7;
+}
+
+.delete-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #d32f2f;
 }
 
 /* Global box-sizing fix */
 * {
   box-sizing: border-box;
 }
+.orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.place-order-btn {
+  background-color: #4b6cb7;
+  color: white;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.place-order-btn:hover {
+  background-color: #3f5aa5;
+}
+
+.status.pending {
+  color: #e09100;
+  font-weight: bold;
+}
+
+.status.completed {
+  color: green;
+  font-weight: bold;
+}
+
+.status.cancelled {
+  color: red;
+  font-weight: bold;
+}
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background-color: #5cb85c;
+  color: white;
+}
+
+.delete-btn {
+  background-color: #d9534f;
+  color: white;
+}
+
+.no-orders {
+  font-style: italic;
+  text-align: center;
+  margin-top: 40px;
+  font-size: 1.1rem;
+}
+
 
 /* Responsive */
 @media (max-width: 768px) {
@@ -116,5 +214,11 @@
   .orders-table th,
   .orders-table td {
     padding: 10px 12px;
+  }
+
+  .edit-btn,
+  .delete-btn {
+    padding: 5px 10px;
+    font-size: 12px;
   }
 }

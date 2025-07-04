@@ -1,42 +1,22 @@
-import mongoose from "mongoose";
-
+import mongoose from 'mongoose';
 const OrderSchema = new mongoose.Schema({
-  orderPlacedAt: {
-    type: Date,
-    default: Date.now,
-    required: true
-  },
-
-  initiatedBy: {
-    type: mongoose.Schema.Types.ObjectId,
-    required: true
-  },
-
-  storeId: {
-    type: mongoose.Schema.Types.ObjectId,
-    required: true
-  },
-
-  cost: {
-    type: Number,
-    required: true
-  },
-
+  orderPlacedAt: { type: Date, default: Date.now, required: true },
+  initiatedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'StoreManagerModel', required: true },
+  storeId: { type: mongoose.Schema.Types.ObjectId, required: true },
+  cost: { type: Number, required: true },
+  address: { type: String, required: true },
+  status: { type: String, enum: ['Pending', 'Accepted', 'Rejected', 'Delivered']
+, default: 'Pending' }, // ✅ new
   products: [
     {
-      modelName: { type: mongoose.Schema.Types.ObjectId },
+      modelName: { type: mongoose.Schema.Types.ObjectId, ref: 'ProductModel' },
       quantity: { type: Number, required: true },
-      receivedOn: { type: Date },
-      expectedDate: { type: Date, required: true }
+      expectedDate: { type: Date, required: true },
+      receivedOn: { type: Date }
     }
-  ],
-
-  address: {
-    type: String,
-    required: true
-  }
+  ]
 });
+
 
 const OrderModel = mongoose.model("Order", OrderSchema);
 export default OrderModel;
-
