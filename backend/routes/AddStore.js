@@ -140,7 +140,6 @@ router.post('/approve-store-request/:id', async (req, res) => {
         newManager.storeid = newStore._id;
         await newManager.save();
 
-        
 
         await PendingStoreRequest.findByIdAndDelete(req.params.id);
 

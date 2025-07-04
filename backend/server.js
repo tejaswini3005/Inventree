@@ -3,13 +3,13 @@ dotenv.config();
 import express from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
-
 import connectDB from './config/db.js';
 import AdminRoutes from "./routes/LoginRoutes.js";
 import StaffRoutes from "./routes/StaffRoutes.js";
 import StoreManagerRoutes from "./routes/StoreManagerRoutes.js";
 import AddStoreRoutes from './routes/AddStore.js';
 import PendingRequestRoutes from './routes/PendingRequestRoutes.js';
+import NotificationAndLogs from "./routes/NotificationAndLogs.js";
 
 const app = express();
 
@@ -26,9 +26,9 @@ app.use(cors({
 
 app.use('/admin', AdminRoutes);
 app.use('/admin', AddStoreRoutes);
-app.use('/admin', PendingRequestRoutes);
 app.use('/storemanager', StoreManagerRoutes);
 app.use('/staff', StaffRoutes);
+app.use("/notification-logs", NotificationAndLogs);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {

@@ -24,7 +24,7 @@ router.post("/login", async (req, res) => {
     }
 
     const token = jwt.sign(
-      { user: admin.username },
+      { user: admin.username, role : "admin" },
       process.env.JWT_SECRET,
       { expiresIn: '20h' }
     );

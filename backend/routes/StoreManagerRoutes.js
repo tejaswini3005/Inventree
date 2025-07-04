@@ -6,6 +6,9 @@ import StoreModel from '../models/StoreModel.js';
 import ProductModel from '../models/ProductModel.js';
 import jwt from 'jsonwebtoken';
 import { ManagerAuth } from '../middlewares/ManagerAuth.js';
+import NotificationModel from "../models/NotificationModel.js";
+import InventoryModel from '../models/InventoryModel.js';
+import LogsModel from "../models/LogsModel.js";
 const router = express.Router();
 
 // router.post('/register', async (req, res) => {
@@ -90,8 +93,20 @@ router.post('/register', async (req, res) => {
 
     await newRequest.save();
 
+    const notification = await NotificationModel.create({
+      message: `New request for approval by ${username} for Storename : ${storeName}`,
+      type: "New Request",
+      createdAt: Date.now(),
+      expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)
+    })
+
+    const Inventory = await InventoryModel.findOne();
+    Inventory.notifications.push({ notification_id: notification._id });
+
+    await Inventory.save();
+
     res.status(201).json({
-      message: '✅ Registration request submitted. Await admin approval.',
+      message: 'Registration request submitted. Await admin approval.',
       username
     });
   } catch (err) {
@@ -105,33 +120,37 @@ router.post('/login', async (req, res) => {
     const { email, password } = req.body;
 
     if (!email || !password) {
-      return res.status(400).json({ message: '❗ Email and password are required' });
+      return res.status(400).json({ message: 'Email and password are required' });
     }
 
     const normalizedEmail = email.toLowerCase();
     const manager = await StoreManagerModel.findOne({ email: normalizedEmail });
 
     if (!manager) {
-      return res.status(404).json({ message: '❌ Manager not found' });
+      return res.status(404).json({ message: ' Manager not found' });
     }
 
     if (manager.status !== 'approved') {
-      return res.status(403).json({ message: '❌ Your account is pending admin approval.' });
+      return res.status(403).json({ message: 'Your account is pending admin approval.' });
     }
 
     const isMatch = await bcrypt.compare(password, manager.password);
     if (!isMatch) {
-      return res.status(401).json({ message: '❌ Invalid email or password' });
+      return res.status(401).json({ message: 'Invalid email or password' });
     }
 
     const store = await StoreModel.findOne({ _id: manager.storeid });
 
-    if (store.products.length === 0) {
+    if (!store) {
+      return res.status(404).json({ message: 'Store not found for this manager.' });
+    }
+
+    if (!store.products || store.products.length === 0) {
       return res.status(200).json({ redirect: true, id: store._id });
     }
 
     const token = jwt.sign(
-      { id: manager._id },
+      { id: manager._id, role: "manager" },
       process.env.JWT_SECRET,
       { expiresIn: '20h' }
     );
@@ -154,8 +173,8 @@ router.post('/login', async (req, res) => {
       }
     });
   } catch (err) {
-    console.error('❌ Login error:', err);
-    res.status(500).json({ message: '❌ Server error during login' });
+    console.error('Login error:', err);
+    res.status(500).json({ message: ' Server error during login' });
   }
 });
 
@@ -174,6 +193,7 @@ router.get('/categories', async (req, res) => {
 router.post('/:storeId/add-products', async (req, res) => {
   const { products } = req.body;
   const store = await StoreModel.findById(req.params.storeId);
+  const manager = await StoreManagerModel.findOne({ _id: store.manager });
 
   if (!store) return res.status(404).send("Store not found");
 
@@ -199,6 +219,57 @@ router.post('/:storeId/add-products', async (req, res) => {
     secure: false, // set true if HTTPS in production
     sameSite: 'lax',
   });
+
+  // const notification = await NotificationModel.create({
+  //   message: `New Store added ${store.storeName}`,
+  //   type: "New Store",
+  //   createdAt: Date.now(),
+  //   expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)
+  // })
+
+  // const logs = await LogsModel.create({
+  //   description: 'Store Products updated successfully',
+  //   action: 'UPDATE_PRODUCT',
+  //   performedBy: manager._id,
+  //   affectedResource: 'Products',
+  //   timeStamp: new Date()
+  // })
+
+  // const Inventory = await InventoryModel.findOne();
+  // Inventory.notifications.push({ notification_id: notification._id });
+
+  // store.logs.push({ logs_id: logs._id });
+  // Inventory.logs.push({ logs_id: logs._id });
+
+  // await Inventory.save();
+  // await store.save();
+
+  const notification = await NotificationModel.create({
+    message: `New products added to ${store.name}`,
+    type: "Inventory Update",
+    createdAt: Date.now(),
+    expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
+  });
+
+  const log = await LogsModel.create({
+    description: 'Store products updated successfully',
+    action: 'UPDATE_PRODUCT',
+    performedBy: manager._id,
+    affectedResource: 'Products',
+    timeStamp: new Date()
+  });
+
+  const inventory = await InventoryModel.findOne();
+  if (!inventory) return res.status(500).send("Inventory not found");
+
+  inventory.notifications.push({ notification_id: notification._id });
+  inventory.logs.push({ logs_id: log._id });
+
+  store.logs.push({ logs_id: log._id });
+
+  await inventory.save();
+  await store.save();
+
 
   res.status(200).send("Products added successfully");
 });
