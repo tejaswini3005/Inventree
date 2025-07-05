@@ -23,7 +23,7 @@
 
 .place-order-btn {
   padding: 10px 16px;
-  background-color: #5b54d4;
+  background-color: #5e57d2;
   color: white;
   border: none;
   border-radius: 8px;
@@ -33,7 +33,7 @@
 }
 
 .place-order-btn:hover {
-  background-color: #4c47bd;
+  background-color: #6f69e6;
 }
 
 .orders-table {

@@ -11,56 +11,6 @@ import InventoryModel from '../models/InventoryModel.js';
 import LogsModel from "../models/LogsModel.js";
 const router = express.Router();
 
-// router.post('/register', async (req, res) => {
-//   try {
-//     const {
-//       name,
-//       email,
-//       phone,
-//       password,
-//       storeName,
-//       storeAddress,
-//       storeCode
-//     } = req.body;
-
-//     if (!name || !email || !phone || !password || !storeName || !storeAddress) {
-//       return res.status(400).json({ message: '❌ All fields are required.' });
-//     }
-
-//     const normalizedEmail = email.toLowerCase();
-
-//     const existingApproved = await StoreManagerModel.findOne({ email: normalizedEmail });
-//     const existingPending = await PendingStoreRequest.findOne({ email: normalizedEmail });
-
-//     if (existingApproved || existingPending) {
-//       return res.status(409).json({ message: '❌ Email already exists or pending approval.' });
-//     }
-
-//     const username = normalizedEmail.split('@')[0] + '_' + Date.now();
-//     const hashedPassword = await bcrypt.hash(password, 10);
-
-//     const newRequest = new PendingStoreRequest({
-//       managerName: name,
-//       username,
-//       password: hashedPassword,
-//       phone,
-//       email: normalizedEmail,
-//       storeName,
-//       storeAddress
-//     });
-
-//     await newRequest.save();
-
-//     res.status(201).json({
-//       message: '✅ Registration request submitted. Await admin approval.',
-//       username
-//     });
-//   } catch (err) {
-//     console.error('❌ Register error:', err);
-//     res.status(500).json({ message: '❌ Failed to register store manager' });
-//   }
-// });
-
 router.post('/register', async (req, res) => {
   try {
     const { name, email, phone, password, storeName, storeAddress, storeCode } = req.body;
@@ -203,6 +153,7 @@ router.post('/:storeId/add-products', async (req, res) => {
       quantity: product.quantity,
       threshold: product.threshold,
       category: product.category,
+      lowerLimit: product.threshold
     });
   });
 
@@ -272,6 +223,120 @@ router.post('/:storeId/add-products', async (req, res) => {
 
 
   res.status(200).send("Products added successfully");
+});
+
+router.get('/products', ManagerAuth, async (req, res) => {
+  try {
+    const store = await StoreModel.findOne({ _id: req.manager.storeid })
+      .populate({
+        path: 'products.modelName',
+        model: 'ProductModel'
+      });
+
+    if (!store) {
+      return res.status(404).json({ message: 'Store not found' });
+    }
+
+    const enrichedProducts = store.products.map((storeProduct) => {
+      const productDetails = storeProduct.modelName;
+
+      return {
+        _id: storeProduct._id,
+        productId: productDetails?._id,
+        modelName: productDetails?.modelName,
+        companyName: productDetails?.companyName,
+        category: storeProduct.category || productDetails?.category,
+        costPrice: productDetails?.costPrice,
+        manufacturingDate: productDetails?.manufacturingDate,
+        dimensions: productDetails?.dimensions,
+        quantity: storeProduct.quantity,
+        quantitySold: storeProduct.quantitySold,
+        status: storeProduct.status,
+        color: storeProduct.color,
+      };
+    });
+
+    res.json({ products: enrichedProducts });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Server Error' });
+  }
+});
+
+router.post("/sold-products/:id", ManagerAuth, async (req, res) => {
+  const productId = req.params.id;
+  const { quantitySold } = req.body;
+
+  if (!quantitySold || quantitySold <= 0) {
+    return res.status(400).json({ message: "Invalid quantitySold value" });
+  }
+
+  try {
+    const store = await StoreModel.findOne({ _id: req.manager.storeid });
+
+    if (!store) {
+      return res.status(404).json({ message: "Store not found" });
+    }
+
+    // Find the product in the store
+    const product = store.products.id(productId) || store.products.find(p => p._id.toString() === productId);
+
+    if (!product) {
+      return res.status(404).json({ message: "Product not found in store" });
+    }
+
+    if (product.quantity < quantitySold) {
+      return res.status(400).json({ message: "Not enough quantity in stock" });
+    }
+
+    const item = await ProductModel.findOne({ _id: productId });
+
+    product.quantity -= quantitySold;
+    product.quantitySold += quantitySold;
+
+    if (product.quantity === 0) {
+      product.status = "OUT_OF_STOCK";
+
+      const notification = await NotificationModel.create({
+        message: `Product out of stock! :  ${item.modelName}`,
+        type: "Out of Stock",
+        createdAt: Date.now(),
+        expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)
+      });
+
+      store.notifications.push({ notification_id: notification._id });
+
+      await store.save();
+
+    }
+
+    else if (product.quantity <= product.lowerLimit) {
+
+      product.status = "LOW_STOCK";
+
+      const notification = await NotificationModel.create({
+        message: `Low Stock Alert ! :  ${item.modelName}`,
+        type: "Low Stock Alert",
+        createdAt: Date.now(),
+        expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)
+      });
+
+      store.notifications.push({ notification_id: notification._id });
+
+      await store.save();
+    }
+
+    else {
+      product.status = "IN_STOCK";
+    }
+
+    await store.save();
+
+    res.json({ message: "Product sold and stock updated successfully" });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ message: "Internal server error" });
+  }
 });
 
 router.get("/logout", ManagerAuth, (req, res) => {

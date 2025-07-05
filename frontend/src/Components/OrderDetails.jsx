@@ -20,9 +20,10 @@ const OrderDetailsModal = ({ order, onClose }) => {
         <p><strong>ID:</strong> {order._id.slice(-6).toUpperCase()}</p>
         <p><strong>Products:</strong> {productNames || "N/A"}</p>
         <p><strong>Status:</strong> {order.status}</p>
-        <p><strong>Total:</strong> ₹{order.cost}</p>
+        <p><strong>Total:</strong> ₹{order.cost}</p>  
         <p><strong>Created:</strong> {new Date(order.orderPlacedAt).toLocaleDateString()}</p>
         <p><strong>Last Updated:</strong> {new Date(order.updatedAt).toLocaleDateString()}</p>
+        <p><strong>Deliver to: </strong> {(order.address)}</p>
         <p><strong>Category:</strong> {categories}</p>
 
         <div className="modal-buttons">

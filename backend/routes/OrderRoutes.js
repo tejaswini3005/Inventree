@@ -4,7 +4,6 @@ import OrderModel from '../models/OrderModel.js';
 
 const router = express.Router();
 
-// ✅ POST: Place New Order (Store Manager)
 router.post('/', async (req, res) => {
   try {
     const { initiatedBy, storeId, address, cost, orders } = req.body;
@@ -32,7 +31,7 @@ router.post('/', async (req, res) => {
       storeId,
       cost,
       address,
-      status: 'Pending', // ✅ match enum casing
+      status: 'Pending', 
       products: transformedProducts
     });
 
@@ -44,13 +43,14 @@ router.post('/', async (req, res) => {
   }
 });
 
-// ✅ GET: Fetch All Orders (Admin + Manager)
-// ✅ Order routes file
+// GET: Fetch All Orders (Admin + Manager)
+// Order routes file
+
 router.get("/", async (req, res) => {
   try {
     const orders = await OrderModel.find()
       .populate("initiatedBy", "name")
-      .populate("products.modelName", "modelName category")  // ✅ this line is key
+      .populate("products.modelName", "modelName category") 
       .sort({ orderPlacedAt: -1 });
 
     res.json(orders);
@@ -59,8 +59,9 @@ router.get("/", async (req, res) => {
   }
 });
 
-// ✅ PUT: Update Order (Admin - Accept/Reject or Manager - Edit)
+// PUT: Update Order (Admin - Accept/Reject or Manager - Edit)
 // PUT /api/orders/:id
+
 router.put("/:id", async (req, res) => {
   try {
     const updated = await OrderModel.findByIdAndUpdate(

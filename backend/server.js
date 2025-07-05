@@ -8,7 +8,6 @@ import AdminRoutes from "./routes/LoginRoutes.js";
 import StaffRoutes from "./routes/StaffRoutes.js";
 import StoreManagerRoutes from "./routes/StoreManagerRoutes.js";
 import AddStoreRoutes from './routes/AddStore.js';
-import PendingRequestRoutes from './routes/PendingRequestRoutes.js';
 import NotificationAndLogs from "./routes/NotificationAndLogs.js";
 import ProductRoutes from './routes/ProductRoutes.js';
 import OrderRoutes from './routes/OrderRoutes.js'; // adjust path
