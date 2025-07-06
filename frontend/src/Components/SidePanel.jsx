@@ -93,12 +93,12 @@ const SidePanel = ({ active }) => {
               <Link to="/admin/returns" className="link-text">Returns</Link>
             </span>
           </li>
-          <li className={active === 'Restocks' ? 'active-link' : ''}>
+          {/* <li className={active === 'Restocks' ? 'active-link' : ''}>
             <RefreshCw />
             <span className="link-text">
               <Link to="/admin/restock" className="link-text">Restocks</Link>
             </span>
-          </li>
+          </li> */}
             <li className={active === 'Change Password' ? 'active-link' : ''}>
             <KeyRound />
             <span className="link-text">

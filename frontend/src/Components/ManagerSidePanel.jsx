@@ -11,7 +11,6 @@ import {
   LogOut,
   Menu,
   ClipboardList,
-  Warehouse,
   History,
   KeyRound,
 } from 'lucide-react';
@@ -24,7 +23,6 @@ const ManagerSidePanel = ({ active }) => {
   const toggleSidebar = () => setIsOpen(!isOpen);
 
   const handleNavClick = () => {
-    // Keep sidebar open on desktop view, only toggle on mobile
     if (window.innerWidth <= 768) {
       setTimeout(() => setIsOpen(false), 100);
     }
@@ -110,12 +108,12 @@ const ManagerSidePanel = ({ active }) => {
               <Link to="/manager/returnshistory" className="link-text">Returns History</Link>
             </span>
           </li>
-          <li className={active === 'Restock' ? 'active-link' : ''}>
+          {/* <li className={active === 'Restock' ? 'active-link' : ''}>
             <Warehouse />
             <span className="link-text">
               <Link to="/manager/request" className="link-text">Restock</Link>
             </span>
-          </li>
+          </li> */}
           <li className={active === 'Assign Tasks' ? 'active-link' : ''}>
             <ClipboardList />
             <span className="link-text">

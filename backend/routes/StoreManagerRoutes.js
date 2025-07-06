@@ -9,11 +9,12 @@ import { ManagerAuth } from '../middlewares/ManagerAuth.js';
 import NotificationModel from "../models/NotificationModel.js";
 import InventoryModel from '../models/InventoryModel.js';
 import LogsModel from "../models/LogsModel.js";
+
 const router = express.Router();
 
 router.post('/register', async (req, res) => {
   try {
-    const { name, email, phone, password, storeName, storeAddress, storeCode } = req.body;
+    const { name, email, phone, password, storeName, storeAddress } = req.body;
 
     if (!name || !email || !phone || !password || !storeName || !storeAddress) {
       return res.status(400).json({ message: '❌ All fields are required.' });
@@ -48,11 +49,10 @@ router.post('/register', async (req, res) => {
       type: "New Request",
       createdAt: Date.now(),
       expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)
-    })
+    });
 
     const Inventory = await InventoryModel.findOne();
     Inventory.notifications.push({ notification_id: notification._id });
-
     await Inventory.save();
 
     res.status(201).json({
@@ -107,7 +107,6 @@ router.post('/login', async (req, res) => {
 
     res.cookie("token", token, {
       httpOnly: true,
-      secure: false, // set true if HTTPS in production
       sameSite: 'lax',
     });
 
@@ -128,213 +127,146 @@ router.post('/login', async (req, res) => {
   }
 });
 
+router.post('/:storeId/add-products', async (req, res) => {
+  try {
+    const { products } = req.body;
+    const store = await StoreModel.findById(req.params.storeId);
+    const manager = await StoreManagerModel.findById(store.manager);
+
+    if (!store) return res.status(404).json({ message: "Store not found" });
+
+    for (const product of products) {
+      const masterProduct = await ProductModel.findById(product.modelId);
+      if (!masterProduct) continue;
+
+      store.products.push({
+        modelName: masterProduct._id,
+        quantity: product.quantity,
+        lowerLimit: product.threshold,
+        category: masterProduct.category,
+        color: masterProduct.color,
+      });
+    }
+
+    await store.save();
+
+    const notification = await NotificationModel.create({
+      message: `New products added to ${store.name}`,
+      type: "Inventory Update",
+      createdAt: Date.now(),
+      expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
+    });
+
+    const log = await LogsModel.create({
+      description: 'Store products updated successfully',
+      action: 'UPDATE_PRODUCT',
+      performedBy: manager._id,
+      affectedResource: 'Products',
+      timeStamp: new Date()
+    });
+
+    const inventory = await InventoryModel.findOne();
+    if (!inventory) return res.status(500).json({ message: "Inventory not found" });
+
+    inventory.notifications.push({ notification_id: notification._id });
+    inventory.logs.push({ logs_id: log._id });
+    store.logs.push({ logs_id: log._id });
+
+    await inventory.save();
+    await store.save();
+
+    res.status(200).json({ message: "Products added successfully" });
+
+  } catch (error) {
+    console.error("❌ Error adding products:", error);
+    res.status(500).json({ message: "Failed to add products" });
+  }
+});
+
 router.get('/categories', async (req, res) => {
   try {
     const products = await ProductModel.find();
     res.status(200).json({ products });
-  }
-
-  catch (e) {
+  } catch (e) {
     console.log(e);
     res.status(404).json({ message: "Internal server error" });
   }
 });
 
-router.post('/:storeId/add-products', async (req, res) => {
-  const { products } = req.body;
-  const store = await StoreModel.findById(req.params.storeId);
-  const manager = await StoreManagerModel.findOne({ _id: store.manager });
-
-  if (!store) return res.status(404).send("Store not found");
-
-  products.forEach(product => {
-    store.products.push({
-      modelName: product.modelId,
-      quantity: product.quantity,
-      threshold: product.threshold,
-      category: product.category,
-      lowerLimit: product.threshold
-    });
-  });
-
-  await store.save();
-
-  const token = jwt.sign(
-    { id: store.manager },
-    process.env.JWT_SECRET,
-    { expiresIn: '20h' }
-  );
-
-  res.cookie("token", token, {
-    httpOnly: true,
-    secure: false, // set true if HTTPS in production
-    sameSite: 'lax',
-  });
-
-  // const notification = await NotificationModel.create({
-  //   message: `New Store added ${store.storeName}`,
-  //   type: "New Store",
-  //   createdAt: Date.now(),
-  //   expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)
-  // })
-
-  // const logs = await LogsModel.create({
-  //   description: 'Store Products updated successfully',
-  //   action: 'UPDATE_PRODUCT',
-  //   performedBy: manager._id,
-  //   affectedResource: 'Products',
-  //   timeStamp: new Date()
-  // })
-
-  // const Inventory = await InventoryModel.findOne();
-  // Inventory.notifications.push({ notification_id: notification._id });
-
-  // store.logs.push({ logs_id: logs._id });
-  // Inventory.logs.push({ logs_id: logs._id });
-
-  // await Inventory.save();
-  // await store.save();
-
-  const notification = await NotificationModel.create({
-    message: `New products added to ${store.name}`,
-    type: "Inventory Update",
-    createdAt: Date.now(),
-    expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
-  });
-
-  const log = await LogsModel.create({
-    description: 'Store products updated successfully',
-    action: 'UPDATE_PRODUCT',
-    performedBy: manager._id,
-    affectedResource: 'Products',
-    timeStamp: new Date()
-  });
-
-  const inventory = await InventoryModel.findOne();
-  if (!inventory) return res.status(500).send("Inventory not found");
-
-  inventory.notifications.push({ notification_id: notification._id });
-  inventory.logs.push({ logs_id: log._id });
-
-  store.logs.push({ logs_id: log._id });
-
-  await inventory.save();
-  await store.save();
-
-
-  res.status(200).send("Products added successfully");
-});
-
 router.get('/products', ManagerAuth, async (req, res) => {
   try {
-    const store = await StoreModel.findOne({ _id: req.manager.storeid })
-      .populate({
-        path: 'products.modelName',
-        model: 'ProductModel'
-      });
-
-    if (!store) {
-      return res.status(404).json({ message: 'Store not found' });
-    }
+    const store = await StoreModel.findOne({ _id: req.manager.storeid }).populate('products.modelName');
+    if (!store) return res.status(404).json({ message: 'Store not found' });
 
     const enrichedProducts = store.products.map((storeProduct) => {
-      const productDetails = storeProduct.modelName;
-
+      const master = storeProduct.modelName;
       return {
         _id: storeProduct._id,
-        productId: productDetails?._id,
-        modelName: productDetails?.modelName,
-        companyName: productDetails?.companyName,
-        category: storeProduct.category || productDetails?.category,
-        costPrice: productDetails?.costPrice,
-        manufacturingDate: productDetails?.manufacturingDate,
-        dimensions: productDetails?.dimensions,
+        productId: master?._id,
+        modelName: master?.modelName,
+        companyName: master?.companyName,
+        category: storeProduct.category || master?.category,
+        costPrice: master?.costPrice,
+        manufacturingDate: master?.manufacturingDate,
+        dimensions: master?.dimensions,
         quantity: storeProduct.quantity,
         quantitySold: storeProduct.quantitySold,
         status: storeProduct.status,
-        color: storeProduct.color,
+        color: storeProduct.color || master?.color,
       };
     });
 
-    res.json({ products: enrichedProducts });
+    res.status(200).json({ products: enrichedProducts });
   } catch (err) {
-    console.error(err);
+    console.error("Error fetching store products:", err);
     res.status(500).json({ message: 'Server Error' });
   }
 });
 
 router.post("/sold-products/:id", ManagerAuth, async (req, res) => {
-  const productId = req.params.id;
-  const { quantitySold } = req.body;
-
-  if (!quantitySold || quantitySold <= 0) {
-    return res.status(400).json({ message: "Invalid quantitySold value" });
-  }
-
   try {
-    const store = await StoreModel.findOne({ _id: req.manager.storeid });
+    const { quantitySold } = req.body;
+    const store = await StoreModel.findById(req.manager.storeid).populate('products.modelName');
+    if (!store) return res.status(404).json({ message: "Store not found" });
 
-    if (!store) {
-      return res.status(404).json({ message: "Store not found" });
-    }
-
-    // Find the product in the store
-    const product = store.products.id(productId) || store.products.find(p => p._id.toString() === productId);
-
-    if (!product) {
-      return res.status(404).json({ message: "Product not found in store" });
-    }
+    const product = store.products.id(req.params.id);
+    if (!product) return res.status(404).json({ message: "Product not found" });
 
     if (product.quantity < quantitySold) {
       return res.status(400).json({ message: "Not enough quantity in stock" });
     }
 
-    const item = await ProductModel.findOne({ _id: productId });
-
     product.quantity -= quantitySold;
     product.quantitySold += quantitySold;
 
+    const masterProduct = product.modelName;
+
     if (product.quantity === 0) {
       product.status = "OUT_OF_STOCK";
-
       const notification = await NotificationModel.create({
-        message: `Product out of stock! :  ${item.modelName}`,
+        message: `Product out of stock: ${masterProduct.modelName}`,
         type: "Out of Stock",
         createdAt: Date.now(),
         expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)
       });
-
       store.notifications.push({ notification_id: notification._id });
-
-      await store.save();
-
-    }
-
-    else if (product.quantity <= product.lowerLimit) {
-
+    } else if (product.quantity <= product.lowerLimit) {
       product.status = "LOW_STOCK";
-
       const notification = await NotificationModel.create({
-        message: `Low Stock Alert ! :  ${item.modelName}`,
+        message: `Low stock alert: ${masterProduct.modelName}`,
         type: "Low Stock Alert",
         createdAt: Date.now(),
         expiresAt: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000)
       });
-
       store.notifications.push({ notification_id: notification._id });
-
-      await store.save();
-    }
-
-    else {
+    } else {
       product.status = "IN_STOCK";
     }
 
     await store.save();
-
-    res.json({ message: "Product sold and stock updated successfully" });
+    res.status(200).json({ message: "Product sold and updated successfully" });
   } catch (e) {
-    console.error(e);
+    console.error("❌ Error during sale update:", e);
     res.status(500).json({ message: "Internal server error" });
   }
 });

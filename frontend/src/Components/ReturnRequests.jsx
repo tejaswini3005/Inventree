@@ -1,29 +1,80 @@
-// src/pages/ReturnRequests.js
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import ManagerSidePanel from '../Components/ManagerSidePanel';
 import Header from '../Components/Header';
+import axios from 'axios';
 import '../Stylesheets/ReturnRequests.css';
 
 const ReturnRequests = () => {
-  const [formData, setFormData] = useState({ item: '', reason: '', quantity: '', date: '' });
-  const [requests, setRequests] = useState([]);
+  const [formData, setFormData] = useState({
+    category: '',
+    modelId: '',
+    quantity: '',
+    reason: '',
+    date: ''
+  });
+
+  const [productsByCategory, setProductsByCategory] = useState({});
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const res = await axios.get("http://localhost:5000/api/products");
+        setProductsByCategory(res.data);
+        setLoading(false);
+      } catch (err) {
+        console.error("❌ Failed to fetch products", err);
+        alert("Error fetching products");
+      }
+    };
+
+    fetchProducts();
+  }, []);
+
+  const categories = Object.keys(productsByCategory);
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    setFormData(prev => ({
+      ...prev,
+      [name]: value,
+      ...(name === 'category' ? { modelId: '' } : {})  
+    }));
   };
 
-  const handleSubmit = () => {
-    const { item, reason, quantity, date } = formData;
-    if (item && reason) {
-      setRequests([
-        ...requests,
-        {
-          ...formData,
-          id: `RR${Date.now()}`,
-          status: 'Pending',
-        },
-      ]);
-      setFormData({ item: '', reason: '', quantity: '', date: '' });
+  const handleSubmit = async () => {
+    const { category, modelId, reason, quantity, date } = formData;
+    if (!category || !modelId || !reason || !quantity || !date) {
+      return alert("⚠️ Fill all fields.");
+    }
+
+    const selectedProduct = productsByCategory[category]?.find(p => p._id === modelId);
+    if (!selectedProduct) {
+      return alert("Selected product not found.");
+    }
+
+    try {
+      await axios.post("http://localhost:5000/api/returns/create", {
+  item: selectedProduct.modelName, 
+  reason,
+  quantity,
+  date,
+  category,
+}, { withCredentials: true });
+
+
+      alert("✅ Return submitted");
+      setFormData({
+        category: '',
+        modelId: '',
+        quantity: '',
+        reason: '',
+        date: ''
+      });
+    } catch (err) {
+      console.error("❌ Return submit error:", err);
+      alert("Failed to submit return");
     }
   };
 
@@ -34,28 +85,56 @@ const ReturnRequests = () => {
         <Header />
         <div className="return-requests-container fade-in">
           <h2>📦 Request Item Return</h2>
-          <div className="return-request-form">
-            <input type="text" name="item" placeholder="Item Name" value={formData.item} onChange={handleChange} />
-            <input type="text" name="reason" placeholder="Reason for Return" value={formData.reason} onChange={handleChange} />
-            <input type="number" name="quantity" placeholder="Quantity" value={formData.quantity} onChange={handleChange} />
-            <input type="date" name="date" value={formData.date} onChange={handleChange} />
-            <button onClick={handleSubmit}>➕ Submit</button>
-          </div>
 
-          <div className="submitted-requests">
-            {requests.map((req) => (
-              <div key={req.id} className="submitted-request-card">
-                <div className="card-header">
-                  <span className="status-badge">{req.status}</span>
-                  <span className="request-id">#{req.id}</span>
-                </div>
-                <p><strong>Item:</strong> {req.item}</p>
-                <p><strong>Reason:</strong> {req.reason}</p>
-                {req.quantity && <p><strong>Quantity:</strong> {req.quantity}</p>}
-                {req.date && <p><strong>Date:</strong> {req.date}</p>}
-              </div>
-            ))}
-          </div>
+          {loading ? (
+            <p>Loading product data...</p>
+          ) : (
+            <div className="return-request-form">
+              <select name="category" value={formData.category} onChange={handleChange}>
+                <option value="">Select Category</option>
+                {categories.map((cat) => (
+                  <option key={cat} value={cat}>{cat}</option>
+                ))}
+              </select>
+
+              <select
+                name="modelId"
+                value={formData.modelId}
+                onChange={handleChange}
+                disabled={!formData.category}
+              >
+                <option value="">Select Product</option>
+                {productsByCategory[formData.category]?.map((product) => (
+                  <option key={product._id} value={product._id}>
+                    {product.modelName} (₹{product.costPrice})
+                  </option>
+                ))}
+              </select>
+
+              <input
+                type="number"
+                name="quantity"
+                placeholder="Quantity"
+                value={formData.quantity}
+                onChange={handleChange}
+                min="1"
+              />
+              <input
+                type="text"
+                name="reason"
+                placeholder="Reason for Return"
+                value={formData.reason}
+                onChange={handleChange}
+              />
+              <input
+                type="date"
+                name="date"
+                value={formData.date}
+                onChange={handleChange}
+              />
+              <button onClick={handleSubmit}>➕ Submit</button>
+            </div>
+          )}
         </div>
       </div>
     </div>

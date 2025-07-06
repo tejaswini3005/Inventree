@@ -17,20 +17,20 @@ const ManageProducts = () => {
           withCredentials: true,
         });
 
-        if (res.status === 401) {
-          alert("Login First");
-          navigate("/");
-        }
-
-        console.log('Fetched products:', res.data.products);
         setProducts(res.data.products);
+        console.log('Fetched products:', res.data.products);
       } catch (err) {
         console.error('Error fetching products:', err);
+
+        if (err.response && err.response.status === 401) {
+          alert('Session expired. Please login again.');
+          navigate('/');
+        }
       }
     };
 
     fetchProducts();
-  }, []);
+  }, [navigate]);
 
   const handleQuantityChange = (id, value) => {
     setQuantities({ ...quantities, [id]: value });
@@ -40,7 +40,7 @@ const ManageProducts = () => {
     const qty = parseInt(quantities[product._id], 10);
 
     if (!qty || qty <= 0) {
-      alert("Please enter a valid quantity.");
+      alert('Please enter a valid quantity.');
       return;
     }
 
@@ -53,11 +53,17 @@ const ManageProducts = () => {
 
       alert(res.data.message);
       setQuantities({ ...quantities, [product._id]: '' });
-      window.location.reload();
+
+      const updated = await axios.get('http://localhost:5000/storemanager/products', {
+        withCredentials: true,
+      });
+      setProducts(updated.data.products);
 
     } catch (err) {
-      console.error("Error updating sold quantity:", err);
-      alert("Error updating sold quantity.");
+      console.error('Error updating sold quantity:', err);
+      alert(
+        err.response?.data?.message || 'Error updating sold quantity.'
+      );
     }
   };
 
@@ -97,7 +103,7 @@ const ManageProducts = () => {
             <div className="product-info">
               <h4>{product.modelName}</h4>
               <p>Company: {product.companyName}</p>
-              <p>Price: ${product.costPrice}</p>
+              <p>Price: ₹{product.costPrice}</p>
               <p>Color: {product.color}</p>
               <p>Manufactured: {new Date(product.manufacturingDate).toLocaleDateString()}</p>
               <p>Available Quantity: {product.quantity}</p>

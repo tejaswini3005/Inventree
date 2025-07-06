@@ -4,21 +4,29 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import connectDB from './config/db.js';
-import AdminRoutes from "./routes/LoginRoutes.js";
-import StaffRoutes from "./routes/StaffRoutes.js";
-import StoreManagerRoutes from "./routes/StoreManagerRoutes.js";
+import AdminRoutes from './routes/LoginRoutes.js';
 import AddStoreRoutes from './routes/AddStore.js';
-import NotificationAndLogs from "./routes/NotificationAndLogs.js";
+import StoreManagerRoutes from './routes/StoreManagerRoutes.js';
+import StaffRoutes from './routes/StaffRoutes.js';
+import NotificationAndLogs from './routes/NotificationAndLogs.js';
 import ProductRoutes from './routes/ProductRoutes.js';
-import OrderRoutes from './routes/OrderRoutes.js'; // adjust path
-
+import OrderRoutes from './routes/OrderRoutes.js';
+import ReturnRoutes from "./routes/ReturnRoutes.js";
 const app = express();
+const PORT = process.env.PORT || 5000;
 
-connectDB();
+connectDB()
+  .then(() => {
+    console.log('✅ Connected to MongoDB');
+  })
+  .catch((err) => {
+    console.error('❌ MongoDB connection failed:', err.message);
+    process.exit(1); 
+  });
 
 app.use(cookieParser());
-app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 app.use(cors({
   origin: 'http://localhost:3000',
@@ -26,14 +34,14 @@ app.use(cors({
 }));
 
 app.use('/admin', AdminRoutes);
-app.use('/admin', AddStoreRoutes);
+app.use('/admin', AddStoreRoutes); 
 app.use('/storemanager', StoreManagerRoutes);
 app.use('/staff', StaffRoutes);
-app.use("/notification-logs", NotificationAndLogs);
+app.use('/notification-logs', NotificationAndLogs);
 app.use('/api/products', ProductRoutes);
-app.use('/api/orders', OrderRoutes); 
+app.use('/api/orders', OrderRoutes);
+app.use("/api/returns", ReturnRoutes);
 
-const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on port ${PORT}`);
+  console.log(`🚀 Server is running at http://localhost:${PORT}`);
 });

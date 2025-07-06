@@ -41,7 +41,24 @@ const StoreOrder = () => {
     }
   };
 
+  const handleDelivered = async (orderId) => {
+    try {
+      const res = await axios.patch(`http://localhost:5000/api/orders/${orderId}/deliver`);
+      setOrders(prev =>
+        prev.map(order =>
+          order._id === orderId ? res.data.order : order
+        )
+      );
+      alert("✅ Order marked as delivered.");
+    } catch (err) {
+      console.error("❌ Error marking as delivered:", err);
+      alert("Failed to mark as delivered.");
+    }
+  };
+
   const renderOrderRows = (order) => {
+    if (!Array.isArray(order.products)) return null; // ✅ Prevent crash
+
     return order.products.map((prod, idx) => (
       <tr key={`${order._id}-${idx}`}>
         <td>{order._id.slice(-6).toUpperCase()}</td>
@@ -57,6 +74,14 @@ const StoreOrder = () => {
             <button className="delete-btn" onClick={() => handleDelete(order._id)}>
               Delete
             </button>
+            {(order.status === "Accepted" || order.status === "Out for Delivery") && (
+              <button
+                className="deliver-btn"
+                onClick={() => handleDelivered(order._id)}
+              >
+                Delivered
+              </button>
+            )}
           </td>
         ) : null}
       </tr>

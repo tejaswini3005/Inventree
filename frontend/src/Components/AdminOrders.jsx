@@ -16,16 +16,16 @@ const AdminOrders = () => {
   const [activeOrder, setActiveOrder] = useState(null);
 
   const navigate = useNavigate();
-  // Fetch orders
+
   useEffect(() => {
     const fetchOrders = async () => {
       try {
         const res = await axios.get("http://localhost:5000/api/orders", {
-          withCredentials: true
+          withCredentials: true,
         });
 
         if (res.status === 401) {
-          alert("you need to login first");
+          alert("You need to login first");
           navigate("/");
         }
 
@@ -37,7 +37,6 @@ const AdminOrders = () => {
     fetchOrders();
   }, []);
 
-  // Toggle selection
   const toggleSelect = (id) => {
     setSelectedOrders((prev) =>
       prev.includes(id) ? prev.filter((orderId) => orderId !== id) : [...prev, id]
@@ -53,14 +52,13 @@ const AdminOrders = () => {
     }
   };
 
-  // Update status
   const handleStatusChange = async (id, newStatus) => {
     try {
       const res = await axios.put(`http://localhost:5000/api/orders/${id}`, {
         withCredentials: true,
         status: newStatus,
       });
-      
+
       setOrders((prev) =>
         prev.map((order) => (order._id === id ? res.data : order))
       );
@@ -69,14 +67,12 @@ const AdminOrders = () => {
     }
   };
 
-  // Filtered orders
   const filteredOrders = filterCategory
     ? orders.filter((order) =>
-      order.products.some((p) => p.modelName?.category === filterCategory)
-    )
+        order.products.some((p) => p.modelName?.category === filterCategory)
+      )
     : orders;
 
-  // All categories for dropdown
   const allCategories = Array.from(
     new Set(
       orders
@@ -85,18 +81,13 @@ const AdminOrders = () => {
     )
   );
 
-  // Badge styling based on status
   const getBadgeClass = (status) => {
     switch (status) {
       case "Accepted":
         return "badge accepted";
       case "Rejected":
         return "badge rejected";
-      case "Partially Shipped":
-        return "badge partially";
-      case "Out for Delivery":
-        return "badge delivery";
-      case "Fulfilled":
+      case "Delivered":
         return "badge fulfilled";
       default:
         return "badge pending";
@@ -134,7 +125,6 @@ const AdminOrders = () => {
           <table className="orders-table">
             <thead>
               <tr>
-                {/* <th></th> */}
                 <th>Order ID</th>
                 <th>Model Names</th>
                 <th>Status</th>
@@ -150,16 +140,6 @@ const AdminOrders = () => {
                   className={selectedOrders.includes(order._id) ? "selected-row" : ""}
                   onClick={() => openDetails(order)}
                 >
-                  {/* <td>
-                    <input
-                      type="checkbox"
-                      checked={selectedOrders.includes(order._id)}
-                      onChange={(e) => {
-                        e.stopPropagation();
-                        toggleSelect(order._id);
-                      }}
-                    />
-                  </td> */}
                   <td>{order._id.slice(-6).toUpperCase()}</td>
                   <td>
                     {order.products && order.products.length > 0

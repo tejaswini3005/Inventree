@@ -10,7 +10,7 @@ import AdminOrders from './Components/AdminOrders';
 import NewOrderAdmin from './Components/NewOrderAdmin';
 import OrderDetails from './Components/OrderDetails';
 import AdminReturnPage from './Components/AdminReturnPage';
-import AdminRestock from './Components/AdminRestock';
+//import AdminRestock from './Components/AdminRestock';
 import Logs from "./Components/Logs";
 import Notifications from "./Components/Notifications";
 import StoreManagerPage from './Components/StoreManagerPage';
@@ -56,7 +56,7 @@ function App() {
         <Route path='/admin/neworders' element={<NewOrderAdmin />} />
         <Route path='/admin/ordersdetail' element={<OrderDetails />} />
         <Route path='/admin/returns' element={<AdminReturnPage />} />
-        <Route path='/admin/restock' element={<AdminRestock />} />
+        {/*<Route path='/admin/restock' element={<AdminRestock />} />*/}
         <Route path="/logs" element={<Logs />} />
         <Route path="/notifications" element={<Notifications />} />
         <Route path='/admin/login' element={<AdminLogin />} />

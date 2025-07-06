@@ -1,50 +1,21 @@
 import mongoose from "mongoose";
 
-const ReturnSchema = new mongoose.Schema({
-  date: {
-    type: Date,
-    default: Date.now,
-    required: true
-  },
-
-  returnBy: {
-    type: mongoose.Schema.Types.ObjectId,
-    required: true
-  },
-
-  storeId: {
-    type: mongoose.Schema.Types.ObjectId,
-    required: true
-  },
-
-  cost: {
-    type: Number,
-    required: true
-  },
-
-  completedOn: {
-    type: Date 
-  },
-
-  address: {
+const returnSchema = new mongoose.Schema({
+  item: String,
+  reason: String,
+  quantity: Number,
+  date: String,
+  category: String, 
+  status: {
     type: String,
-    required: true
+    enum: ["Pending", "Approved", "Rejected"],
+    default: "Pending"
   },
-
-  reason: {
-    type: String,
-    required: true
-  },
-
-  products: [
-    {
-      modelName: { type: String, required: true },
-      quantity: { type: Number, required: true },
-      receivedOn: { type: Date },
-      expectedDate: { type: Date } 
-    }
-  ]
+  managerId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "StoreManagerModel"
+  }
 });
 
-const ReturnModel = mongoose.model("Return", ReturnSchema);
+const ReturnModel = mongoose.model("Return", returnSchema);
 export default ReturnModel;

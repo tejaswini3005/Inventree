@@ -24,14 +24,14 @@ router.post("/login", async (req, res) => {
     }
 
     const token = jwt.sign(
-      { user: admin.username, role : "admin" },
+      { id: admin._id, role: "admin" },
       process.env.JWT_SECRET,
       { expiresIn: '20h' }
     );
 
     res.cookie("token", token, {
       httpOnly: true,
-      secure: false, // set true if HTTPS in production
+      //secure: false, // set true if HTTPS in production
       sameSite: 'lax',
     });
 
