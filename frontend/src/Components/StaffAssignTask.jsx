@@ -1,29 +1,46 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 import '../Stylesheets/StaffAssignTask.css';
 import StaffSidePanel from './StaffSidePanel';
 import Header from './Header';
+import { CheckCircle } from 'lucide-react';
 
 const StaffAssignTask = () => {
-  const [tasks] = useState([
-    {
-      id: 'T001',
-      title: 'Inventory Count - Rack A',
-      description: 'Count all items in Rack A and report discrepancies.',
-      dueDate: '2025-06-28'
-    },
-    {
-      id: 'T002',
-      title: 'Reorganize Stationery Shelf',
-      description: 'Sort and label all stationery supplies in Shelf 3.',
-      dueDate: '2025-06-30'
-    },
-    {
-      id: 'T003',
-      title: 'Label New Accessories',
-      description: 'Attach labels to all new USB accessories in Rack D.',
-      dueDate: '2025-07-02'
+  const [tasks, setTasks] = useState([]);
+
+  const fetchTasks = async () => {
+    try {
+      const res = await axios.get('http://localhost:5000/staff/my-tasks', {
+        withCredentials: true
+      });
+      setTasks(res.data.tasks || []);
+    } catch (err) {
+      console.error('Error fetching tasks:', err);
     }
-  ]);
+  };
+
+  const markAsDone = async (index) => {
+    const taskToUpdate = tasks[index];
+
+    try {
+      await axios.post('http://localhost:5000/staff/mark-task-complete', {
+        description: taskToUpdate.description,
+        dueDate: taskToUpdate.dueDate
+      }, {
+        withCredentials: true
+      });
+
+      const updatedTasks = [...tasks];
+      updatedTasks[index].status = 'completed';
+      setTasks(updatedTasks);
+    } catch (error) {
+      console.error('Error marking task as done:', error);
+    }
+  };
+
+  useEffect(() => {
+    fetchTasks();
+  }, []);
 
   return (
     <div className="admin-dashboard">
@@ -34,12 +51,21 @@ const StaffAssignTask = () => {
           <h2>Assigned Tasks</h2>
           <div className="task-list">
             {tasks.length > 0 ? (
-              tasks.map(task => (
-                <div key={task.id} className="task-card">
-                  <h3>{task.title}</h3>
-                  <p><strong>ID:</strong> {task.id}</p>
-                  <p><strong>Description:</strong> {task.description}</p>
-                  <p><strong>Due Date:</strong> {task.dueDate}</p>
+              tasks.map((task, index) => (
+                <div
+                  key={index}
+                  className={`task-card ${task.status === 'completed' ? 'completed' : ''}`}
+                >
+                  <h3>{task.description}</h3>
+                  <p><strong>Due Date:</strong> {new Date(task.dueDate).toLocaleDateString()}</p>
+                  <p><strong>Status:</strong> {task.status || 'Pending'}</p>
+
+                  {task.status !== 'completed' && (
+                    <button onClick={() => markAsDone(index)}>
+                      <CheckCircle size={16} style={{ marginRight: '6px' }} />
+                      Mark as Done
+                    </button>
+                  )}
                 </div>
               ))
             ) : (

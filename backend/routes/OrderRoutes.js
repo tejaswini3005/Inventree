@@ -98,7 +98,7 @@ router.patch('/:id/deliver', async (req, res) => {
     try {
       await insertProductsIntoInventory(order);
     } catch (err) {
-      console.warn("⚠️ Inventory insert failed during delivery:", err.message);
+      //console.warn("⚠️ Inventory insert failed during delivery:", err.message);
     }
 
     res.json({ message: '✅ Order marked as delivered', order });

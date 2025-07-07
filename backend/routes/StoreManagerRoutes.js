@@ -106,7 +106,7 @@ router.post('/login', async (req, res) => {
       { expiresIn: '20h' }
     );
 
-    res.cookie("token", token, {
+    res.cookie("managertoken", token, {
       httpOnly: true,
       sameSite: 'lax',
     });
@@ -330,7 +330,7 @@ router.delete("/deletestaff/:id", ManagerAuth, async (req, res) => {
 });
 
 router.get("/logout", ManagerAuth, (req, res) => {
-  res.clearCookie("token", {
+  res.clearCookie("managertoken", {
     httpOnly: true,
     secure: false,
     sameSite: 'lax',

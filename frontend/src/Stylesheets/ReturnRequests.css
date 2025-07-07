@@ -17,6 +17,18 @@
   gap: 10px;
 }
 
+.loading {
+  font-size: 16px;
+  color: #777;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spin {
+  animation: spin 1s linear infinite;
+}
+
 .return-request-form {
   display: flex;
   flex-wrap: wrap;
@@ -24,20 +36,23 @@
   margin-bottom: 30px;
 }
 
+.return-request-form select,
 .return-request-form input {
   padding: 12px 14px;
   border-radius: 10px;
   border: 1px solid #ccc;
   font-size: 15px;
   width: 210px;
-  transition: border-color 0.3s;
+  transition: border-color 0.3s, box-shadow 0.2s;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
   background: #fff;
 }
 
+.return-request-form select:focus,
 .return-request-form input:focus {
   outline: none;
   border-color: #5b54d4;
+  box-shadow: 0 0 0 3px rgba(91, 84, 212, 0.15);
 }
 
 .return-request-form button {
@@ -51,53 +66,13 @@
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(91, 84, 212, 0.3);
   transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
 }
 
 .return-request-form button:hover {
   background: linear-gradient(to right, #4c47bd, #5b54d4);
   transform: scale(1.03);
-}
-
-.submitted-requests {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.submitted-request-card {
-  background: white;
-  border-radius: 14px;
-  padding: 20px 22px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-  border-left: 5px solid #6a5acd;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  animation: fadeInUp 0.4s ease-in-out;
-}
-
-.submitted-request-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.status-badge {
-  background-color: #ffeaa7;
-  color: #6c5ce7;
-  font-size: 13px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-weight: 600;
-}
-
-.request-id {
-  font-size: 13px;
-  font-weight: 500;
-  color: #999;
 }
 
 @keyframes fadeInSlide {
@@ -111,13 +86,8 @@
   }
 }
 
-@keyframes fadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0px);
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }

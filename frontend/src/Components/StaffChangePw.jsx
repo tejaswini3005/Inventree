@@ -4,16 +4,18 @@ import Header from './Header';
 import '../Stylesheets/Changepw.css';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { KeyRound } from 'lucide-react';
-//import ManagerSidePanel from './ManagerSidePanel';
+import { KeyRound, Eye, EyeOff } from 'lucide-react';
 
 const StaffChangePw = () => {
   const [oldPw, setOldPw] = useState('');
   const [newPw, setNewPw] = useState('');
   const [confirmPw, setConfirmPw] = useState('');
+  const [showOldPw, setShowOldPw] = useState(false);
+  const [showNewPw, setShowNewPw] = useState(false);
+  const [showConfirmPw, setShowConfirmPw] = useState(false);
 
   const validatePassword = (password) => {
-    return password.length >= 6; // add more conditions if needed
+    return password.length >= 6;
   };
 
   const handleChangePassword = (e) => {
@@ -34,7 +36,7 @@ const StaffChangePw = () => {
       return;
     }
 
-    // Simulate password change success
+    // Simulate success
     toast.success('Password changed successfully!');
     setOldPw('');
     setNewPw('');
@@ -54,28 +56,49 @@ const StaffChangePw = () => {
             </h2>
             <form className="changepw-form" onSubmit={handleChangePassword}>
               <label>Old Password</label>
-              <input
-                type="password"
-                value={oldPw}
-                onChange={(e) => setOldPw(e.target.value)}
-                required
-              />
+              <div className="pw-input-wrapper">
+                <input
+                  type={showOldPw ? 'text' : 'password'}
+                  value={oldPw}
+                  onChange={(e) => setOldPw(e.target.value)}
+                  required
+                />
+                {showOldPw ? (
+                  <EyeOff className="eye-icon" size={18} onClick={() => setShowOldPw(false)} />
+                ) : (
+                  <Eye className="eye-icon" size={18} onClick={() => setShowOldPw(true)} />
+                )}
+              </div>
 
               <label>New Password</label>
-              <input
-                type="password"
-                value={newPw}
-                onChange={(e) => setNewPw(e.target.value)}
-                required
-              />
+              <div className="pw-input-wrapper">
+                <input
+                  type={showNewPw ? 'text' : 'password'}
+                  value={newPw}
+                  onChange={(e) => setNewPw(e.target.value)}
+                  required
+                />
+                {showNewPw ? (
+                  <EyeOff className="eye-icon" size={18} onClick={() => setShowNewPw(false)} />
+                ) : (
+                  <Eye className="eye-icon" size={18} onClick={() => setShowNewPw(true)} />
+                )}
+              </div>
 
               <label>Confirm New Password</label>
-              <input
-                type="password"
-                value={confirmPw}
-                onChange={(e) => setConfirmPw(e.target.value)}
-                required
-              />
+              <div className="pw-input-wrapper">
+                <input
+                  type={showConfirmPw ? 'text' : 'password'}
+                  value={confirmPw}
+                  onChange={(e) => setConfirmPw(e.target.value)}
+                  required
+                />
+                {showConfirmPw ? (
+                  <EyeOff className="eye-icon" size={18} onClick={() => setShowConfirmPw(false)} />
+                ) : (
+                  <Eye className="eye-icon" size={18} onClick={() => setShowConfirmPw(true)} />
+                )}
+              </div>
 
               <button type="submit" className="changepw-btn">
                 Update Password

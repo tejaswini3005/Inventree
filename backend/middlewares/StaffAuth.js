@@ -2,7 +2,7 @@ import StaffModel from "../models/StaffModel.js";
 import jwt from 'jsonwebtoken';
 
 export const StaffAuth = async (req, res, next) => {
-    const token = req.cookies?.token;
+    const token = req.cookies?.stafftoken;
     try {
         if (!token) {
             return res.status(401).json({ error: "Please login first" });

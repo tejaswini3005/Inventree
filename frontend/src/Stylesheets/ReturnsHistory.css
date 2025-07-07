@@ -1,15 +1,17 @@
+/* ReturnsHistory.css */
+
 .returns-history-container {
   padding: 30px 40px;
   background: linear-gradient(135deg, #f7f9fc, #eef2f5);
   flex: 1;
   overflow-y: auto;
+  border-radius: 12px;
   animation: fadeInSlide 0.5s ease-in-out;
-  border-radius: 8px;
 }
 
 .returns-history-container h2 {
   font-size: 26px;
-  color: #3d3d5c;
+  color: #2f3542;
   margin-bottom: 24px;
   font-weight: 700;
   display: flex;
@@ -26,8 +28,8 @@
 .return-history-card {
   background: #ffffff;
   border-radius: 14px;
-  padding: 20px 22px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  padding: 22px 26px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
   border-left: 6px solid #ccc;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   animation: fadeInUp 0.4s ease-in-out;
@@ -35,15 +37,17 @@
 
 .return-history-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
 }
 
 .return-history-card.approved {
   border-color: #2ecc71;
 }
+
 .return-history-card.rejected {
   border-color: #e74c3c;
 }
+
 .return-history-card.pending {
   border-color: #f39c12;
 }
@@ -57,18 +61,18 @@
 
 .request-id {
   font-size: 14px;
-  color: #888;
+  color: #666;
   font-weight: 500;
 }
 
 .status-badge {
-  padding: 5px 12px;
+  padding: 6px 14px;
   border-radius: 20px;
   font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: white;
+  letter-spacing: 0.6px;
+  color: #fff;
   animation: pulse 2s infinite;
 }
 
@@ -82,7 +86,19 @@
 
 .status-badge.pending {
   background-color: #f39c12;
-  color: #fff;
+}
+
+.return-history-card p {
+  margin: 4px 0;
+  font-size: 15px;
+  color: #444;
+  line-height: 1.4;
+}
+
+.error {
+  color: #e74c3c;
+  font-weight: 500;
+  margin-top: 10px;
 }
 
 @keyframes fadeInSlide {
@@ -103,7 +119,7 @@
   }
   100% {
     opacity: 1;
-    transform: translateY(0px);
+    transform: translateY(0);
   }
 }
 
@@ -112,6 +128,20 @@
     transform: scale(1);
   }
   50% {
-    transform: scale(1.05);
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 600px) {
+  .returns-history-container {
+    padding: 20px;
+  }
+
+  .return-history-card {
+    padding: 18px 20px;
+  }
+
+  .returns-history-container h2 {
+    font-size: 22px;
   }
 }

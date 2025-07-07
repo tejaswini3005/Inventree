@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
-//import ManagerSidePanel from './ManagerSidePanel';
 import Header from './Header';
+import ManagerSidePanel from './ManagerSidePanel';
 import '../Stylesheets/Changepw.css';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import { KeyRound } from 'lucide-react';
-import ManagerSidePanel from './ManagerSidePanel';
+import { KeyRound, Eye, EyeOff } from 'lucide-react';
 
 const ManagerChangePw = () => {
   const [oldPw, setOldPw] = useState('');
   const [newPw, setNewPw] = useState('');
   const [confirmPw, setConfirmPw] = useState('');
+  const [showOld, setShowOld] = useState(false);
+  const [showNew, setShowNew] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
 
-  const validatePassword = (password) => {
-    return password.length >= 6; // add more conditions if needed
-  };
+  const validatePassword = (password) => password.length >= 6;
 
   const handleChangePassword = (e) => {
     e.preventDefault();
@@ -34,8 +34,7 @@ const ManagerChangePw = () => {
       return;
     }
 
-    // Simulate password change success
-    toast.success('Password changed successfully!');
+    toast.success('✅ Password changed successfully!');
     setOldPw('');
     setNewPw('');
     setConfirmPw('');
@@ -46,36 +45,55 @@ const ManagerChangePw = () => {
       <ManagerSidePanel active="Change Password" />
       <div className="main-section">
         <Header />
-        <div className="changepw-wrapper">
-          <div className="changepw-page fade-in">
+        <div className="changepw-wrapper fade-in">
+          <div className="changepw-page">
             <h2 className="changepw-title">
               <KeyRound size={24} style={{ marginRight: '8px' }} />
               Change Password
             </h2>
             <form className="changepw-form" onSubmit={handleChangePassword}>
+              {/* Old Password */}
               <label>Old Password</label>
-              <input
-                type="password"
-                value={oldPw}
-                onChange={(e) => setOldPw(e.target.value)}
-                required
-              />
+          <div className="pw-input-wrapper">
+  <input
+    type={showOld ? 'text' : 'password'}
+    value={oldPw}
+    onChange={(e) => setOldPw(e.target.value)}
+    required
+  />
+  <span onClick={() => setShowOld(!showOld)} className="eye-icon">
+    {showOld ? <EyeOff size={18} /> : <Eye size={18} />}
+  </span>
+</div>
 
+
+              {/* New Password */}
               <label>New Password</label>
-              <input
-                type="password"
-                value={newPw}
-                onChange={(e) => setNewPw(e.target.value)}
-                required
-              />
+              <div className="pw-input-wrapper">
+                <input
+                  type={showNew ? 'text' : 'password'}
+                  value={newPw}
+                  onChange={(e) => setNewPw(e.target.value)}
+                  required
+                />
+                <span onClick={() => setShowNew(!showNew)} className="eye-icon">
+                  {showNew ? <EyeOff size={18} /> : <Eye size={18} />}
+                </span>
+              </div>
 
+              {/* Confirm New Password */}
               <label>Confirm New Password</label>
-              <input
-                type="password"
-                value={confirmPw}
-                onChange={(e) => setConfirmPw(e.target.value)}
-                required
-              />
+              <div className="pw-input-wrapper">
+                <input
+                  type={showConfirm ? 'text' : 'password'}
+                  value={confirmPw}
+                  onChange={(e) => setConfirmPw(e.target.value)}
+                  required
+                />
+                <span onClick={() => setShowConfirm(!showConfirm)} className="eye-icon">
+                  {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+                </span>
+              </div>
 
               <button type="submit" className="changepw-btn">
                 Update Password

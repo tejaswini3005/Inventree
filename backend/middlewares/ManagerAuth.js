@@ -1,7 +1,7 @@
 import StoreManagerModel from "../models/StoreManagerModel.js";
 import jwt from "jsonwebtoken";
 export const ManagerAuth = async (req, res, next) => {
-  const token = req.cookies?.token;
+  const token = req.cookies?.managertoken;
   if (!token) {
     return res.status(401).json({ error: "Please login first" });
   }

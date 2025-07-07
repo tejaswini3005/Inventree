@@ -84,7 +84,7 @@ router.post("/login", async (req, res) => {
       { expiresIn: '20h' }
     );
 
-    res.cookie("token", token, {
+    res.cookie("stafftoken", token, {
       httpOnly: true,
       secure: false,
       sameSite: 'lax',
@@ -182,9 +182,159 @@ router.post('/product/sell', async (req, res) => {
     return res.status(500).json({ message: "Internal server error" });
   }
 });
+// ***********************************************************************************************
+router.post("/assign-task", async (req, res) => {
+  try {
+    const { staffId, description, dueDate } = req.body;
 
+    if (!staffId || !description || !dueDate) {
+      return res.status(400).json({ message: "All fields are required" });
+    }
+
+    const staff = await StaffModel.findById(staffId);
+    if (!staff) return res.status(404).json({ message: "Staff not found" });
+
+    const newTask = {
+      description,
+      assignedAt: new Date(),
+      dueDate: new Date(dueDate),
+      status: "pending"
+    };
+
+    staff.tasks.push(newTask);
+    await staff.save();
+
+    res.status(200).json({ message: "Task assigned successfully" });
+  } catch (e) {
+    console.error("Error assigning task:", e);
+    res.status(500).json({ message: "Server error while assigning task" });
+  }
+});
+
+// ✅ NEW: Get all tasks for a staff (protected route)
+// router.get("/my-tasks", StaffAuth, async (req, res) => {
+//   try {
+//     const staff = await StaffModel.findOne({ username: req.staff.username });
+//     if (!staff) return res.status(404).json({ message: "Staff not found" });
+
+//     res.status(200).json(staff.tasks);
+//   } catch (e) {
+//     console.error("Error fetching tasks:", e);
+//     res.status(500).json({ message: "Server error" });
+//   }
+// });
+
+router.get("/my-tasks", StaffAuth, async (req, res) => {
+  try {
+    // Allow manager to pass staffId in query
+    const staffId = req.query.staffId;
+
+    let staff;
+    if (staffId) {
+      staff = await StaffModel.findById(staffId);
+    } else {
+      staff = await StaffModel.findOne({ username: req.staff.username });
+    }
+
+    if (!staff) {
+      return res.status(404).json({ message: "Staff not found" });
+    }
+
+    res.status(200).json({ tasks: staff.tasks });
+  } catch (e) {
+    console.error("Error fetching tasks:", e);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+
+
+router.post("/mark-task-complete", StaffAuth, async (req, res) => {
+  try {
+    const { description, dueDate } = req.body;
+
+    const staff = await StaffModel.findOne({ username: req.staff.username });
+    if (!staff) return res.status(404).json({ message: "Staff not found" });
+
+    // ⛔ OLD (remove this block)
+    // if (taskIndex < 0 || taskIndex >= staff.tasks.length) {
+    //   return res.status(400).json({ message: "Invalid task index" });
+    // }
+
+    // ✅ NEW: Find the task by description + dueDate
+    const task = staff.tasks.find(t =>
+      t.description === description &&
+      new Date(t.dueDate).toISOString() === new Date(dueDate).toISOString()
+    );
+
+    if (!task) {
+      return res.status(404).json({ message: "Task not found" });
+    }
+
+    task.status = "completed";
+    await staff.save();
+
+    res.status(200).json({ message: "Task marked as completed" });
+  } catch (e) {
+    console.error("Error marking task done:", e);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+router.post("/delete-task", StaffAuth, async (req, res) => {
+  try {
+    const { staffId, description, dueDate } = req.body;
+    if (!staffId || !description || !dueDate)
+      return res.status(400).json({ message: "Missing fields" });
+
+    const staff = await StaffModel.findById(staffId);
+    if (!staff) return res.status(404).json({ message: "Staff not found" });
+
+    staff.tasks = staff.tasks.filter(
+      t =>
+        !(
+          t.description === description &&
+          new Date(t.dueDate).toISOString() === new Date(dueDate).toISOString()
+        )
+    );
+
+    await staff.save();
+    res.status(200).json({ message: "Task deleted" });
+  } catch (e) {
+    console.error("Error deleting task:", e);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+router.post("/edit-task", StaffAuth, async (req, res) => {
+  try {
+    const { staffId, originalDescription, originalDueDate, newDescription, newDueDate, newPriority } = req.body;
+
+    const staff = await StaffModel.findById(staffId);
+    if (!staff) return res.status(404).json({ message: "Staff not found" });
+
+    const task = staff.tasks.find(
+      t =>
+        t.description === originalDescription &&
+        new Date(t.dueDate).toISOString() === new Date(originalDueDate).toISOString()
+    );
+
+    if (!task) return res.status(404).json({ message: "Task not found" });
+
+    if (newDescription) task.description = newDescription;
+    if (newDueDate) task.dueDate = new Date(newDueDate);
+    if (newPriority) task.priority = newPriority;
+
+    await staff.save();
+    res.status(200).json({ message: "Task updated" });
+  } catch (e) {
+    console.error("Error editing task:", e);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// ***********************************************************************************************
 router.get("/logout", (req, res) => {
-  res.clearCookie("token", {
+  res.clearCookie("stafftoken", {
     httpOnly: true,
     secure: false,
     sameSite: 'lax',

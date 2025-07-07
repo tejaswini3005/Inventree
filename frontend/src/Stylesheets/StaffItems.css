@@ -8,9 +8,13 @@
 }
 
 .staff-items-container h2 {
-  font-size: 22px;
-  color: #333;
-  margin-bottom: 20px;
+  font-size: 26px;
+  color: #3d3d5c;
+  margin-bottom: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .filter-section {
@@ -21,43 +25,97 @@
 }
 
 .filter-section select {
-  padding: 10px;
-  border-radius: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
   border: 1px solid #ccc;
+  font-size: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  background-color: #fff;
+  transition: all 0.2s ease;
+}
+
+.filter-section select:focus {
+  border-color: #6c63ff;
+  outline: none;
 }
 
 .item-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 20px;
 }
 
 .item-card {
   background: white;
-  border-radius: 12px;
-  padding: 18px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease;
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   border-left: 6px solid #bbb;
+  animation: fadeInUp 0.4s ease;
 }
 
 .item-card:hover {
   transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
 }
 
 .item-card.available {
-  border-color: #27ae60;
+  border-left-color: #27ae60;
 }
 
 .item-card.lowstock {
-  border-color: #f39c12;
+  border-left-color: #f39c12;
 }
 
 .item-card.outofstock {
-  border-color: #e74c3c;
+  border-left-color: #e74c3c;
 }
+
+.item-card p {
+  font-size: 15px;
+  margin: 6px 0;
+  color: #333;
+}
+
+.sell-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sell-controls input {
+  width: 100px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.sell-controls input:focus {
+  outline: none;
+  border-color: #6c63ff;
+}
+
+.sell-controls button {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.sell-controls button:hover {
+  background-color: #218838;
+}
+
 .view-btn {
-  margin-top: 10px;
+  margin-top: 14px;
   background-color: #6c63ff;
   color: white;
   padding: 8px 14px;
@@ -65,11 +123,19 @@
   border-radius: 6px;
   font-weight: 500;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: background-color 0.2s;
 }
 
 .view-btn:hover {
-  background-color: #554ee0;
+  background-color: #524ae0;
+}
+
+.no-results {
+  text-align: center;
+  color: #777;
+  font-style: italic;
+  margin-top: 40px;
+  font-size: 16px;
 }
 
 @keyframes fadeInSlide {
@@ -78,6 +144,17 @@
     transform: translateY(10px);
   }
   to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
     opacity: 1;
     transform: translateY(0);
   }

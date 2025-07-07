@@ -32,7 +32,7 @@ router.post("/login", async (req, res) => {
       { expiresIn: '20h' }
     );
 
-    res.cookie("token", token, {
+    res.cookie("admintoken", token, {
       httpOnly: true,
       secure: false,
       sameSite: 'lax',
@@ -318,7 +318,7 @@ router.delete('/delete-store-request/:id', async (req, res) => {
 });
 
 router.get("/logout", (req, res) => {
-  res.clearCookie("token", {
+  res.clearCookie("admintoken", {
     httpOnly: true,
     secure: false,
     sameSite: 'lax',
