@@ -41,6 +41,7 @@ import StaffChangePw from './Components/StaffChangePw';
 import ManagerChangePw from './Components/ManagerChangePw';
 import CompleteDetails from './Components/CompleteDetails';
 import EditOrder from './Components/EditOrder';
+import StaffRegistrationForm from './Components/StaffRegistration';
 function App() {
   return (
     <BrowserRouter>
@@ -83,13 +84,15 @@ function App() {
 
         {/* Staff pages. */}
         <Route path='/staff/dashboard' element={<StaffDashboardPage />} />
-        <Route path="/staff/register" element={<StaffRegister />} />
+        <Route path="/staff/register" element={<StaffRegistrationForm />} />
         <Route path="/staff/login" element={<StaffLogin />} />
         <Route path='/staff/inventory' element={<StaffItems />} />
         <Route path='/staff/product-view' element={<ProductView />} />
         <Route path='/staff/requests' element={<StaffRequests />} />
         <Route path='/staff/tasks' element={<StaffAssignTask />} />
         <Route path='/staff/changepw' element={<StaffChangePw />} />
+
+
       </Routes>
     </BrowserRouter>
   );

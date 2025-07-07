@@ -14,6 +14,9 @@ const StaffSchema = new mongoose.Schema({
     }],
     storeid: {
         type: mongoose.Schema.Types.ObjectId
+    },
+    verified : {
+        type : Boolean
     }
 });
 

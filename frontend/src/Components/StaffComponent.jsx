@@ -1,46 +1,130 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 import '../Stylesheets/Staff.css';
 import { useNavigate } from 'react-router-dom';
 
-const staffList = [
-  { id: 'SM001', name: 'Alice Johnson', phone: '+1 234 567 8901' },
-  { id: 'SM002', name: 'Bob Smith', phone: '+1 987 654 3210' },
-  { id: 'SM003', name: 'Carol Lee', phone: '+1 555 123 4567' },
-];
-
 const StaffComponent = () => {
+  const [staffList, setStaffList] = useState([]);
+  const [pendingList, setPendingList] = useState([]);
+  const [selectedPending, setSelectedPending] = useState(null);
 
   const navigate = useNavigate();
 
   const addnew = () => {
     navigate("/manager/addstaff");
-  }
+  };
+
+  const fetchStaff = async () => {
+    try {
+      const res = await axios.get("http://localhost:5000/storemanager/getstaffdetails", {
+        withCredentials: true
+      });
+
+      const allStaff = res.data.staff;
+      const verified = allStaff.filter(s => s.verified);
+      const pending = allStaff.filter(s => !s.verified);
+
+      setStaffList(verified);
+      setPendingList(pending);
+    } catch (err) {
+      console.error("Error fetching staff:", err);
+      alert("Could not fetch staff details.");
+    }
+  };
+
+  const handleAccept = async () => {
+    try {
+      await axios.post("http://localhost:5000/storemanager/approvestaff", {
+        staffId: selectedPending
+      }, { withCredentials: true });
+
+      alert("Staff approved!");
+      setSelectedPending(null);
+      fetchStaff();
+    } catch (err) {
+      console.error("Error approving staff:", err);
+      alert("Could not approve staff.");
+    }
+  };
+
+  const handleDelete = async () => {
+    try {
+      await axios.delete(`http://localhost:5000/storemanager/deletestaff/${selectedPending}`, {
+        withCredentials: true
+      });
+
+      alert("Staff deleted.");
+      setSelectedPending(null);
+      fetchStaff();
+    } catch (err) {
+      console.error("Error deleting staff:", err);
+      alert("Could not delete staff.");
+    }
+  };
+
+  useEffect(() => {
+    fetchStaff();
+  }, []);
+
+  const selectedStaff = pendingList.find(p => p._id === selectedPending);
 
   return (
     <div className="staff-section">
       <div className="staff-header">
         <h2>Staff</h2>
-        <button className="add-new-btn" onClick={addnew}>Add New</button>
       </div>
-      <div className="staff-table-container">
-        <table className="staff-table">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Staff ID</th>
-              <th>Phone Number</th>
-            </tr>
-          </thead>
-          <tbody>
-            {staffList.map((staff) => (
-              <tr key={staff.id}>
-                <td>{staff.name}</td>
-                <td>{staff.id}</td>
-                <td>{staff.phone}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+
+      <div className="dropdown-section">
+        <label htmlFor="pending-select">Pending Requests:</label>
+        <select
+          id="pending-select"
+          onChange={(e) => setSelectedPending(e.target.value)}
+        >
+          <option value="">-- Select Pending Staff --</option>
+          {pendingList.map(staff => (
+            <option key={staff._id} value={staff._id}>
+              {staff.name} ({staff.username})
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {selectedStaff && (
+        <div className="pending-card">
+          <h3>{selectedStaff.name}</h3>
+          <p><strong>Email:</strong> {selectedStaff.email}</p>
+          <p><strong>Phone:</strong> {selectedStaff.PhoneNo}</p>
+          <p><strong>Username:</strong> {selectedStaff.username}</p>
+          <div className="card-buttons">
+            <button className="accept-btn" onClick={handleAccept}>Accept</button>
+            <button className="delete-btn" onClick={handleDelete}>Delete</button>
+          </div>
+        </div>
+      )}
+
+      <div className="verified-staff-cards">
+        {staffList.map((staff) => (
+          <div key={staff._id} className="staff-card">
+            <h3>{staff.name}</h3>
+            <p><strong>Email:</strong> {staff.email}</p>
+            <p><strong>Phone:</strong> {staff.PhoneNo}</p>
+            <p><strong>Username:</strong> {staff.username}</p>
+            <p><strong>Tasks:</strong></p>
+            {staff.tasks.length > 0 ? (
+              <ul>
+                {staff.tasks.map((task, idx) => (
+                  <li key={idx}>
+                    <strong>{task.description}</strong><br />
+                    Assigned: {new Date(task.assignedAt).toLocaleDateString()}<br />
+                    Due: {new Date(task.dueDate).toLocaleDateString()}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p>No tasks assigned.</p>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );

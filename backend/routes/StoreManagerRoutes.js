@@ -9,6 +9,7 @@ import { ManagerAuth } from '../middlewares/ManagerAuth.js';
 import NotificationModel from "../models/NotificationModel.js";
 import InventoryModel from '../models/InventoryModel.js';
 import LogsModel from "../models/LogsModel.js";
+import StaffModel from '../models/StaffModel.js';
 
 const router = express.Router();
 
@@ -267,6 +268,63 @@ router.post("/sold-products/:id", ManagerAuth, async (req, res) => {
     res.status(200).json({ message: "Product sold and updated successfully" });
   } catch (e) {
     console.error("❌ Error during sale update:", e);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+router.get("/getstaffdetails", ManagerAuth, async (req, res) => {
+  try {
+    const manager = req.manager;
+    const store = await StoreModel.findOne({ _id: manager.storeid });
+
+    if (!store) {
+      return res.status(404).json({ message: "Store not found" });
+    }
+
+    const staff = await Promise.all(
+      store.staffs.map(async (id) => {
+        const prod = await StaffModel.findById(id);
+        return prod;
+      })
+    );
+
+    res.status(200).json({ staff });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+router.post("/approvestaff", ManagerAuth, async (req, res) => {
+  try {
+    const { staffId } = req.body;
+    await StaffModel.findByIdAndUpdate(staffId, { verified: true });
+    res.status(200).json({ message: "Staff approved" });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error approving staff" });
+  }
+});
+
+router.delete("/deletestaff/:id", ManagerAuth, async (req, res) => {
+  try {
+    const staffId = req.params.id;
+
+    // Delete staff document
+    const deletedStaff = await StaffModel.findByIdAndDelete(staffId);
+    if (!deletedStaff) {
+      return res.status(404).json({ message: "Staff not found" });
+    }
+
+    // Remove staff ID from store's staffs array
+    await StoreModel.updateOne(
+      { _id: deletedStaff.storeid },
+      { $pull: { staffs: staffId } }
+    );
+
+    res.status(200).json({ message: "Staff deleted successfully" });
+  } catch (err) {
+    console.error("Error deleting staff:", err);
     res.status(500).json({ message: "Internal server error" });
   }
 });

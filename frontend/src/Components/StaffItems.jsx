@@ -1,91 +1,59 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../Stylesheets/StaffItems.css';
 import StaffSidePanel from './StaffSidePanel';
 import Header from './Header';
+import axios from 'axios';
 
 const StaffItems = () => {
   const navigate = useNavigate();
+  const [items, setItems] = useState([]);
   const [categoryFilter, setCategoryFilter] = useState('');
+  const [quantities, setQuantities] = useState({});
 
-  const items = [
-    {
-      id: 'I001',
-      name: 'Logitech Mouse',
-      category: 'Electronics',
-      quantity: 34,
-      status: 'Available',
-      description: 'Wireless ergonomic mouse',
-      supplier: 'Logitech India Pvt. Ltd.',
-      warranty: '1 Year',
-      location: 'Shelf A1'
-    },
-    {
-      id: 'I002',
-      name: 'HP Keyboard',
-      category: 'Electronics',
-      quantity: 12,
-      status: 'Low Stock',
-      description: 'Wired full-size keyboard',
-      supplier: 'HP Distributors',
-      warranty: '6 Months',
-      location: 'Shelf A2'
-    },
-    {
-      id: 'I003',
-      name: 'A4 Sheets (500)',
-      category: 'Stationery',
-      quantity: 50,
-      status: 'Available',
-      description: 'Ream of A4 size printing paper',
-      supplier: 'PaperMart',
-      warranty: 'N/A',
-      location: 'Rack B1'
-    },
-    {
-      id: 'I004',
-      name: 'USB Cable',
-      category: 'Accessories',
-      quantity: 0,
-      status: 'Out of Stock',
-      description: 'Type-C to USB 3.0 cable',
-      supplier: 'Cable House',
-      warranty: '3 Months',
-      location: 'Rack C2'
-    },
-    {
-      id: 'I005',
-      name: 'Dell Monitor',
-      category: 'Electronics',
-      quantity: 5,
-      status: 'Low Stock',
-      description: '24-inch Full HD LED monitor',
-      supplier: 'Dell India Ltd.',
-      warranty: '3 Years',
-      location: 'Shelf A3'
-    },
-    {
-      id: 'I006',
-      name: 'Stapler',
-      category: 'Stationery',
-      quantity: 0,
-      status: 'Out of Stock',
-      description: 'Heavy-duty office stapler',
-      supplier: 'OfficeSupply Co.',
-      warranty: '1 Year',
-      location: 'Rack B2'
+  useEffect(() => {
+    const fetchItems = async () => {
+      try {
+        const res = await axios.get(`http://localhost:5000/staff/products`, {
+          withCredentials : true
+        });
+        setItems(res.data);
+      } catch (err) {
+        console.error('Error fetching items:', err);
+        alert('Failed to fetch products');
+      }
+    };
+
+    fetchItems();
+  }, []);
+
+  const handleSell = async (product) => {
+    const modelId = product.modelDetails._id;
+    const quantity = parseInt(quantities[modelId]) || 0;
+
+    if (quantity <= 0) return alert("Please enter a valid quantity");
+
+    try {
+      await axios.post('http://localhost:5000/staff/product/sell', {
+        storeId: product.storeId,
+        modelId,
+        quantity,
+        withCredentials : true
+      });
+
+      alert("Product marked as sold");
+      window.location.reload();
+    } catch (err) {
+      console.error(err);
+      alert(err.response?.data?.message || "Error marking as sold");
     }
-  ];
+  };
 
   const filteredItems = categoryFilter
-    ? items.filter((item) => item.category === categoryFilter)
+    ? items.filter(item => item.modelDetails?.category === categoryFilter)
     : items;
 
-  const categories = [...new Set(items.map(item => item.category))];
-
-  const handleView = (product) => {
-    navigate('/staff/product-view', { state: { product } });
-  };
+  const categories = [...new Set(items.map(item => item.modelDetails?.category).filter(Boolean))];
 
   return (
     <div className="admin-dashboard">
@@ -103,18 +71,46 @@ const StaffItems = () => {
               ))}
             </select>
           </div>
+
           <div className="item-list">
             {filteredItems.length > 0 ? (
-              filteredItems.map(item => (
-                <div key={item.id} className={`item-card ${item.status.replace(/\s+/g, '').toLowerCase()}`}>
-                  <p><strong>ID:</strong> {item.id}</p>
-                  <p><strong>Name:</strong> {item.name}</p>
-                  <p><strong>Category:</strong> {item.category}</p>
-                  <p><strong>Quantity:</strong> {item.quantity}</p>
-                  <p><strong>Status:</strong> {item.status}</p>
-                  <button className="view-btn" onClick={() => handleView(item)}>View Details</button>
-                </div>
-              ))
+              filteredItems.map(product => {
+                const model = product.modelDetails || {};
+                const modelId = model._id;
+
+                return (
+                  <div key={product._id} className={`item-card ${product.status.replace(/\s+/g, '').toLowerCase()}`}>
+                    <p><strong>Name:</strong> {model.modelName || 'N/A'}</p>
+                    <p><strong>Category:</strong> {model.category || 'N/A'}</p>
+                    <p><strong>Cost Price:</strong> ₹{model.costPrice}</p>
+                    <p><strong>Dimensions:</strong> {model.dimensions}</p>
+                    <p><strong>Quantity:</strong> {product.quantity}</p>
+                    <p><strong>Sold:</strong> {product.quantitySold}</p>
+                    <p><strong>Status:</strong> {product.status}</p>
+
+                    <div className="sell-controls">
+                      <input
+                        type="number"
+                        min="1"
+                        placeholder="Qty sold"
+                        value={quantities[modelId] || ''}
+                        onChange={(e) => setQuantities({
+                          ...quantities,
+                          [modelId]: e.target.value
+                        })}
+                      />
+                      <button onClick={() => handleSell(product)}>Mark as Sold</button>
+                    </div>
+
+                    <button
+                      className="view-btn"
+                      onClick={() => navigate('/staff/product-view', { state: { product } })}
+                    >
+                      View Details
+                    </button>
+                  </div>
+                );
+              })
             ) : (
               <div className="no-results">No items found for selected category.</div>
             )}

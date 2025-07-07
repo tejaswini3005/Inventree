@@ -1,22 +1,20 @@
-// src/Components/StaffLogin.jsx
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import '../Stylesheets/StaffLogin.css';
 import logo from '../assets/logo.png';
 import { Eye, EyeOff } from 'lucide-react';
+import axios from 'axios';
 
 const StaffLogin = () => {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ email: '', password: '' });
+  const [form, setForm] = useState({ username: '', password: '' });
   const [errors, setErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
 
   const validate = () => {
     const newErrors = {};
-    if (!form.email.trim()) {
-      newErrors.email = 'Email is required';
-    } else if (!/\S+@\S+\.\S+/.test(form.email)) {
-      newErrors.email = 'Email is invalid';
+    if (!form.username.trim()) {
+      newErrors.username = 'Username is required';
     }
 
     if (!form.password.trim()) {
@@ -32,15 +30,22 @@ const StaffLogin = () => {
     setErrors({ ...errors, [e.target.name]: '' });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
-    if (form.email === 'tejaswinihanwate05@gmail.com' && form.password === 'staff123') {
-      alert('Login successful');
-      navigate('/staff/dashboard');
-    } else {
-      alert('Invalid credentials');
+    try {
+      const res = await axios.post("http://localhost:5000/staff/login", form, {
+        withCredentials: true,
+      });
+
+      alert("Login successful");
+      navigate("/staff/dashboard");
+    } catch (err) {
+      console.error(err);
+      alert(
+        err.response?.data?.message || "Login failed"
+      );
     }
   };
 
@@ -55,14 +60,14 @@ const StaffLogin = () => {
         <form onSubmit={handleSubmit} noValidate>
           <div className="form-group">
             <input
-              type="email"
-              name="email"
-              placeholder="Email"
-              value={form.email}
+              type="text"
+              name="username"
+              placeholder="Username"
+              value={form.username}
               onChange={handleChange}
-              className={errors.email ? 'error' : ''}
+              className={errors.username ? 'error' : ''}
             />
-            {errors.email && <span className="error-msg">{errors.email}</span>}
+            {errors.username && <span className="error-msg">{errors.username}</span>}
           </div>
 
           <div className="form-group password-group">

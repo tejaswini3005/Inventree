@@ -28,7 +28,7 @@ const StoreSchema = new mongoose.Schema({
   address: { type: String, required: true },
   createdAt: { type: Date, default: Date.now },
 
-  staffs: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Staff' }],
+  staffs: [{ type: mongoose.Schema.Types.ObjectId }],
   products: [StoreProductSchema],
   orders: [{ order_id: { type: mongoose.Schema.Types.ObjectId, ref: 'Order' } }],
   returns: [{ return_id: { type: mongoose.Schema.Types.ObjectId, ref: 'Return' } }],
