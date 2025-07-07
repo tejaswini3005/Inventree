@@ -1,4 +1,3 @@
-// src/Components/AdminLogin.jsx
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../Stylesheets/AdminLogin.css';
@@ -34,7 +33,7 @@ const handleLogin = async (e) => {
       headers: {
         "Content-Type": "application/json"
       },
-      credentials: "include", // ✅ important to allow cookies
+      credentials: "include",
       body: JSON.stringify(credentials)
     });
 

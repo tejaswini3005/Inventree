@@ -12,7 +12,7 @@ export const RoleAuth = async (req, res, next) => {
         let data = jwt.verify(token, process.env.JWT_SECRET);
 
         if (data.role === "admin") {
-            const admin = await AdminModel.findOne({ username: data.user});
+            const admin = await AdminModel.findOne({ _id: data.id});
             if (!admin) return res.status(401).json({ error: "Admin not found" });
             req.admin = admin;
 

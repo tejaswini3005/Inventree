@@ -15,14 +15,7 @@ import ReturnRoutes from "./routes/ReturnRoutes.js";
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-connectDB()
-  .then(() => {
-    console.log('✅ Connected to MongoDB');
-  })
-  .catch((err) => {
-    console.error('❌ MongoDB connection failed:', err.message);
-    process.exit(1); 
-  });
+connectDB();
 
 app.use(cookieParser());
 app.use(express.json());

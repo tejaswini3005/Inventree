@@ -10,24 +10,27 @@ const router = express.Router();
 router.get("/notification", RoleAuth, async (req, res) => {
     try {
         let notificationIds = [];
-
+        let user = null;
         if (req.admin) {
             const inventory = await InventoryModel.findOne();
             if (!inventory) return res.status(404).json({ message: "Inventory not found" });
 
             notificationIds = inventory.notifications.map(n => n.notification_id);
+            user = "admin";
+
         } else {
             const store = await StoreModel.findById(req.manager.storeid);
             if (!store) return res.status(404).json({ message: "Store not found" });
 
             notificationIds = store.notifications.map(n => n.notification_id);
+            user = "manager";
         }
 
         const notifications = await NotificationModel.find({
             _id: { $in: notificationIds },
         }).sort({ createdAt: -1 }); 
 
-        res.status(200).json({ notifications });
+        res.status(200).json({ notifications, user });
     } catch (e) {
         console.error("Notification fetch error:", e);
         res.status(500).json({ message: "Internal server error" });
@@ -37,16 +40,19 @@ router.get("/notification", RoleAuth, async (req, res) => {
 router.get("/logs", RoleAuth, async (req, res) => {
     try {
         let logIds = [];
+        let user = "";
 
         if (req.admin) {
             const inventory = await InventoryModel.findOne();
             if (!inventory) return res.status(404).json({ message: "Inventory not found" });
 
+            user = "admin";
             logIds = inventory.logs.map(l => l.logs_id);
         } else {
             const store = await StoreModel.findById(req.manager.storeid);
             if (!store) return res.status(404).json({ message: "Store not found" });
 
+            user = "manager";
             logIds = store.logs.map(l => l.logs_id); 
         }
 
@@ -54,13 +60,15 @@ router.get("/logs", RoleAuth, async (req, res) => {
             _id: { $in: logIds },
         }).sort({ createdAt: -1 });
 
-        res.status(200).json({ logs });
+        res.status(200).json({ logs , user });
 
     } catch (e) {
         console.error("Logs fetch error:", e);
         res.status(500).json({ message: "Internal server error" });
     }
 });
+
+
 router.patch('/:id/deliver', async (req, res) => {
   try {
     const order = await OrderModel.findById(req.params.id).populate('products.modelName');

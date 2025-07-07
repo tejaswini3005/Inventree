@@ -10,7 +10,7 @@ export const AdminAuth = async (req, res, next) => {
 
   try {
     const data = jwt.verify(token, process.env.JWT_SECRET);
-     const admin = await AdminModel.findById(data.id); // ✅ using `id` now
+     const admin = await AdminModel.findById(data.id); 
 
     if (!admin) {
       return res.status(401).json({ error: "Admin not found. Please log in again." });
