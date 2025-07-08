@@ -16,7 +16,7 @@ const ManagerChangePw = () => {
 
   const validatePassword = (password) => password.length >= 6;
 
-  const handleChangePassword = (e) => {
+  const handleChangePassword = async (e) => {
     e.preventDefault();
 
     if (!validatePassword(newPw)) {
@@ -34,10 +34,34 @@ const ManagerChangePw = () => {
       return;
     }
 
-    toast.success('✅ Password changed successfully!');
-    setOldPw('');
-    setNewPw('');
-    setConfirmPw('');
+    try {
+      const response = await fetch('http://localhost:5000/storemanager/change-password', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        credentials: 'include', 
+        body: JSON.stringify({
+          oldpassword: oldPw,
+          newpassword: newPw
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        toast.error(data.message || 'Failed to change password');
+        return;
+      }
+
+      toast.success(data.message || 'Password changed successfully!');
+      setOldPw('');
+      setNewPw('');
+      setConfirmPw('');
+    } catch (error) {
+      console.error(error);
+      toast.error('Something went wrong');
+    }
   };
 
   return (
@@ -54,17 +78,17 @@ const ManagerChangePw = () => {
             <form className="changepw-form" onSubmit={handleChangePassword}>
               {/* Old Password */}
               <label>Old Password</label>
-          <div className="pw-input-wrapper">
-  <input
-    type={showOld ? 'text' : 'password'}
-    value={oldPw}
-    onChange={(e) => setOldPw(e.target.value)}
-    required
-  />
-  <span onClick={() => setShowOld(!showOld)} className="eye-icon">
-    {showOld ? <EyeOff size={18} /> : <Eye size={18} />}
-  </span>
-</div>
+              <div className="pw-input-wrapper">
+                <input
+                  type={showOld ? 'text' : 'password'}
+                  value={oldPw}
+                  onChange={(e) => setOldPw(e.target.value)}
+                  required
+                />
+                <span onClick={() => setShowOld(!showOld)} className="eye-icon">
+                  {showOld ? <EyeOff size={18} /> : <Eye size={18} />}
+                </span>
+              </div>
 
 
               {/* New Password */}

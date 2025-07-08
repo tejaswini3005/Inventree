@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import axios from 'axios';
 import StaffSidePanel from './StaffSidePanel';
 import Header from './Header';
 import '../Stylesheets/Changepw.css';
@@ -14,11 +15,9 @@ const StaffChangePw = () => {
   const [showNewPw, setShowNewPw] = useState(false);
   const [showConfirmPw, setShowConfirmPw] = useState(false);
 
-  const validatePassword = (password) => {
-    return password.length >= 6;
-  };
+  const validatePassword = (password) => password.length >= 6;
 
-  const handleChangePassword = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!validatePassword(newPw)) {
@@ -36,11 +35,26 @@ const StaffChangePw = () => {
       return;
     }
 
-    // Simulate success
-    toast.success('Password changed successfully!');
-    setOldPw('');
-    setNewPw('');
-    setConfirmPw('');
+    try {
+      const res = await axios.post(
+        'http://localhost:5000/staff/change-password',
+        {
+          oldpassword: oldPw,
+          newpassword: newPw,
+        },
+        {
+          withCredentials: true, // sends the stafftoken cookie
+        }
+      );
+
+      toast.success(res.data.message || 'Password changed successfully!');
+      setOldPw('');
+      setNewPw('');
+      setConfirmPw('');
+    } catch (err) {
+      const msg = err.response?.data?.message || err.response?.data?.error || 'Something went wrong';
+      toast.error(msg);
+    }
   };
 
   return (
@@ -54,7 +68,7 @@ const StaffChangePw = () => {
               <KeyRound size={24} style={{ marginRight: '8px' }} />
               Change Password
             </h2>
-            <form className="changepw-form" onSubmit={handleChangePassword}>
+            <form className="changepw-form" onSubmit={handleSubmit}>
               <label>Old Password</label>
               <div className="pw-input-wrapper">
                 <input

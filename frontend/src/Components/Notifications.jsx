@@ -5,6 +5,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "../Stylesheets/Notifications.css";
 import ManagerSidePanel from "./ManagerSidePanel";
+import StaffSidePanel from "./StaffSidePanel";
 
 const Notifications = () => {
   const [notifications, setNotifications] = useState([]);
@@ -40,8 +41,9 @@ const Notifications = () => {
     <div className="admin-dashboard">
       { user === "admin" && <SidePanel active="Notifications" />}
       {user === "manager" && <ManagerSidePanel active="Notifications"/>}
+      {user === "staff" && <StaffSidePanel/>}
       <div className="main-section">
-        <Header />
+        <Header/>
         <div className="dashboard-content">
           <h2 className="section-title">Notifications</h2>
           {notifications.length === 0 ? (

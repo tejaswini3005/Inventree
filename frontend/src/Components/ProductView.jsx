@@ -14,7 +14,7 @@ const ProductView = () => {
       <div className="admin-dashboard">
         <StaffSidePanel active="Product View" />
         <div className="main-section">
-          <Header />
+          <Header staff={true}/>
           <div className="product-view-container fade-in">
             <h2>Product Details</h2>
             <p>No product selected. Please go back and select a product.</p>
@@ -28,7 +28,7 @@ const ProductView = () => {
     <div className="admin-dashboard">
       <StaffSidePanel active="Product View" />
       <div className="main-section">
-        <Header />
+        <Header staff={true}/>
         <div className="product-view-container fade-in">
           <h2>Product Details</h2>
           <div className={`product-card ${product.status.replace(/\s+/g, '').toLowerCase()}`}>

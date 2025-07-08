@@ -79,7 +79,7 @@ router.post("/login", async (req, res) => {
     }
 
     const token = jwt.sign(
-      { user: staff.username },
+      { user: staff.username , role : "staff" },
       process.env.JWT_SECRET,
       { expiresIn: '20h' }
     );
@@ -182,7 +182,7 @@ router.post('/product/sell', async (req, res) => {
     return res.status(500).json({ message: "Internal server error" });
   }
 });
-// ***********************************************************************************************
+
 router.post("/assign-task", async (req, res) => {
   try {
     const { staffId, description, dueDate } = req.body;
@@ -247,21 +247,12 @@ router.get("/my-tasks", StaffAuth, async (req, res) => {
   }
 });
 
-
-
 router.post("/mark-task-complete", StaffAuth, async (req, res) => {
   try {
     const { description, dueDate } = req.body;
 
     const staff = await StaffModel.findOne({ username: req.staff.username });
     if (!staff) return res.status(404).json({ message: "Staff not found" });
-
-    // ⛔ OLD (remove this block)
-    // if (taskIndex < 0 || taskIndex >= staff.tasks.length) {
-    //   return res.status(400).json({ message: "Invalid task index" });
-    // }
-
-    // ✅ NEW: Find the task by description + dueDate
     const task = staff.tasks.find(t =>
       t.description === description &&
       new Date(t.dueDate).toISOString() === new Date(dueDate).toISOString()
@@ -332,7 +323,25 @@ router.post("/edit-task", StaffAuth, async (req, res) => {
   }
 });
 
-// ***********************************************************************************************
+router.post("/change-password", StaffAuth, async (req, res) => {
+  const { oldpassword, newpassword } = req.body;
+
+  const staff = req.staff;
+  console.log(staff);
+
+  const isPasswordValid = await bcrypt.compare(oldpassword, staff.password);
+
+  if (!isPasswordValid) {
+    return res.status(401).json({ message: "Please make sure your old password matches" });
+  }
+
+  const hashedPassword = await bcrypt.hash(newpassword, 10);
+  staff.password = hashedPassword;
+  await staff.save();
+
+  res.status(201).json({ message: "Password changed successfully" });
+});
+
 router.get("/logout", (req, res) => {
   res.clearCookie("stafftoken", {
     httpOnly: true,
@@ -342,6 +351,5 @@ router.get("/logout", (req, res) => {
 
   res.status(200).json({ message: "Logged out successfully." });
 });
-
 
 export default router;

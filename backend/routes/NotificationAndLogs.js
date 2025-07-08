@@ -18,7 +18,16 @@ router.get("/notification", RoleAuth, async (req, res) => {
       notificationIds = inventory.notifications.map(n => n.notification_id);
       user = "admin";
 
-    } else {
+    } 
+
+    else if(req.staff) {
+      const staff = req.staff;
+
+      notificationIds = staff.notifications;
+      user = "staff";            
+    }
+    
+    else {
       const store = await StoreModel.findById(req.manager.storeid);
       if (!store) return res.status(404).json({ message: "Store not found" });
 

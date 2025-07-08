@@ -3,7 +3,7 @@ import { Bell } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import '../Stylesheets/Header.css';
 
-const Header = () => {
+const Header = (props) => {
   return (
     <header className="header">
       <div className="greeting">
@@ -19,7 +19,7 @@ const Header = () => {
           </div>
         </div>
         <Link to="/logs">
-          <button className="add-widget-btn">Logs</button>
+          {props.staff === undefined && <button className="add-widget-btn">Logs</button>}
         </Link>
       </div>
     </header>

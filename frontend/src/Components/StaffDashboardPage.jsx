@@ -29,7 +29,7 @@ const StaffDashboardPage = () => {
     <div className="admin-dashboard">
       <StaffSidePanel active="Dashboard" />
       <div className="main-section">
-        <Header />
+        <Header staff={true}/>
         <div className="staff-dashboard fade-in">
           <h2 className="dashboard-title">Welcome!</h2>
           <p className="current-date">{new Date().toDateString()}</p>

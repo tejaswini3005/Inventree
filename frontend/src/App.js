@@ -42,6 +42,8 @@ import ManagerChangePw from './Components/ManagerChangePw';
 import CompleteDetails from './Components/CompleteDetails';
 import EditOrder from './Components/EditOrder';
 import StaffRegistrationForm from './Components/StaffRegistration';
+import ForgotPassword from './Components/ForgotPwd';
+import ResetPassword from './Components/ResetPassword';
 function App() {
   return (
     <BrowserRouter>
@@ -92,7 +94,8 @@ function App() {
         <Route path='/staff/tasks' element={<StaffAssignTask />} />
         <Route path='/staff/changepw' element={<StaffChangePw />} />
 
-
+        <Route path='/forgot-password' element={<ForgotPassword/>}/>
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
       </Routes>
     </BrowserRouter>
   );

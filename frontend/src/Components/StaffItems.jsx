@@ -63,7 +63,7 @@ const StaffItems = () => {
     <div className="admin-dashboard">
       <StaffSidePanel active="Inventory" />
       <div className="main-section">
-        <Header />
+        <Header staff={true}/>
         <div className="staff-items-container fade-in">
           <h2><ShoppingCart size={22} /> Items Available</h2>
 

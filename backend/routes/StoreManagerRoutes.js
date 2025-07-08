@@ -329,6 +329,25 @@ router.delete("/deletestaff/:id", ManagerAuth, async (req, res) => {
   }
 });
 
+router.post("/change-password", ManagerAuth, async (req, res) => {
+  const { oldpassword, newpassword } = req.body;
+
+  const manager = req.manager;
+  console.log(manager);
+
+  const isPasswordValid = await bcrypt.compare(oldpassword, manager.password);
+
+  if (!isPasswordValid) {
+    return res.status(401).json({ message: "Please make sure your old password matches" });
+  }
+
+  const hashedPassword = await bcrypt.hash(newpassword, 10);
+  manager.password = hashedPassword;
+  await manager.save();
+
+  res.status(201).json({ message: "Password changed successfully" });
+});
+
 router.get("/logout", ManagerAuth, (req, res) => {
   res.clearCookie("managertoken", {
     httpOnly: true,

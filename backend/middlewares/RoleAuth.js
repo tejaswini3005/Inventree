@@ -1,9 +1,19 @@
 import StoreManagerModel from "../models/StoreManagerModel.js";
 import AdminModel from "../models/AdminModel.js";
 import jwt from "jsonwebtoken";
+import StaffModel from "../models/StaffModel.js";
 
 export const RoleAuth = async (req, res, next) => {
-    const token = req.cookies.token;
+    let token = req.cookies.managertoken;
+
+    if(token == null) {
+        token = req.cookies.admintoken;
+    }
+
+    if(token == null) {
+        token = req.cookies.stafftoken;
+    }
+
     if (!token) {
         return res.status(401).json({ error: "Please login first" });
     }
@@ -21,6 +31,13 @@ export const RoleAuth = async (req, res, next) => {
             const manager = await StoreManagerModel.findById(data.id);
             if (!manager) return res.status(401).json({ error: "Manager not found" });
             req.manager = manager;
+        }
+
+        else if(data.role === "staff") {
+            const staff = await StaffModel.findOne({username : data.user});
+            if (!staff) return res.status(401).json({ error: "Staff not found" });
+
+            req.staff = staff;
         }
         else {
             return res.status(401).json({ error: "Please login first" });
