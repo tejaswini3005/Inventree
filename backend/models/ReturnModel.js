@@ -14,6 +14,10 @@ const returnSchema = new mongoose.Schema({
   managerId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "StoreManagerModel"
+  },
+  staffId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "StaffModel" 
   }
 });
 

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../Stylesheets/StoreOrder.css";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { PlusCircle, Trash2, Edit3, CheckCircle } from "lucide-react";
 
 const StoreOrder = () => {
   const [orders, setOrders] = useState([]);
@@ -57,29 +58,29 @@ const StoreOrder = () => {
   };
 
   const renderOrderRows = (order) => {
-    if (!Array.isArray(order.products)) return null; // ✅ Prevent crash
+    if (!Array.isArray(order.products)) return null;
 
     return order.products.map((prod, idx) => (
-      <tr key={`${order._id}-${idx}`}>
+      <tr key={`${order._id}-${idx}`} className="fade-in-row">
         <td>{order._id.slice(-6).toUpperCase()}</td>
         <td>{new Date(order.orderPlacedAt).toLocaleString()}</td>
         <td>{prod.modelName?.modelName || '—'}</td>
         <td>{prod.quantity}</td>
-        <td className={`status ${order.status}`}>{order.status}</td>
+        <td className={`status ${order.status.toLowerCase().replace(/\s/g, "")}`}>{order.status}</td>
         {idx === 0 ? (
           <td rowSpan={order.products.length} className="action-buttons">
             <button className="edit-btn" onClick={() => handleEdit(order)}>
-              Edit
+              <Edit3 size={14} /> Edit
             </button>
             <button className="delete-btn" onClick={() => handleDelete(order._id)}>
-              Delete
+              <Trash2 size={14} /> Delete
             </button>
             {(order.status === "Accepted" || order.status === "Out for Delivery") && (
               <button
                 className="deliver-btn"
                 onClick={() => handleDelivered(order._id)}
               >
-                Delivered
+                <CheckCircle size={14} /> Delivered
               </button>
             )}
           </td>
@@ -91,9 +92,9 @@ const StoreOrder = () => {
   return (
     <div className="store-order-container">
       <div className="orders-header">
-        <h2>Store Orders</h2>
+        <h2>📦 Store Orders</h2>
         <button className="place-order-btn" onClick={placeOrder}>
-          + Place Order
+          <PlusCircle size={16} /> Place Order
         </button>
       </div>
 

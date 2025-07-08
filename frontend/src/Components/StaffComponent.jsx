@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import '../Stylesheets/Staff.css';
 import { useNavigate } from 'react-router-dom';
+import { UserPlus, Trash2, CheckCircle2, Users, AlertCircle, ClipboardList } from 'lucide-react';
 
 const StaffComponent = () => {
   const [staffList, setStaffList] = useState([]);
@@ -71,11 +72,14 @@ const StaffComponent = () => {
   return (
     <div className="staff-section">
       <div className="staff-header">
-        <h2>Staff</h2>
+        <h2><Users size={22} /> Staff</h2>
+        <button className="add-new-btn" onClick={addnew}>
+          <UserPlus size={16} style={{ marginRight: "8px" }} /> Add New Staff
+        </button>
       </div>
 
       <div className="dropdown-section">
-        <label htmlFor="pending-select">Pending Requests:</label>
+        <label htmlFor="pending-select"><AlertCircle size={16} /> Pending Requests:</label>
         <select
           id="pending-select"
           onChange={(e) => setSelectedPending(e.target.value)}
@@ -96,8 +100,12 @@ const StaffComponent = () => {
           <p><strong>Phone:</strong> {selectedStaff.PhoneNo}</p>
           <p><strong>Username:</strong> {selectedStaff.username}</p>
           <div className="card-buttons">
-            <button className="accept-btn" onClick={handleAccept}>Accept</button>
-            <button className="delete-btn" onClick={handleDelete}>Delete</button>
+            <button className="accept-btn" onClick={handleAccept}>
+              <CheckCircle2 size={14} style={{ marginRight: '6px' }} /> Accept
+            </button>
+            <button className="delete-btn" onClick={handleDelete}>
+              <Trash2 size={14} style={{ marginRight: '6px' }} /> Delete
+            </button>
           </div>
         </div>
       )}

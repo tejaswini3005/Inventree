@@ -3,6 +3,7 @@ import axios from 'axios';
 import ManagerSidePanel from '../Components/ManagerSidePanel';
 import Header from '../Components/Header';
 import '../Stylesheets/ReturnsHistory.css';
+import { PackageCheck, PackageX, Hourglass, Archive } from 'lucide-react';
 
 const ReturnsHistory = () => {
   const [returns, setReturns] = useState([]);
@@ -27,12 +28,23 @@ const ReturnsHistory = () => {
     fetchReturns();
   }, []);
 
+  const getStatusIcon = (status) => {
+    const s = status.toLowerCase();
+    if (s === "approved") return <PackageCheck size={18} color="white" />;
+    if (s === "rejected") return <PackageX size={18} color="white" />;
+    return <Hourglass size={18} color="#f39c12" />;
+  };
+
+  const getCategoryIcon = (category) => {
+    return <Archive size={18} color="#555" />;
+  };
+
   return (
     <div className="admin-dashboard">
       <ManagerSidePanel active="Returns History" />
       <div className="main-section">
         <Header />
-        <div className="returns-history-container fade-in">
+        <div className="returns-history-container">
           <h2>📄 Returns History</h2>
 
           {loading ? (
@@ -40,20 +52,27 @@ const ReturnsHistory = () => {
           ) : error ? (
             <p className="error">{error}</p>
           ) : returns.length === 0 ? (
-            <p>No return requests submitted yet.</p>
+            <p className="no-returns">📭 No return requests submitted yet.</p>
           ) : (
             <div className="return-history-list">
               {returns.map((entry) => (
-                <div key={entry._id} className={`return-history-card ${entry.status.toLowerCase()}`}>
+                <div
+                  key={entry._id}
+                  className={`return-history-card ${entry.status.toLowerCase()}`}
+                >
                   <div className="card-header">
-                    <span className="request-id">#{entry._id.slice(-5).toUpperCase()}</span>
-                    <span className={`status-badge ${entry.status.toLowerCase()}`}>{entry.status}</span>
+                    <span className="request-id">
+                      #{entry._id.slice(-5).toUpperCase()}
+                    </span>
+                    <span className={`status-badge ${entry.status.toLowerCase()}`}>
+                      {getStatusIcon(entry.status)} {entry.status}
+                    </span>
                   </div>
                   <p><strong>Item:</strong> {entry.item}</p>
                   <p><strong>Reason:</strong> {entry.reason}</p>
                   <p><strong>Quantity:</strong> {entry.quantity}</p>
                   <p><strong>Date:</strong> {new Date(entry.date).toLocaleDateString()}</p>
-                  <p><strong>Category:</strong> {entry.category}</p>
+                  <p><strong>Category:</strong> {getCategoryIcon(entry.category)} {entry.category}</p>
                 </div>
               ))}
             </div>

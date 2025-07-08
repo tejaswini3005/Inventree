@@ -1,82 +1,189 @@
-// StaffRequests.js
-import React, { useState } from 'react';
-import StaffSidePanel from './StaffSidePanel';
-import Header from './Header';
-import '../Stylesheets/StaffRequests.css';
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import StaffSidePanel from "../Components/StaffSidePanel";
+import Header from "../Components/Header";
+import "../Stylesheets/ReturnRequests.css";
+import { Boxes, Loader2 } from "lucide-react";
 
 const StaffRequests = () => {
-  const [requests, setRequests] = useState([]);
   const [formData, setFormData] = useState({
-    item: '',
+    category: '',
+    modelId: '',
     quantity: '',
-    reason: ''
+    reason: '',
+    date: ''
   });
 
+  const [staffInventory, setStaffInventory] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [myReturns, setMyReturns] = useState([]);
+
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value,
+      ...(name === 'category' ? { modelId: '' } : {})
+    }));
   };
 
-  const handleSubmit = () => {
-    const { item, quantity, reason } = formData;
-    if (item && quantity && reason) {
-      const newRequest = {
-        id: `REQ-${Date.now()}`,
-        ...formData,
-        status: 'Pending'
-      };
-      setRequests([newRequest, ...requests]);
-      setFormData({ item: '', quantity: '', reason: '' });
+  useEffect(() => {
+    const fetchStaffInventory = async () => {
+      try {
+        const res = await axios.get("http://localhost:5000/staff/products", {
+          withCredentials: true
+        });
+        setStaffInventory(res.data);
+        setLoading(false);
+      } catch (err) {
+        console.error("❌ Failed to fetch staff inventory", err);
+        alert("Error fetching your inventory");
+      }
+    };
+
+    const fetchMyReturns = async () => {
+      try {
+        const res = await axios.get("http://localhost:5000/api/returns/my-returns/staff", {
+          withCredentials: true
+        });
+        setMyReturns(res.data);
+      } catch (err) {
+        console.error("❌ Error fetching your returns:", err);
+      }
+    };
+
+    fetchStaffInventory();
+    fetchMyReturns();
+  }, []);
+
+  const groupedByCategory = staffInventory.reduce((acc, item) => {
+    const cat = item.modelDetails?.category;
+    if (!cat) return acc;
+    acc[cat] = acc[cat] || [];
+    acc[cat].push(item);
+    return acc;
+  }, {});
+
+  const categories = Object.keys(groupedByCategory);
+
+  const handleSubmit = async () => {
+    const { category, modelId, reason, quantity, date } = formData;
+    if (!category || !modelId || !reason || !quantity || !date) {
+      return alert("⚠️ Please fill all fields.");
+    }
+
+    const selected = groupedByCategory[category]?.find(p => p.modelDetails._id === modelId);
+    if (!selected) return alert("Product not found.");
+
+    try {
+      await axios.post("http://localhost:5000/api/returns/create/staff", {
+        item: selected.modelDetails.modelName,
+        reason,
+        quantity,
+        date,
+        category,
+      }, { withCredentials: true });
+
+      alert("✅ Return request submitted");
+      setFormData({ category: '', modelId: '', quantity: '', reason: '', date: '' });
+
+      const res = await axios.get("http://localhost:5000/api/returns/my-returns/staff", {
+        withCredentials: true
+      });
+      setMyReturns(res.data);
+    } catch (err) {
+      console.error("❌ Submit error:", err);
+      alert("Failed to submit return");
     }
   };
 
   return (
     <div className="admin-dashboard">
-      <StaffSidePanel active="Requests" />
+      <StaffSidePanel active="Return Request" />
       <div className="main-section">
-        <Header />
-        <div className="staff-requests-container fade-in">
-          <h2>Request a Product</h2>
+        <Header staff={true} />
+        <div className="return-requests-container fade-in">
+          <h2><Boxes size={24} /> Return Item Request</h2>
 
-          <div className="request-form">
-            <input
-              type="text"
-              name="item"
-              placeholder="Item Name"
-              value={formData.item}
-              onChange={handleChange}
-            />
-            <input
-              type="number"
-              name="quantity"
-              placeholder="Quantity"
-              value={formData.quantity}
-              onChange={handleChange}
-            />
-            <input
-              type="text"
-              name="reason"
-              placeholder="Reason for Request"
-              value={formData.reason}
-              onChange={handleChange}
-            />
-            <button onClick={handleSubmit}>Submit Request</button>
-          </div>
+          {loading ? (
+            <div className="loading">
+              <Loader2 className="spin" /> Loading your products...
+            </div>
+          ) : (
+            <>
+              <div className="return-request-form">
+                <select name="category" value={formData.category} onChange={handleChange}>
+                  <option value="">Select Category</option>
+                  {categories.map(cat => <option key={cat} value={cat}>{cat}</option>)}
+                </select>
 
-          <div className="request-list">
-            {requests.length > 0 ? (
-              requests.map(req => (
-                <div key={req.id} className="request-card">
-                  <p><strong>ID:</strong> {req.id}</p>
-                  <p><strong>Item:</strong> {req.item}</p>
-                  <p><strong>Quantity:</strong> {req.quantity}</p>
-                  <p><strong>Reason:</strong> {req.reason}</p>
-                  <p><strong>Status:</strong> <span className={`status ${req.status.toLowerCase()}`}>{req.status}</span></p>
+                <select name="modelId" value={formData.modelId} onChange={handleChange}>
+                  <option value="">Select Product</option>
+                  {groupedByCategory[formData.category]?.map(p => (
+                    <option key={p.modelDetails._id} value={p.modelDetails._id}>
+                      {p.modelDetails.modelName} (Qty: {p.quantity})
+                    </option>
+                  ))}
+                </select>
+
+                <input
+                  type="number"
+                  name="quantity"
+                  placeholder="Quantity"
+                  value={formData.quantity}
+                  onChange={handleChange}
+                  min="1"
+                />
+                <input
+                  type="text"
+                  name="reason"
+                  placeholder="Reason"
+                  value={formData.reason}
+                  onChange={handleChange}
+                />
+                <input
+                  type="date"
+                  name="date"
+                  value={formData.date}
+                  onChange={handleChange}
+                />
+                <button onClick={handleSubmit}>Submit</button>
+              </div>
+              {myReturns.length > 0 && (
+                <div className="my-returns-section">
+                  <h3>Your Return Requests</h3>
+                  <table className="returns-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Item</th>
+                        <th>Reason</th>
+                        <th>Qty</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {myReturns.map((r) => (
+                        <tr key={r._id}>
+                          <td>#{r._id.slice(-6).toUpperCase()}</td>
+                          <td>{r.item}</td>
+                          <td>{r.reason}</td>
+                          <td>{r.quantity}</td>
+                          <td>
+                            <span className={`badge ${r.status.toLowerCase()}`}>
+                              {r.status}
+                            </span>
+                          </td>
+                          <td>{new Date(r.date).toLocaleDateString("en-IN")}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-              ))
-            ) : (
-              <div className="no-requests">No requests submitted yet.</div>
-            )}
-          </div>
+              )}
+            </>
+          )}
         </div>
       </div>
     </div>

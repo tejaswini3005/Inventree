@@ -118,6 +118,25 @@
   margin-top: 20px;
   font-size: 15px;
 }
+.badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+.badge.pending {
+  background-color: #ffe58f;
+  color: #8c6d1f;
+}
+.badge.approved {
+  background-color: #b7eb8f;
+  color: #237804;
+}
+.badge.rejected {
+  background-color: #ffa39e;
+  color: #a8071a;
+}
 
 /* === Animations === */
 @keyframes fadeInSlide {

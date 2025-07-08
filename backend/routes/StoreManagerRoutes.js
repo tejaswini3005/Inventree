@@ -10,6 +10,7 @@ import NotificationModel from "../models/NotificationModel.js";
 import InventoryModel from '../models/InventoryModel.js';
 import LogsModel from "../models/LogsModel.js";
 import StaffModel from '../models/StaffModel.js';
+import OrderModel from '../models/OrderModel.js';
 
 const router = express.Router();
 
@@ -224,6 +225,49 @@ router.get('/products', ManagerAuth, async (req, res) => {
   }
 });
 
+router.post('/mark-order-delivered/:orderId', ManagerAuth, async (req, res) => {
+  try {
+    const order = await OrderModel.findById(req.params.orderId).populate('products.modelName');
+    if (!order) return res.status(404).json({ message: "Order not found" });
+
+    if (order.status === 'Delivered') {
+      return res.status(400).json({ message: "Order is already marked as delivered." });
+    }
+
+    const store = await StoreModel.findById(order.storeId);
+    if (!store) return res.status(404).json({ message: "Store not found" });
+
+    for (const item of order.products) {
+      const existingProduct = store.products.find(p =>
+        String(p.modelName) === String(item.modelName._id)
+      );
+
+      if (existingProduct) {
+        existingProduct.quantity += item.quantity;
+      } else {
+        store.products.push({
+          modelName: item.modelName._id,
+          quantity: item.quantity,
+          lowerLimit: 5,
+          category: item.modelName.category,
+          color: item.modelName.color,
+        });
+      }
+    }
+
+    order.status = 'Delivered';
+    order.deliveredAt = new Date();
+
+    await order.save();
+    await store.save();
+
+    res.status(200).json({ message: "✅ Order marked as delivered and products added to store" });
+  } catch (err) {
+    console.error("❌ Delivery error:", err);
+    res.status(500).json({ message: "Failed to mark order as delivered" });
+  }
+});
+
 router.post("/sold-products/:id", ManagerAuth, async (req, res) => {
   try {
     const { quantitySold } = req.body;
@@ -310,13 +354,11 @@ router.delete("/deletestaff/:id", ManagerAuth, async (req, res) => {
   try {
     const staffId = req.params.id;
 
-    // Delete staff document
     const deletedStaff = await StaffModel.findByIdAndDelete(staffId);
     if (!deletedStaff) {
       return res.status(404).json({ message: "Staff not found" });
     }
 
-    // Remove staff ID from store's staffs array
     await StoreModel.updateOne(
       { _id: deletedStaff.storeid },
       { $pull: { staffs: staffId } }
@@ -326,6 +368,21 @@ router.delete("/deletestaff/:id", ManagerAuth, async (req, res) => {
   } catch (err) {
     console.error("Error deleting staff:", err);
     res.status(500).json({ message: "Internal server error" });
+  }
+});
+
+router.get("/orders", ManagerAuth, async (req, res) => {
+  try {
+    const storeId = req.manager.storeid;
+
+    const orders = await OrderModel.find({ storeId })
+      .populate("products.modelName")
+      .sort({ orderPlacedAt: -1 });
+
+    res.status(200).json({ orders });
+  } catch (err) {
+    console.error("❌ Error fetching store orders:", err);
+    res.status(500).json({ message: "Failed to fetch orders" });
   }
 });
 
@@ -346,6 +403,50 @@ router.post("/change-password", ManagerAuth, async (req, res) => {
   await manager.save();
 
   res.status(201).json({ message: "Password changed successfully" });
+});
+
+
+router.post('/mark-order-delivered/:orderId', ManagerAuth, async (req, res) => {
+  try {
+    const order = await OrderModel.findById(req.params.orderId).populate('items.modelId');
+    if (!order) return res.status(404).json({ message: "Order not found" });
+
+    if (order.status === 'Delivered') {
+      return res.status(400).json({ message: "Order is already marked as delivered." });
+    }
+
+    const store = await StoreModel.findById(order.storeId);
+    if (!store) return res.status(404).json({ message: "Store not found" });
+
+    for (const item of order.items) {
+      const existingProduct = store.products.find(p =>
+        String(p.modelName) === String(item.modelId._id)
+      );
+
+      if (existingProduct) {
+        existingProduct.quantity += item.quantity;
+      } else {
+        store.products.push({
+          modelName: item.modelId._id,
+          quantity: item.quantity,
+          lowerLimit: item.threshold,
+          category: item.modelId.category,
+          color: item.modelId.color,
+        });
+      }
+    }
+
+    order.status = 'Delivered';
+    order.deliveredAt = new Date();
+
+    await order.save();
+    await store.save();
+
+    res.status(200).json({ message: "✅ Order marked as delivered and products added to store" });
+  } catch (err) {
+    console.error("❌ Delivery error:", err);
+    res.status(500).json({ message: "Failed to mark order as delivered" });
+  }
 });
 
 router.get("/logout", ManagerAuth, (req, res) => {

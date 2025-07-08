@@ -79,7 +79,7 @@ router.post("/login", async (req, res) => {
     }
 
     const token = jwt.sign(
-      { user: staff.username , role : "staff" },
+      { user: staff.username, role: "staff" },
       process.env.JWT_SECRET,
       { expiresIn: '20h' }
     );
@@ -151,7 +151,6 @@ router.post('/product/sell', async (req, res) => {
 
     const masterProduct = product.modelName;
 
-    // Handle stock status and notifications
     if (product.quantity === 0) {
       product.status = "OUT_OF_STOCK";
       const notification = await NotificationModel.create({
@@ -211,22 +210,9 @@ router.post("/assign-task", async (req, res) => {
   }
 });
 
-// ✅ NEW: Get all tasks for a staff (protected route)
-// router.get("/my-tasks", StaffAuth, async (req, res) => {
-//   try {
-//     const staff = await StaffModel.findOne({ username: req.staff.username });
-//     if (!staff) return res.status(404).json({ message: "Staff not found" });
-
-//     res.status(200).json(staff.tasks);
-//   } catch (e) {
-//     console.error("Error fetching tasks:", e);
-//     res.status(500).json({ message: "Server error" });
-//   }
-// });
-
 router.get("/my-tasks", StaffAuth, async (req, res) => {
   try {
-    // Allow manager to pass staffId in query
+
     const staffId = req.query.staffId;
 
     let staff;

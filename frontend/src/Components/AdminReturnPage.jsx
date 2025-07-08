@@ -7,7 +7,7 @@ import "../Stylesheets/AdminReturnPage.css";
 const AdminReturnPage = () => {
   const [returns, setReturns] = useState([]);
   const [filterStatus, setFilterStatus] = useState("");
-  const [updatingId, setUpdatingId] = useState(null); 
+  const [updatingId, setUpdatingId] = useState(null);
 
   useEffect(() => {
     const fetchReturns = async () => {
@@ -44,9 +44,78 @@ const AdminReturnPage = () => {
     }
   };
 
-  const filteredReturns = filterStatus
-    ? returns.filter((r) => r.status === filterStatus)
-    : returns;
+  const managerReturns = returns.filter((r) => r.managerId);
+  const staffReturns = returns.filter((r) => r.staffId);
+
+  const filtered = (data) => {
+    return filterStatus ? data.filter((r) => r.status === filterStatus) : data;
+  };
+
+  const renderTable = (data, label) => (
+    <div className="return-section">
+      <h3>{label}</h3>
+      <table className="returns-table">
+        <thead>
+          <tr>
+            <th>Return ID</th>
+            <th>{label === "Manager Returns" ? "Manager" : "Staff"}</th>
+            <th>Product</th>
+            <th>Reason</th>
+            <th>Qty</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {data.length === 0 ? (
+            <tr>
+              <td colSpan="8" className="empty-message">
+                🚫 No {label.toLowerCase()} found for selected filter.
+              </td>
+            </tr>
+          ) : (
+            data.map((r) => (
+              <tr key={r._id}>
+                <td>#{r._id.slice(-6).toUpperCase()}</td>
+                <td>{r.managerId?.name || r.staffId?.name || "—"}</td>
+                <td>{r.item || "—"}</td>
+                <td>{r.reason}</td>
+                <td>{r.quantity}</td>
+                <td>
+                  <span className={`badge ${r.status.toLowerCase()}`}>
+                    {r.status}
+                  </span>
+                </td>
+                <td>{new Date(r.date).toLocaleDateString("en-IN")}</td>
+                <td>
+                  {r.status === "Pending" && (
+                    <div className="action-buttons">
+                      <button
+                        className="approve-btn"
+                        disabled={updatingId === r._id}
+                        onClick={() => updateStatus(r._id, "Approved")}
+                      >
+                        Approve
+                      </button>
+                      <button
+                        className="reject-btn"
+                        disabled={updatingId === r._id}
+                        onClick={() => updateStatus(r._id, "Rejected")}
+                      >
+                        Reject
+                      </button>
+                    </div>
+                  )}
+                </td>
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
+  );
 
   return (
     <div className="admin-dashboard">
@@ -75,66 +144,8 @@ const AdminReturnPage = () => {
             </div>
           </div>
 
-          <table className="returns-table">
-            <thead>
-              <tr>
-                <th>Return ID</th>
-                <th>Manager</th>
-                <th>Product</th>
-                <th>Reason</th>
-                <th>Qty</th>
-                <th>Status</th>
-                <th>Date</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {filteredReturns.length === 0 ? (
-                <tr>
-                  <td colSpan="8" className="empty-message">
-                    🚫 No return requests found for selected filter.
-                  </td>
-                </tr>
-              ) : (
-                filteredReturns.map((r) => (
-                  <tr key={r._id}>
-                    <td>#{r._id.slice(-6).toUpperCase()}</td>
-                    <td>{r.managerId?.name || "—"}</td>
-                    <td>{r.item || "—"}</td>
-                    <td>{r.reason}</td>
-                    <td>{r.quantity}</td>
-                    <td>
-                      <span className={`badge ${r.status.toLowerCase()}`}>
-                        {r.status}
-                      </span>
-                    </td>
-                    <td>{new Date(r.date).toLocaleDateString("en-IN")}</td>
-                    <td>
-                      {r.status === "Pending" && (
-                        <div className="action-buttons">
-                          <button
-                            className="approve-btn"
-                            disabled={updatingId === r._id}
-                            onClick={() => updateStatus(r._id, "Approved")}
-                          >
-                            Approved
-                          </button>
-                          <button
-                            className="reject-btn"
-                            disabled={updatingId === r._id}
-                            onClick={() => updateStatus(r._id, "Rejected")}
-                          >
-                            Rejected
-                          </button>
-                        </div>
-                      )}
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+          {renderTable(filtered(managerReturns), "Manager Returns")}
+          {renderTable(filtered(staffReturns), "Staff Returns")}
         </div>
       </div>
     </div>

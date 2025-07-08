@@ -10,6 +10,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  font-family: 'Segoe UI', sans-serif;
 }
 
 /* === HEADER === */
@@ -35,11 +36,15 @@
   border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .place-order-btn:hover {
   background-color: #6f69e6;
+  transform: scale(1.03);
 }
 
 /* === TABLE WRAPPER === */
@@ -49,13 +54,13 @@
   background: white;
   border-radius: 12px;
   padding: 20px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 /* === TABLE === */
 .orders-table table {
   width: 100%;
-  min-width: 600px;
+  min-width: 700px;
   border-collapse: collapse;
 }
 
@@ -70,6 +75,9 @@
 .orders-table th {
   background-color: #f2f2f2;
   font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
 
 .orders-table tr:nth-child(even) {
@@ -77,7 +85,7 @@
 }
 
 .orders-table tr:hover {
-  background-color: #f0f4ff;
+  background-color: #eef3ff;
   transition: background-color 0.3s ease;
 }
 
@@ -89,6 +97,7 @@
   font-weight: 500;
   text-align: center;
   width: fit-content;
+  text-transform: capitalize;
 }
 
 .status.pending {
@@ -106,6 +115,11 @@
   color: #0c5460;
 }
 
+.status.outfordelivery {
+  background-color: #ffeeba;
+  color: #856404;
+}
+
 .status.fulfilled {
   background-color: #c3e6cb;
   color: #155724;
@@ -114,11 +128,6 @@
 .status.rejected {
   background-color: #f8d7da;
   color: #721c24;
-}
-
-.status.delivery {
-  background-color: #ffeeba;
-  color: #856404;
 }
 
 /* === ACTION BUTTONS === */
@@ -137,9 +146,12 @@
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: all 0.2s ease;
   color: white;
   font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .edit-btn {
@@ -148,6 +160,7 @@
 
 .edit-btn:hover {
   background-color: #0097a7;
+  transform: translateX(2px);
 }
 
 .delete-btn {
@@ -156,6 +169,7 @@
 
 .delete-btn:hover {
   background-color: #d32f2f;
+  transform: translateX(2px);
 }
 
 .deliver-btn {
@@ -164,6 +178,7 @@
 
 .deliver-btn:hover {
   background-color: #388e3c;
+  transform: translateX(2px);
 }
 
 /* === NO ORDERS TEXT === */
@@ -173,6 +188,7 @@
   margin-top: 40px;
   font-size: 1.1rem;
   color: #888;
+  animation: fadeIn 0.3s ease-in-out;
 }
 
 /* === RESPONSIVE DESIGN === */
@@ -208,4 +224,20 @@
     flex-wrap: wrap;
     gap: 8px;
   }
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-row {
+  animation: fadeIn 0.3s ease-in;
 }

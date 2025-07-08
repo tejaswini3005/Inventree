@@ -1,55 +1,73 @@
-/* ProductView.css */
 .product-view-container {
-  padding: 25px 30px;
-  background: #f9f9fb;
+  padding: 30px;
+  background: linear-gradient(to bottom right, #f4f6fc, #ffffff);
   flex: 1;
   overflow-y: auto;
   animation: fadeInSlide 0.5s ease-in-out;
+  font-family: 'Segoe UI', sans-serif;
 }
 
 .product-view-container h2 {
-  font-size: 24px;
-  color: #333;
+  font-size: 26px;
+  color: #3a3a5e;
   margin-bottom: 24px;
-  font-weight: 600;
+  font-weight: 700;
+  animation: fadeInUp 0.3s ease-in;
+}
+
+.no-product-msg {
+  color: #c0392b;
+  font-size: 16px;
+  margin-top: 10px;
 }
 
 .product-card {
   background: linear-gradient(145deg, #ffffff, #f1f1ff);
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.08);
-  border-left: 8px solid #bbb;
-  transition: all 0.3s ease;
+  border-radius: 18px;
+  padding: 26px 28px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  border-left: 6px solid #bbb;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .product-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
 }
 
 .product-card.available {
-  border-color: #27ae60;
+  border-left-color: #27ae60;
 }
 
 .product-card.lowstock {
-  border-color: #f39c12;
+  border-left-color: #f39c12;
 }
 
 .product-card.outofstock {
-  border-color: #e74c3c;
+  border-left-color: #e74c3c;
 }
 
-.product-card p {
+.product-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.product-card li {
+  display: flex;
+  align-items: center;
   font-size: 15px;
-  margin-bottom: 10px;
   color: #444;
-  line-height: 1.5;
+  margin-bottom: 14px;
+  gap: 10px;
+  line-height: 1.6;
+  animation: fadeInUp 0.4s ease-in-out;
 }
 
-.product-card p strong {
+.product-card li strong {
   color: #5b54d4;
-  margin-right: 8px;
+  min-width: 120px;
+  font-weight: 600;
 }
 
 @keyframes fadeInSlide {
@@ -58,6 +76,17 @@
     transform: translateY(10px);
   }
   to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
     opacity: 1;
     transform: translateY(0);
   }

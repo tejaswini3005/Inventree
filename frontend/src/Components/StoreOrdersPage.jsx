@@ -2,6 +2,7 @@ import React from 'react';
 import Header from './Header';
 import '../Stylesheets/AdminDashboard.css';
 import ManagerSidePanel from './ManagerSidePanel';
+
 import StoreOrder from './StoreOrder';
 
 const StoreOrdersPage = () => {

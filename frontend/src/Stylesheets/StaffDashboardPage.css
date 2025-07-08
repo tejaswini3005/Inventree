@@ -1,44 +1,64 @@
 .staff-dashboard {
-  padding: 25px 30px;
-  background: #f9f9fb;
+  padding: 30px;
+  background: linear-gradient(135deg, #eef2ff, #ffffff);
   min-height: 100vh;
   animation: fadeInSlide 0.5s ease-in-out;
+  font-family: 'Segoe UI', sans-serif;
+  color: #2d2d44;
 }
 
 .dashboard-title {
-  font-size: 26px;
-  font-weight: 600;
-  color: #333;
+  font-size: 30px;
+  font-weight: 700;
+  color: #3c3c60;
+  margin-bottom: 6px;
+  animation: fadeInUp 0.4s ease-out;
 }
 
 .current-date {
-  font-size: 16px;
-  margin-bottom: 20px;
-  color: #555;
+  font-size: 15px;
+  margin-bottom: 25px;
+  color: #777;
+  animation: fadeInUp 0.6s ease-out;
 }
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 26px;
 }
 
 .dashboard-card {
   background: #ffffff;
-  padding: 20px;
-  border-radius: 14px;
-  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease;
+  padding: 24px 22px;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+  animation: fadeInCard 0.5s ease forwards;
 }
 
 .dashboard-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
 }
 
 .dashboard-card h3 {
   font-size: 18px;
+  font-weight: 600;
   color: #444;
-  margin-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dashboard-card h3::before {
+  content: '📌';
+  font-size: 18px;
+  display: inline-block;
 }
 
 .dashboard-card ul {
@@ -48,52 +68,131 @@
 }
 
 .dashboard-card li {
-  font-size: 15px;
-  margin-bottom: 8px;
+  font-size: 14px;
+  margin-bottom: 10px;
   color: #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.25s ease;
+}
+
+.dashboard-card li:hover {
+  background-color: #f7f9ff;
+  padding: 6px 10px;
+  border-radius: 8px;
 }
 
 .dashboard-card li.overdue {
   color: #d9534f;
-  font-weight: bold;
+  font-weight: 600;
 }
 
 .priority {
-  font-size: 13px;
+  font-size: 12px;
   color: #5b54d4;
-  margin-left: 6px;
+  margin-left: 8px;
+  font-weight: 500;
 }
 
 .status {
-  color: green;
-  font-weight: 500;
+  color: #28a745;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.status.rejected {
+  color: red;
+  font-weight: bold;
+}
+
+.status.approved {
+  color: #28a745;
+  font-weight: bold;
+}
+
+.dashboard-card.rejected {
+  background-color: #ffeaea;
+  border-left: 5px solid red;
+}
+
+.dashboard-card.approved {
+  background-color: #eaffea;
+  border-left: 5px solid #28a745;
+}
+
+.quick-access ul li {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
 }
 
 .quick-access ul li a {
   text-decoration: none;
   color: #5b54d4;
+  font-weight: 500;
   transition: color 0.3s ease;
 }
 
 .quick-access ul li a:hover {
-  color: #3f3aad;
+  color: #3d36b2;
   text-decoration: underline;
 }
 
 .refresh-btn {
-  margin-top: 25px;
-  padding: 10px 18px;
+  margin-top: 30px;
+  padding: 10px 20px;
   background-color: #6c63ff;
-  color: #fff;
+  color: #ffffff;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
   font-weight: 600;
-  transition: background 0.3s ease;
+  font-size: 15px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .refresh-btn:hover {
-  background-color: #4d45c6;
+  background-color: #554dd2;
+  transform: translateY(-1px);
+}
+/* Icon-text alignment inside li */
+.icon-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #3d3d5c;
+  font-size: 14px;
+}
+
+/* Customize Inventory Card for contrast */
+.dashboard-card.inventory {
+  background: #f9faff;
+  border-left: 5px solid #6c63ff;
+  transition: all 0.3s ease-in-out;
+}
+
+.dashboard-card.inventory:hover {
+  background: #f1f4ff;
+  box-shadow: 0 10px 24px rgba(108, 99, 255, 0.15);
+}
+
+/* Stronger hover for list items */
+.dashboard-card.inventory li:hover {
+  background: rgba(108, 99, 255, 0.07);
+  transform: scale(1.02);
+}
+
+/* Add subtle indicator bullets if needed */
+.dashboard-card.inventory li::before {
+  content: "●";
+  color: #6c63ff;
+  font-size: 10px;
+  margin-right: 8px;
+  display: none; /* you can enable if needed */
 }
 
 @keyframes fadeInSlide {
@@ -102,6 +201,28 @@
     transform: translateY(15px);
   }
   to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInCard {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
     opacity: 1;
     transform: translateY(0);
   }

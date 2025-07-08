@@ -1,9 +1,10 @@
 .staff-section {
   padding: 20px 30px;
-  background: #f9f9fb;
+  background: linear-gradient(to right, #f7f9fc, #ffffff);
   flex: 1;
   overflow-y: auto;
   animation: fadeIn 0.4s ease-in-out;
+  font-family: 'Segoe UI', sans-serif;
 }
 
 .staff-header {
@@ -11,13 +12,16 @@
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .staff-header h2 {
   font-size: 26px;
   font-weight: 700;
   color: #2e3a59;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .add-new-btn {
@@ -28,6 +32,8 @@
   border: none;
   border-radius: 8px;
   cursor: pointer;
+  display: flex;
+  align-items: center;
   transition: all 0.3s ease;
 }
 
@@ -44,6 +50,9 @@
   font-weight: 600;
   margin-right: 10px;
   color: #444;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 #pending-select {
@@ -77,6 +86,7 @@
   width: 320px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: slideInFade 0.4s ease-in-out;
 }
 
 .staff-card:hover,
@@ -89,6 +99,7 @@
 .pending-card h3 {
   margin: 0 0 10px;
   color: #5b54d4;
+  font-size: 18px;
 }
 
 .staff-card p,
@@ -113,8 +124,7 @@
 
 .pending-card {
   margin-top: 1.2rem;
-  border-left: 5px solid orange;
-  animation: slideInFade 0.4s ease-in-out;
+  border-left: 5px solid #ffc107;
 }
 
 .card-buttons {
@@ -133,6 +143,8 @@
   color: white;
   cursor: pointer;
   transition: background 0.3s ease, transform 0.2s ease;
+  display: flex;
+  align-items: center;
 }
 
 .accept-btn {
