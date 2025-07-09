@@ -11,7 +11,7 @@ import InventoryModel from '../models/InventoryModel.js';
 import LogsModel from "../models/LogsModel.js";
 import StaffModel from '../models/StaffModel.js';
 import OrderModel from '../models/OrderModel.js';
-
+import ReturnModel from "../models/ReturnModel.js";
 const router = express.Router();
 
 router.post('/register', async (req, res) => {
@@ -406,48 +406,191 @@ router.post("/change-password", ManagerAuth, async (req, res) => {
 });
 
 
-router.post('/mark-order-delivered/:orderId', ManagerAuth, async (req, res) => {
+// router.post('/mark-order-delivered/:orderId', ManagerAuth, async (req, res) => {
+//   try {
+//     const order = await OrderModel.findById(req.params.orderId).populate('items.modelId');
+//     if (!order) return res.status(404).json({ message: "Order not found" });
+
+//     if (order.status === 'Delivered') {
+//       return res.status(400).json({ message: "Order is already marked as delivered." });
+//     }
+
+//     const store = await StoreModel.findById(order.storeId);
+//     if (!store) return res.status(404).json({ message: "Store not found" });
+
+//     for (const item of order.items) {
+//       const existingProduct = store.products.find(p =>
+//         String(p.modelName) === String(item.modelId._id)
+//       );
+
+//       if (existingProduct) {
+//         existingProduct.quantity += item.quantity;
+//       } else {
+//         store.products.push({
+//           modelName: item.modelId._id,
+//           quantity: item.quantity,
+//           lowerLimit: item.threshold,
+//           category: item.modelId.category,
+//           color: item.modelId.color,
+//         });
+//       }
+//     }
+
+//     order.status = 'Delivered';
+//     order.deliveredAt = new Date();
+
+//     await order.save();
+//     await store.save();
+
+//     res.status(200).json({ message: "✅ Order marked as delivered and products added to store" });
+//   } catch (err) {
+//     console.error("❌ Delivery error:", err);
+//     res.status(500).json({ message: "Failed to mark order as delivered" });
+//   }
+// });
+
+
+
+
+
+
+
+
+
+
+
+
+router.get('/dashboard-summary', ManagerAuth, async (req, res) => {
   try {
-    const order = await OrderModel.findById(req.params.orderId).populate('items.modelId');
-    if (!order) return res.status(404).json({ message: "Order not found" });
+    const storeId = req.manager.storeid;
+    const managerId = req.manager._id;
 
-    if (order.status === 'Delivered') {
-      return res.status(400).json({ message: "Order is already marked as delivered." });
-    }
+    // Fetch orders related to this store
+    const orders = await OrderModel.find({ storeId }).populate('products.modelName');
 
-    const store = await StoreModel.findById(order.storeId);
-    if (!store) return res.status(404).json({ message: "Store not found" });
 
-    for (const item of order.items) {
-      const existingProduct = store.products.find(p =>
-        String(p.modelName) === String(item.modelId._id)
-      );
 
-      if (existingProduct) {
-        existingProduct.quantity += item.quantity;
-      } else {
-        store.products.push({
-          modelName: item.modelId._id,
-          quantity: item.quantity,
-          lowerLimit: item.threshold,
-          category: item.modelId.category,
-          color: item.modelId.color,
-        });
+//console.log("📦 Order statuses:", orders.map(o => o.status));
+
+   const deliveredOrders = orders.filter(o => o.status === 'Delivered');
+const pendingOrders = orders.filter(o => o.status === 'Pending');
+ // or use includes() if multiple pending types
+
+
+    const totalSales = deliveredOrders.reduce((acc, order) => {
+      const orderTotal = order.products.reduce((sum, item) => {
+        const cost = item.modelName?.costPrice || 0;
+        return sum + item.quantity * cost;
+      }, 0);
+      return acc + orderTotal;
+    }, 0);
+
+    // Fetch store and products
+    const store = await StoreModel.findById(storeId).populate('products.modelName');
+    const lowStockItems = store.products
+      .filter(p => p.quantity < (p.lowerLimit || 10))
+      .map(p => `${p.modelName?.modelName} (${p.quantity} left)`);
+
+    const productSales = {};
+    for (const order of deliveredOrders) {
+      for (const item of order.products) {
+        const name = item.modelName?.modelName || 'Unknown';
+        productSales[name] = (productSales[name] || 0) + item.quantity;
       }
     }
 
-    order.status = 'Delivered';
-    order.deliveredAt = new Date();
+    const topProducts = Object.entries(productSales)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([name]) => name);
 
-    await order.save();
-    await store.save();
+    // ✅ Get returns by manager
+    const returns = await ReturnModel.find({ managerId });
 
-    res.status(200).json({ message: "✅ Order marked as delivered and products added to store" });
+    res.status(200).json({
+      totalSales,
+      pendingOrders: pendingOrders.length,
+      completedOrders: deliveredOrders.length,
+      topProducts,
+      lowStockItems,
+      totalProducts: store.products.length,
+      returns: returns.length,
+    });
+
   } catch (err) {
-    console.error("❌ Delivery error:", err);
-    res.status(500).json({ message: "Failed to mark order as delivered" });
+    console.error("❌ Dashboard summary error:", err);
+    res.status(500).json({ message: "Failed to fetch dashboard summary" });
   }
 });
+
+router.get("/returns", ManagerAuth, async (req, res) => {
+  const returns = await ReturnModel.find({ managerId: req.manager._id }).populate("staffId");
+  res.status(200).json({ returns });
+});
+
+
+
+
+// router.get('/dashboard-summary', ManagerAuth, async (req, res) => {
+//   try {
+//     const storeId = req.manager.storeid;
+
+//     const orders = await OrderModel.find({ storeId }).populate('products.modelName');
+//     const deliveredOrders = orders.filter(o => o.status === 'Delivered');
+
+//     const totalSales = deliveredOrders.reduce((acc, order) => {
+//       const orderTotal = order.products.reduce((sum, item) => {
+//         const cost = item.modelName?.costPrice || 0;
+//         return sum + item.quantity * cost;
+//       }, 0);
+//       return acc + orderTotal;
+//     }, 0);
+
+//     const pendingOrders = orders.filter(o => o.status !== 'Delivered');
+
+//     const productSales = {};
+//     for (const order of deliveredOrders) {
+//       for (const item of order.products) {
+//         const name = item.modelName?.modelName || 'Unknown';
+//         productSales[name] = (productSales[name] || 0) + item.quantity;
+//       }
+//     }
+
+//     const topProducts = Object.entries(productSales)
+//       .sort((a, b) => b[1] - a[1])
+//       .slice(0, 3)
+//       .map(([name]) => name);
+
+//     const store = await StoreModel.findById(storeId).populate('products.modelName');
+//     const lowStockItems = store.products
+//       .filter(p => p.quantity < (p.lowerLimit || 10))
+//       .map(p => `${p.modelName?.modelName} (${p.quantity} left)`);
+
+//     res.status(200).json({
+//       totalSales,
+//       pendingOrders: pendingOrders.length,
+//       completedOrders: deliveredOrders.length,
+//       topProducts,
+//       lowStockItems,
+//       totalProducts: store.products.length,
+//       returns: orders.filter(o => o.status === 'Returned').length,
+//       // newCustomers: optional
+//     });
+//   } catch (err) {
+//     console.error("Dashboard summary error:", err);
+//     res.status(500).json({ message: "Failed to fetch dashboard summary" });
+//   }
+// });
+
+
+
+
+
+
+
+
+
+
 
 router.get("/logout", ManagerAuth, (req, res) => {
   res.clearCookie("managertoken", {
