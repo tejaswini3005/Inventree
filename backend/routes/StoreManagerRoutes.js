@@ -470,11 +470,11 @@ router.get('/dashboard-summary', ManagerAuth, async (req, res) => {
 
 
 
-//console.log("📦 Order statuses:", orders.map(o => o.status));
+    //console.log("📦 Order statuses:", orders.map(o => o.status));
 
-   const deliveredOrders = orders.filter(o => o.status === 'Delivered');
-const pendingOrders = orders.filter(o => o.status === 'Pending');
- // or use includes() if multiple pending types
+    const deliveredOrders = orders.filter(o => o.status === 'Delivered');
+    const pendingOrders = orders.filter(o => o.status === 'Pending');
+    // or use includes() if multiple pending types
 
 
     const totalSales = deliveredOrders.reduce((acc, order) => {
@@ -585,12 +585,139 @@ router.get("/returns", ManagerAuth, async (req, res) => {
 
 
 
+// router.get('/report', ManagerAuth, async (req, res) => {
+//   try {
+//     const manager = req.manager;
+//     const store = await StoreModel.findOne({ manager: manager._id }).populate('products.modelName');
+
+//     if (!store) return res.status(404).json({ error: "Store not found" });
+
+//     const totalSold = store.products.reduce((acc, p) => acc + (p.quantitySold || 0), 0);
+//     const totalSales = store.products.reduce((acc, p) => {
+//       const price = p.modelName?.costPrice || 0;
+//       return acc + (p.quantitySold || 0) * price;
+//     }, 0);
+//     const totalInventoryValue = store.products.reduce((acc, p) => {
+//       const price = p.modelName?.costPrice || 0;
+//       return acc + (p.quantity || 0) * price;
+//     }, 0);
+//     const totalOrders = store.orders?.length || 0;
+
+//     // Group sales by category
+//     const categoryStats = {};
+//     store.products.forEach(p => {
+//       const category = p.category || "Other";
+//       if (!categoryStats[category]) {
+//         categoryStats[category] = {
+//           category,
+//           quantitySold: 0,
+//           revenue: 0,
+//         };
+//       }
+//       categoryStats[category].quantitySold += p.quantitySold || 0;
+//       categoryStats[category].revenue += (p.quantitySold || 0) * (p.modelName?.costPrice || 0);
+//     });
+
+//     res.json({
+//       totalSales,
+//       totalOrders,
+//       totalSoldProducts: totalSold,
+//       totalInventoryValue,
+//       categoryStats: Object.values(categoryStats),
+//     });
+//   } catch (err) {
+//     console.error(err);
+//     res.status(500).json({ error: "Failed to generate report" });
+//   }
+// });
 
 
+router.get('/report', ManagerAuth, async (req, res) => {
+  try {
+    const manager = req.manager;
 
+    const store = await StoreModel.findOne({ manager: manager._id })
+      .populate('products.modelName')
+      .populate('orders.order_id');
 
+    if (!store) {
+      return res.status(404).json({ error: "Store not found" });
+    }
 
+    const totalOrders = store.orders.length;
 
+    const totalSold = store.products.reduce((acc, p) => acc + (p.quantitySold || 0), 0);
+    const totalSales = store.products.reduce((acc, p) => {
+      const price = p.modelName?.costPrice || 0;
+      return acc + (p.quantitySold || 0) * price;
+    }, 0);
+
+    const totalInventoryValue = store.products.reduce((acc, p) => {
+      const price = p.modelName?.costPrice || 0;
+      return acc + (p.quantity || 0) * price;
+    }, 0);
+
+    const categoryStats = {};
+    store.products.forEach(p => {
+      const category = p.category || "Uncategorized";
+      if (!categoryStats[category]) {
+        categoryStats[category] = {
+          category,
+          quantitySold: 0,
+          revenue: 0,
+        };
+      }
+      categoryStats[category].quantitySold += p.quantitySold || 0;
+      categoryStats[category].revenue += (p.quantitySold || 0) * (p.modelName?.costPrice || 0);
+    });
+
+    res.json({
+      totalSales,
+      totalOrders,
+      totalSoldProducts: totalSold,
+      totalInventoryValue,
+      categoryStats: Object.values(categoryStats),
+    });
+
+  } catch (err) {
+    console.error("Error generating report:", err);
+    res.status(500).json({ error: "Failed to generate report" });
+  }
+});
+
+router.get('/report/download', ManagerAuth, async (req, res) => {
+  try {
+    const manager = req.manager;
+
+    const store = await StoreModel.findOne({ manager: manager._id })
+      .populate('products.modelName');
+
+    if (!store) return res.status(404).json({ error: "Store not found" });
+
+    const productReport = store.products.map(p => ({
+      modelName: p.modelName?.modelName || "Unknown Model",
+      category: p.category || "N/A",
+      quantityInStock: p.quantity,
+      quantitySold: p.quantitySold,
+      costPrice: p.modelName?.costPrice || 0,
+      totalRevenue: (p.quantitySold || 0) * (p.modelName?.costPrice || 0),
+    }));
+
+    const fields = ['modelName', 'category', 'quantityInStock', 'quantitySold', 'costPrice', 'totalRevenue'];
+
+    // ✅ Fix: Use dynamic import for json2csv
+    const { Parser } = await import('json2csv');
+    const json2csv = new Parser({ fields });
+    const csv = json2csv.parse(productReport);
+
+    res.header('Content-Type', 'text/csv');
+    res.attachment('store_sales_report.csv');
+    return res.send(csv);
+  } catch (error) {
+    console.error("CSV Generation Error:", error);
+    return res.status(500).json({ error: "Failed to generate CSV report" });
+  }
+});
 
 router.get("/logout", ManagerAuth, (req, res) => {
   res.clearCookie("managertoken", {
