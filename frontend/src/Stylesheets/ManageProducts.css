@@ -123,6 +123,29 @@
   font-size: 15px;
   animation: fadeSlide 0.3s ease;
 }
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-block;
+  text-transform: uppercase;
+}
+
+.status-badge.in_stock {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-badge.low_stock {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status-badge.out_of_stock {
+  background-color: #f8d7da;
+  color: #721c24;
+}
 
 @media (max-width: 768px) {
   .products-header {

@@ -15,6 +15,10 @@ import ReturnRoutes from "./routes/ReturnRoutes.js";
 import ForgotPassword from './routes/ForgotPassword.js';
 import StaffDashboardRoutes from './routes/StaffDashboardRoutes.js';
 import managerDashboard from './routes/managerDashboard.js';
+import AdminDashboard from './routes/AdminDashboard.js'; 
+import SalesReport from './routes/SalesReport.js';
+
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -40,6 +44,8 @@ app.use("/api/returns", ReturnRoutes);
 app.use("/forgot", ForgotPassword);
 app.use('/staff/dashboard', StaffDashboardRoutes);
 app.use('/api/manager', managerDashboard);
+app.use('/admin', AdminDashboard);
+app.use('/admin', SalesReport);
 
 
 app.listen(PORT, () => {

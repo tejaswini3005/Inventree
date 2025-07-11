@@ -1,13 +1,17 @@
+/* === MAIN CONTAINER === */
 .dashboard-content {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
   padding: 25px 30px;
-  background: #f9f9fb;
+  background-color: #f9f9fb;
   flex: 1;
   overflow-y: auto;
+  min-height: 0;
+  animation: fadeInSlide 0.5s ease;
 }
 
+/* === SUMMARY CARDS === */
 .summary-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -15,42 +19,33 @@
 }
 
 .card {
-  background: #fff;
+  background-color: #ffffff;
   border-radius: 16px;
   padding: 20px;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
 .card-title {
   font-size: 15px;
-  color: #888;
+  font-weight: 500;
+  color: #555;
   margin-bottom: 6px;
 }
 
 .card-value {
-  font-size: 24px;
-  font-weight: 600;
-  color: #222;
-  margin-bottom: 4px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-top: 4px;
 }
 
-.card-change {
-  font-size: 13px;
-}
-
-.card-change.positive {
-  color: #16c784;
-}
-
-.card-change.negative {
-  color: #ea3943;
-}
-
+/* === CHARTS SECTION === */
 .charts-section,
 .lower-section {
   display: grid;
@@ -60,25 +55,127 @@
 
 .money-flow,
 .budget-summary,
-.recent-transactions,
-.saving-goals {
-  background: #fff;
+.recent-transactions {
+  background-color: #ffffff;
   border-radius: 16px;
   padding: 20px;
-  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   min-height: 300px;
 }
 
-.recent-transactions,
-.saving-goals {
-  min-height: 260px;
+/* === SECTION TITLES === */
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #333;
 }
 
-/* Responsive adjustments */
+/* === PLACEHOLDER/STATUS TEXT === */
+.placeholder-text,
+.no-data-text,
+.loading-text {
+  color: #888;
+  font-style: italic;
+  font-size: 14px;
+}
+
+/* === RECENT TRANSACTIONS TABLE === */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.recent-transactions-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+  margin-top: 16px;
+  background: transparent;
+}
+
+.recent-transactions-table th {
+  background-color: #f0f2f5;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  text-align: left;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.recent-transactions-table td {
+  background-color: #ffffff;
+  padding: 14px 18px;
+  font-size: 14px;
+  color: #444;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease;
+  vertical-align: top;
+}
+
+.recent-transactions-table tr:hover td {
+  transform: scale(1.01);
+  background-color: #f8f9fb;
+}
+
+/* === MODEL NAMES CELL === */
+.recent-transactions-table td div {
+  margin-bottom: 4px;
+  color: #222;
+  font-weight: 500;
+}
+
+/* === STATUS BADGES === */
+.status-badge {
+  padding: 6px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.status-badge.delivered {
+  background-color: #e6f4ea;
+  color: #1e8449;
+}
+
+.status-badge.pending {
+  background-color: #fff6da;
+  color: #e6eb4c;
+}
+
+.status-badge.accepted {
+  background-color: #e7f1ff;
+  color: #0056b3;
+}
+
+.status-badge.rejected {
+  background-color: #fdecea;
+  color: #b02a37;
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.recent-transactions-table tbody tr {
+  animation: fadeInSlide 0.4s ease-in-out;
+}
+
+/* === RESPONSIVE ADJUSTMENTS === */
 @media (max-width: 1024px) {
   .charts-section,
   .lower-section {
     grid-template-columns: 1fr;
   }
 }
-
