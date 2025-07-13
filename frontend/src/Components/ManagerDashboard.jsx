@@ -52,11 +52,24 @@
 
 // export default ManagerDashboard;
 
-
+// src/pages/ManagerDashboard.jsx
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
-import { getManagerDashboardData } from '../api/ManagerDashboardAPI';
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+} from 'recharts';
+import {
+  PackageSearch,
+  Warehouse,
+  ShoppingCart,
+  AlertCircle,
+  Trophy,
+} from 'lucide-react';
 import '../Stylesheets/ManagerDashboard.css';
 
 const ManagerDashboard = () => {
@@ -65,15 +78,18 @@ const ManagerDashboard = () => {
   useEffect(() => {
     const fetchDashboardData = async () => {
       try {
-        const response = await fetch('http://localhost:5000/api/manager/dashboard-summary', {
-          method: 'GET',
-          credentials: 'include', // include cookies if needed for session auth
-        });
+        const response = await fetch(
+          'http://localhost:5000/api/manager/dashboard-summary',
+          {
+            method: 'GET',
+            credentials: 'include',
+          }
+        );
 
         if (!response.ok) throw new Error('Failed to fetch dashboard data');
 
-        const data = await response.json();
-        setData(data);
+        const result = await response.json();
+        setData(result);
       } catch (error) {
         console.error('Dashboard fetch failed:', error);
       }
@@ -86,38 +102,64 @@ const ManagerDashboard = () => {
 
   const chartData = data.topProducts.map((name, i) => ({
     name,
-    quantity: i + 1 // You can replace with actual quantity if available
+    quantity: i + 1,
   }));
 
   return (
     <div className="manager-dashboard">
-      <h2 className="dashboard-title">📦 Store Overview</h2>
+      <motion.h2
+        className="dashboard-title"
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+      >
+        <Warehouse className="title-icon" />
+        Store Overview
+      </motion.h2>
 
       <div className="dashboard-stats">
-        <StatCard label="Total Sales" value={`$${data.totalSales.toLocaleString()}`} />
-        <StatCard label="Inventory Value" value={`$${data.inventoryValue.toLocaleString()}`} />
-        <StatCard label="Total Products" value={data.totalProducts} />
+        <StatCard
+          label="Total Sales"
+          value={`$${data.totalSales.toLocaleString()}`}
+          icon={<ShoppingCart />}
+        />
+        <StatCard
+          label="Inventory Value"
+          value={`$${data.inventoryValue.toLocaleString()}`}
+          icon={<PackageSearch />}
+        />
+        <StatCard
+          label="Total Products"
+          value={data.totalProducts}
+          icon={<Warehouse />}
+        />
       </div>
 
       <div className="dashboard-section">
-        <h3>🏆 Top Selling Products</h3>
+        <h3>
+          <Trophy className="section-icon" />
+          Top Selling Products
+        </h3>
         <ResponsiveContainer width="100%" height={300}>
           <BarChart data={chartData}>
             <XAxis dataKey="name" />
             <YAxis />
             <Tooltip />
-            <Bar dataKey="quantity" fill="#4f46e5" />
+            <Bar dataKey="quantity" fill="#4f46e5" radius={[6, 6, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>
 
       <div className="dashboard-section">
-        <h3>⚠️ Low Stock Alerts</h3>
+        <h3>
+          <AlertCircle className="section-icon" />
+          Low Stock Alerts
+        </h3>
         <ul className="low-stock-list">
           {data.lowStockItems.map((item, i) => (
             <motion.li
               key={i}
-              initial={{ opacity: 0, x: -10 }}
+              initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: i * 0.05 }}
               className="low-stock-item"
@@ -131,13 +173,15 @@ const ManagerDashboard = () => {
   );
 };
 
-const StatCard = ({ label, value }) => (
+const StatCard = ({ label, value, icon }) => (
   <motion.div
     className="stat-card"
-    initial={{ scale: 0.9, opacity: 0 }}
-    animate={{ scale: 1, opacity: 1 }}
-    transition={{ type: 'spring', stiffness: 120 }}
+    initial={{ opacity: 0, scale: 0.95 }}
+    animate={{ opacity: 1, scale: 1 }}
+    transition={{ duration: 0.4 }}
+    whileHover={{ scale: 1.03 }}
   >
+    <div className="stat-icon">{icon}</div>
     <h4>{label}</h4>
     <p>{value}</p>
   </motion.div>

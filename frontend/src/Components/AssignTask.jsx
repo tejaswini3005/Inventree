@@ -210,13 +210,20 @@
 
 // export default AssignTask;
 
-
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import '../Stylesheets/AssignTask.css';
 import ManagerSidePanel from '../Components/ManagerSidePanel';
 import Header from '../Components/Header';
-import { Pencil, Trash, ClipboardList } from 'lucide-react';
+import {
+  Pencil,
+  Trash,
+  ClipboardList,
+  Save,
+  PlusCircle,
+  CalendarDays,
+  ListChecks,
+} from 'lucide-react';
 
 const AssignTask = () => {
   const [taskList, setTaskList] = useState([]);
@@ -230,10 +237,11 @@ const AssignTask = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [originalTask, setOriginalTask] = useState(null);
 
+  // Fetch verified staff
   const fetchStaffs = async () => {
     try {
       const res = await axios.get('http://localhost:5000/storemanager/getstaffdetails', {
-        withCredentials: true
+        withCredentials: true,
       });
       setStaffList(res.data.staff.filter(s => s.verified));
     } catch (err) {
@@ -241,11 +249,12 @@ const AssignTask = () => {
     }
   };
 
+  // Fetch tasks for selected staff
   const fetchTasks = async () => {
     try {
       if (formData.staffId) {
         const res = await axios.get(`http://localhost:5000/staff/my-tasks?staffId=${formData.staffId}`, {
-          withCredentials: true
+          withCredentials: true,
         });
         setTaskList(res.data.tasks || []);
       }
@@ -283,7 +292,7 @@ const AssignTask = () => {
           newPriority: priority,
         }, { withCredentials: true });
 
-        alert("Task updated successfully!");
+        alert("✅ Task updated successfully!");
         setIsEditing(false);
         setOriginalTask(null);
       } else {
@@ -291,17 +300,17 @@ const AssignTask = () => {
           staffId,
           description,
           priority,
-          dueDate
+          dueDate,
         }, { withCredentials: true });
 
-        alert("Task assigned successfully!");
+        alert("✅ Task assigned successfully!");
       }
 
       fetchTasks();
       setFormData({ staffId, description: '', priority: 'Medium', dueDate: '' });
     } catch (err) {
       console.error("Error assigning/editing task:", err);
-      alert("Failed to assign or edit task.");
+      alert("❌ Failed to assign or edit task.");
     }
   };
 
@@ -315,11 +324,11 @@ const AssignTask = () => {
         dueDate: task.dueDate,
       }, { withCredentials: true });
 
-      alert("Task deleted successfully.");
+      alert("🗑️ Task deleted successfully.");
       fetchTasks();
     } catch (err) {
       console.error("Error deleting task:", err);
-      alert("Failed to delete task.");
+      alert("❌ Failed to delete task.");
     }
   };
 
@@ -328,7 +337,7 @@ const AssignTask = () => {
       ...formData,
       description: task.description,
       priority: task.priority || 'Medium',
-      dueDate: task.dueDate.slice(0, 10), // format to yyyy-mm-dd
+      dueDate: task.dueDate.slice(0, 10),
     });
     setIsEditing(true);
     setOriginalTask(task);
@@ -376,11 +385,11 @@ const AssignTask = () => {
             </select>
 
             <button onClick={handleAssign}>
-              {isEditing ? '💾 Save Changes' : '➕ Assign'}
+              {isEditing ? <><Save size={16} /> Save Changes</> : <><PlusCircle size={16} /> Assign</>}
             </button>
           </div>
 
-          <h3 className="task-list-title">📋 Tasks for Selected Staff</h3>
+          <h3 className="task-list-title"><ListChecks size={18} /> Tasks for Selected Staff</h3>
 
           <div className="task-list">
             {taskList.length > 0 ? (
@@ -392,9 +401,11 @@ const AssignTask = () => {
                   <div className="card-header">
                     <span className="task-priority">{task.priority || 'Medium'}</span>
                     <span className="task-deadline">
-                      📅 {new Date(task.dueDate).toLocaleDateString()}
+                      <CalendarDays size={14} style={{ marginRight: '4px' }} />
+                      {new Date(task.dueDate).toLocaleDateString()}
                     </span>
                   </div>
+
                   <p><strong>Description:</strong> {task.description}</p>
                   <p><strong>Status:</strong> {task.status || 'Pending'}</p>
 
@@ -406,6 +417,7 @@ const AssignTask = () => {
                     >
                       <Pencil size={16} /> Edit
                     </button>
+
                     <button
                       onClick={() => handleDelete(task)}
                       disabled={task.status === 'completed'}
@@ -417,7 +429,9 @@ const AssignTask = () => {
                 </div>
               ))
             ) : (
-              <p>No tasks assigned.</p>
+              <p style={{ color: '#888', fontStyle: 'italic', marginTop: '20px' }}>
+                No tasks assigned for this staff yet.
+              </p>
             )}
           </div>
         </div>

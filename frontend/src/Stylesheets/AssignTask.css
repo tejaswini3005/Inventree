@@ -1,12 +1,15 @@
+/* === MAIN CONTAINER === */
 .assign-task-container {
   padding: 30px 40px;
-  background: linear-gradient(135deg, #f5f8fc, #eef1fa);
+  background: #ffffff; /* Pure white background */
   flex: 1;
   overflow-y: auto;
   animation: fadeInSlide 0.5s ease-in-out;
   border-radius: 10px;
+  font-family: 'Segoe UI', sans-serif;
 }
 
+/* === HEADER === */
 .assign-task-container h2 {
   font-size: 26px;
   color: #2e3a59;
@@ -17,6 +20,7 @@
   gap: 10px;
 }
 
+/* === FORM === */
 .assign-form {
   display: flex;
   flex-wrap: wrap;
@@ -32,14 +36,15 @@
   font-size: 15px;
   width: 220px;
   background: #fff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-  transition: border 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: border 0.3s ease, box-shadow 0.3s ease;
 }
 
 .assign-form input:focus,
 .assign-form select:focus {
   outline: none;
   border-color: #6c63ff;
+  box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.15);
 }
 
 .assign-form button {
@@ -51,8 +56,11 @@
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.25);
   transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .assign-form button:hover {
@@ -60,48 +68,55 @@
   transform: scale(1.03);
 }
 
+/* === TASK LIST === */
 .task-list {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
+/* === TASK CARD === */
 .task-card {
-  background: white;
+  background: #ffffff;
   border-radius: 14px;
   padding: 20px 24px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
   border-left: 6px solid #bbb;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   animation: fadeInUp 0.4s ease-in-out;
+  position: relative;
 }
 
 .task-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
 }
 
+/* === PRIORITY COLORS === */
 .task-card.high {
   border-color: #e74c3c;
 }
+
 .task-card.medium {
   border-color: #f39c12;
 }
+
 .task-card.low {
   border-color: #27ae60;
 }
 
 .task-card.completed {
-  background-color: #d4edda;
-  border-left: 5px solid green;
-  opacity: 0.9;
+  background-color: #eefaf0;
+  border-left: 6px solid #2ecc71;
+  opacity: 0.95;
 }
 
+/* === CARD HEADER === */
 .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .task-priority {
@@ -113,16 +128,22 @@
 
 .task-deadline {
   font-size: 13px;
-  color: #666;
-  background-color: #eaf0ff;
+  color: #555;
+  background-color: #f1f4ff;
   padding: 4px 10px;
   border-radius: 8px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
+/* === ACTION BUTTONS === */
 .task-actions {
-  margin-top: 10px;
+  margin-top: 12px;
   display: flex;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 .task-actions button {
@@ -137,22 +158,30 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
 .task-actions button:hover {
   background-color: #d0d6ff;
+  transform: translateY(-1px);
 }
 
+.task-actions svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* === DISABLED BUTTON === */
 .disabled-btn {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
+/* === DASHBOARD === */
 .admin-dashboard {
   display: flex;
   height: 100vh;
-  background-color: #f7f6fb;
+  background-color: #ffffff; /* also pure white here */
 }
 
 .main-section {
@@ -162,7 +191,7 @@
   overflow-y: auto;
 }
 
-/* Animations */
+/* === ANIMATIONS === */
 @keyframes fadeInSlide {
   from {
     opacity: 0;
@@ -182,5 +211,22 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .assign-form {
+    flex-direction: column;
+  }
+
+  .assign-form input,
+  .assign-form select {
+    width: 100%;
+  }
+
+  .assign-form button {
+    width: 100%;
+    justify-content: center;
   }
 }

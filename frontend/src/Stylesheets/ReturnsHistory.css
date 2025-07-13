@@ -1,17 +1,17 @@
-/* ReturnsHistory.css */
-
+/* === MAIN CONTAINER === */
 .returns-history-container {
   padding: 30px 40px;
-  background: linear-gradient(135deg, #f7f9fc, #eef2f5);
+  background: linear-gradient(135deg, #f8fafc, #eef2f7);
   flex: 1;
   overflow-y: auto;
   border-radius: 12px;
   animation: fadeInSlide 0.5s ease-in-out;
+  font-family: 'Segoe UI', sans-serif;
 }
 
 .returns-history-container h2 {
   font-size: 26px;
-  color: #2f3542;
+  color: #1f2937;
   margin-bottom: 24px;
   font-weight: 700;
   display: flex;
@@ -19,40 +19,44 @@
   gap: 10px;
 }
 
+/* === RETURN LIST === */
 .return-history-list {
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
 
+/* === RETURN CARD === */
 .return-history-card {
   background: #ffffff;
   border-radius: 16px;
-  padding: 22px 26px;
+  padding: 24px 28px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-  border-left: 6px solid #ccc;
+  border-left: 6px solid #cbd5e1;
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
   animation: fadeInUp 0.4s ease-in-out;
   position: relative;
 }
 
 .return-history-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.1);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
 }
 
+/* === BORDER COLORS BASED ON STATUS === */
 .return-history-card.approved {
-  border-color: #2ecc71;
+  border-color: #16a34a;
 }
 
 .return-history-card.rejected {
-  border-color: #e74c3c;
+  border-color: #dc2626;
 }
 
 .return-history-card.pending {
-  border-color: #f39c12;
+  border-color: #f59e0b;
 }
 
+/* === CARD HEADER === */
 .card-header {
   display: flex;
   justify-content: space-between;
@@ -62,46 +66,56 @@
 
 .request-id {
   font-size: 14px;
-  color: #666;
+  color: #64748b;
   font-weight: 600;
 }
 
+/* === STATUS BADGE === */
 .status-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  border-radius: 20px;
+  border-radius: 9999px;
   font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
   color: #fff;
-  animation: pulse 2s infinite;
-  box-shadow: 0 0 0px rgba(0, 0, 0, 0.05);
+  letter-spacing: 0.5px;
+  animation: pulse 2.2s infinite;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease;
 }
 
+.status-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* === STATUS COLORS === */
 .status-badge.approved {
-  background-color: #2ecc71;
+  background-color: #22c55e;
 }
 
 .status-badge.rejected {
-  background-color: #e74c3c;
+  background-color: #ef4444;
 }
 
 .status-badge.pending {
-  background-color: #f39c12;
+  background-color: #fbbf24;
 }
 
+/* === RETURN DETAILS TEXT === */
 .return-history-card p {
   margin: 6px 0;
   font-size: 15px;
-  color: #444;
-  line-height: 1.4;
+  color: #374151;
+  line-height: 1.5;
 }
 
+/* === EMPTY / ERROR STATE === */
 .error {
-  color: #e74c3c;
+  color: #dc2626;
   font-weight: 500;
   margin-top: 10px;
   text-align: center;
@@ -113,9 +127,10 @@
   font-size: 1.1rem;
   color: #888;
   margin-top: 40px;
+  animation: fadeInSlide 0.4s ease-in-out;
 }
 
-/* === Animations === */
+/* === ANIMATIONS === */
 @keyframes fadeInSlide {
   from {
     opacity: 0;
@@ -128,11 +143,11 @@
 }
 
 @keyframes fadeInUp {
-  0% {
+  from {
     opacity: 0;
     transform: translateY(12px);
   }
-  100% {
+  to {
     opacity: 1;
     transform: translateY(0);
   }
@@ -143,18 +158,18 @@
     transform: scale(1);
   }
   50% {
-    transform: scale(1.05);
+    transform: scale(1.04);
   }
 }
 
-/* === Responsive === */
+/* === RESPONSIVE === */
 @media (max-width: 600px) {
   .returns-history-container {
     padding: 20px;
   }
 
   .return-history-card {
-    padding: 18px 20px;
+    padding: 20px;
   }
 
   .returns-history-container h2 {
@@ -163,6 +178,6 @@
 
   .status-badge {
     font-size: 12px;
-    padding: 5px 12px;
+    padding: 5px 10px;
   }
 }
