@@ -195,25 +195,15 @@ const StoreReport = () => {
 
       {/* Download Section */}
       <div className="lower-section">
-        <div className="saving-goals">
-          <h3>Download Sales Report</h3>
-          <button className="download-btn" onClick={handleDownload}>
-            Download CSV
-          </button>
-          <select
-            className="date-filter"
-            value={selectedRange}
-            onChange={(e) => setSelectedRange(e.target.value)}
-          >
-            <option>This Month</option>
-            <option>Last 7 Days</option>
-            <option>Today</option>
-          </select>
-        </div>
+
+        <h3>Download Sales Report</h3>
+        <button className="download-btn" onClick={handleDownload}>
+          Download CSV
+        </button>
       </div>
     </div>
   );
-};
+};  
 
 export default StoreReport;
 

@@ -144,7 +144,6 @@
 // export default ReturnRequests;
 
 
-
 import React, { useEffect, useState } from 'react';
 import ManagerSidePanel from '../Components/ManagerSidePanel';
 import Header from '../Components/Header';
@@ -164,10 +163,25 @@ const ReturnRequests = () => {
   const [productsByCategory, setProductsByCategory] = useState({});
   const [loading, setLoading] = useState(true);
 
+  // useEffect(() => {
+  //   const fetchProducts = async () => {
+  //     try {
+  //       const res = await axios.get("http://localhost:5000/api/products");
+  //       setProductsByCategory(res.data);
+  //       setLoading(false);
+  //     } catch (err) {
+  //       console.error("❌ Failed to fetch products", err);
+  //       alert("Error fetching products");
+  //     }
+  //   };
+
+  //   fetchProducts();
+  // }, []);
+
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/products");
+        const res = await axios.get("http://localhost:5000/api/products/returns-request", { withCredentials: true });
         setProductsByCategory(res.data);
         setLoading(false);
       } catch (err) {
@@ -178,6 +192,7 @@ const ReturnRequests = () => {
 
     fetchProducts();
   }, []);
+
 
   const categories = Object.keys(productsByCategory);
 

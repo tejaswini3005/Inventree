@@ -131,39 +131,43 @@ import '../Stylesheets/PlaceOrder.css';
 const PlaceOrder = () => {
   const [orders, setOrders] = useState([{ category: '', modelName: '', quantity: '' }]);
   const [productsByCategory, setProductsByCategory] = useState({});
-  const [user, setUser] = useState(null); // ⬅️ logged-in user details
+  const [user, setUser] = useState(null); 
   const [totalCost, setTotalCost] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // 🔄 Fetch products and user info on load
- // In PlaceOrder.js
-useEffect(() => {
-  const fetchData = async () => {
-    try {
-      const productsRes = await axios.get('http://localhost:5000/api/products');
-      setProductsByCategory(productsRes.data);
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const productsRes = await axios.get('http://localhost:5000/api/products', {
+          withCredentials: true
+        });
+        setProductsByCategory(productsRes.data.grouped);
+        setUser(productsRes.data.user);
 
-      // 🔁 Replace this line:
-      // const userRes = await axios.get('http://localhost:5000/api/users/profile');
-      // setUser(userRes.data);
 
-      // 🔁 With mocked user data:
-      setUser({
-        _id: "64f7f7c123456789abcdef12",
-        storeId: "64f7f8b123456789abcdef99",
-        address: "COEP Pune, Shivajinagar"
-      });
+        // 🔁 Replace this line:
+        // const userRes = await axios.get('http://localhost:5000/api/users/profile');
+        // setUser(userRes.data);
 
-    } catch (err) {
-      console.error("❌ Fetch error:", err);
-      alert("Error loading initial data.");
-    }
-  };
+        // 🔁 With mocked user data:
+        // setUser({
+        //   _id: "64f7f7c123456789abcdef12",
+        //   storeId: "64f7f8b123456789abcdef99",
+        //   address: "COEP Pune, Shivajinagar"
+        // });
 
-  fetchData();
-}, []);
+      } catch (err) {
+        console.error("❌ Fetch error:", err);
+        alert("Error loading initial data.");
+      }
+    };
 
-  const categories = Object.keys(productsByCategory);
+    fetchData();
+  }, []);
+
+  // const categories = Object.keys(productsByCategory);
+  const categories = productsByCategory ? Object.keys(productsByCategory) : [];
+
 
   const handleChange = (index, field, value) => {
     const updated = [...orders];

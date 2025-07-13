@@ -8,9 +8,12 @@ import InventoryModel from '../models/InventoryModel.js';
 import StoreModel from '../models/StoreModel.js';
 import PendingStoreRequest from '../models/PendingStoreRequest.js';
 import StoreManagerModel from '../models/StoreManagerModel.js';
+import StaffModel from '../models/StaffModel.js';
 
 const router = express.Router();
-
+/**
+ * The route for basic login for admin.
+ */
 router.post("/login", async (req, res) => {
   try {
     const { username, password } = req.body;
@@ -45,6 +48,9 @@ router.post("/login", async (req, res) => {
   }
 });
 
+/**
+ * The route for change password for admin.
+ */
 router.post("/changepassword", AdminAuth, async (req, res) => {
   try {
     const { oldpassword, newpassword } = req.body;
@@ -70,6 +76,9 @@ router.post("/changepassword", AdminAuth, async (req, res) => {
   }
 });
 
+/**
+ * Get all the distinct categories for the inventory products 
+*/
 router.get("/categories", AdminAuth, async (req, res) => {
   try {
     const categories = await ProductModel.distinct("category");
@@ -107,6 +116,9 @@ router.get("/categories", AdminAuth, async (req, res) => {
   }
 });
 
+/**
+ * Get all the store info 
+ */
 router.get('/stores', AdminAuth, async (req, res) => {
   try {
     const stores = await StoreModel.find().populate('manager', 'name email username PhoneNo');
@@ -117,6 +129,9 @@ router.get('/stores', AdminAuth, async (req, res) => {
   }
 });
 
+/**
+ * Get all the pending store requests - from the pending store model. 
+ */
 router.get('/pending-store-requests', AdminAuth, async (req, res) => {
   try {
     const pending = await PendingStoreRequest.find();
@@ -127,6 +142,9 @@ router.get('/pending-store-requests', AdminAuth, async (req, res) => {
   }
 });
 
+/**
+ * Route to edit the store data from the admin end 
+ */
 router.put('/edit-store/:id', async (req, res) => {
   try {
     const storeId = req.params.id;
@@ -254,9 +272,9 @@ router.delete('/delete-store/:id', async (req, res) => {
     if (!store) return res.status(404).json({ message: 'Store not found' });
 
     if (store.manager) {
+      await StaffModel.deleteMany({ storeid: store._id });
       await StoreManagerModel.findByIdAndDelete(store.manager);
     }
-
     await StoreModel.findByIdAndDelete(storeId);
 
     res.status(200).json({ message: '✅ Store and manager deleted successfully' });
@@ -266,6 +284,9 @@ router.delete('/delete-store/:id', async (req, res) => {
   }
 });
 
+/**
+ * Routes for store request actions 
+ */
 router.post('/approve-store-request/:id', async (req, res) => {
   try {
     const request = await PendingStoreRequest.findById(req.params.id);
