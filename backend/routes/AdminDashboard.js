@@ -3,10 +3,12 @@ import ProductModel from '../models/ProductModel.js';
 import OrderModel from '../models/OrderModel.js';
 import StaffModel from '../models/StaffModel.js';
 import StoreModel from '../models/StoreModel.js';
+import InventoryModel from '../models/InventoryModel.js';
+import { AdminAuth } from '../middlewares/AdminAuth.js';
 
 const router = express.Router();
 
-router.get('/dashboard-stats', async (req, res) => {
+router.get('/dashboard-stats', AdminAuth, async (req, res) => {
   try {
     const totalProducts = await ProductModel.countDocuments();
     const totalOrders = await OrderModel.countDocuments();
@@ -52,6 +54,31 @@ router.get('/dashboard-stats', async (req, res) => {
       };
     });
 
+    const inventory = await InventoryModel.find().lean();
+
+    let lowStockProducts = [];
+    inventory.forEach(inv => {
+      const lowStock = inv.products.filter(p => p.status === 'LOW_STOCK');
+      lowStock.forEach(p => {
+        lowStockProducts.push({
+          modelId: p.modelName,
+          quantity: p.quantity,
+          category: p.category
+        });
+      });
+    });
+
+    const populatedProducts = await Promise.all(
+      lowStockProducts.map(async (p) => {
+        const product = await ProductModel.findById(p.modelId).select('modelName');
+        return {
+          modelName: product?.modelName || 'Unknown',
+          quantity: p.quantity,
+          category: p.category || 'Uncategorized'
+        };
+      })
+    );
+
     res.status(200).json({
       totalProducts,
       totalOrders,
@@ -69,6 +96,7 @@ router.get('/dashboard-stats', async (req, res) => {
       })),
       categoryDistribution,
       monthlyOrders: formattedMonthlyOrders,
+      lowStockProducts: populatedProducts
     });
   } catch (err) {
     console.error('❌ Dashboard stats fetch error:', err);

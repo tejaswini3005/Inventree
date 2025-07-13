@@ -14,7 +14,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-
+import { DollarSign, ShoppingCart, PackageCheck, Download } from "lucide-react";
 const COLORS = ["#4e73df", "#1cc88a", "#f6c23e", "#e74a3b", "#36b9cc"];
 
 const SalesReport = () => {
@@ -113,7 +113,7 @@ const SalesReport = () => {
         <Header />
         <div className="dashboard-content">
           {/* Summary Cards */}
-          <div className="summary-cards">
+          {/* <div className="summary-cards">
             <div className="card">
               <div className="card-title">Total Sales</div>
               <div className="card-value">₹{data.totalSales.toLocaleString()}</div>
@@ -126,7 +126,38 @@ const SalesReport = () => {
               <div className="card-title">Sold Products</div>
               <div className="card-value">{data.totalSoldProducts}</div>
             </div>
+          </div> */}
+
+          <div className="summary-cards">
+            <div className="card">
+              <div className="card-icon">
+                <DollarSign size={24} color="#4e73df" />
+              </div>
+              <div className="card-content">
+                <div className="card-title">Total Sales</div>
+                <div className="card-value">₹{data.totalSales.toLocaleString()}</div>
+              </div>
+            </div>
+            <div className="card">
+              <div className="card-icon">
+                <ShoppingCart size={24} color="#1cc88a" />
+              </div>
+              <div className="card-content">
+                <div className="card-title">Total Orders</div>
+                <div className="card-value">{data.totalOrders}</div>
+              </div>
+            </div>
+            <div className="card">
+              <div className="card-icon">
+                <PackageCheck size={24} color="#f6c23e" />
+              </div>
+              <div className="card-content">
+                <div className="card-title">Sold Products</div>
+                <div className="card-value">{data.totalSoldProducts}</div>
+              </div>
+            </div>
           </div>
+
 
           {/* Charts Section */}
           <div className="charts-section">
@@ -169,7 +200,7 @@ const SalesReport = () => {
           </div>
 
           {/* Report Controls */}
-          <div className="lower-section">
+          {/* <div className="lower-section">
             <div className="saving-goals">
               <h3>Download Report</h3>
               <button className="download-btn" onClick={downloadCSV}>
@@ -181,7 +212,32 @@ const SalesReport = () => {
                 <option>This Month</option>
               </select>
             </div>
+          </div> */}
+
+
+          <div className="lower-section">
+            <div className="saving-goals">
+              <h3>Download Report</h3>
+              <div className="download-controls">
+                <select
+                  className="date-filter"
+                  value={selectedRange}
+                  onChange={handleDateChange}
+                >
+                  <option>Today</option>
+                  <option>Last 7 Days</option>
+                  <option>This Month</option>
+                </select>
+
+                <button className="download-btn" onClick={downloadCSV}>
+                  <Download size={16} style={{ marginRight: "6px" }} />
+                  Download CSV
+                </button>
+
+              </div>
+            </div>
           </div>
+
         </div>
       </div>
     </div>

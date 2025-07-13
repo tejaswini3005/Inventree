@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import '../Stylesheets/StoresPanel.css';
 import { useNavigate } from 'react-router-dom';
+import {
+  MapPin, User2, Mail, Phone, Edit2, Trash2, CheckCircle2, XCircle
+} from 'lucide-react';
 
 const StoresPanel = () => {
   const [stores, setStores] = useState([]);
@@ -19,10 +22,10 @@ const StoresPanel = () => {
   const fetchStores = async () => {
     try {
       const res = await axios.get('http://localhost:5000/admin/stores', {
-        withCredentials : true
+        withCredentials: true
       });
 
-      if(res.status === 404 || res.status != 200) {
+      if (res.status === 404 || res.status != 200) {
         alert("Please login first");
         navigate("/");
       }
@@ -39,10 +42,10 @@ const StoresPanel = () => {
   const fetchPendingRequests = async () => {
     try {
       const res = await axios.get('http://localhost:5000/admin/pending-store-requests', {
-        withCredentials : true
+        withCredentials: true
       });
 
-      if(res.status !== 200) {
+      if (res.status !== 200) {
         alert("you need to login first");
         navigate("/");
       }
@@ -145,7 +148,7 @@ const StoresPanel = () => {
         </select>
       </div>
 
-      {loading ? (
+      {/* {loading ? (
         <p>Loading stores...</p>
       ) : error ? (
         <p className="error-msg">{error}</p>
@@ -174,10 +177,11 @@ const StoresPanel = () => {
           {stores.map((store) => (
             <div className="product-card" key={store._id}>
               <h4>{store.name}</h4>
-              <p><strong>Address:</strong> {store.address}</p>
-              <p><strong>Manager:</strong> {store.manager?.name || 'Not Assigned'}</p>
-              <p><strong>Email:</strong> {store.manager?.email || '—'}</p>
-              <p><strong>Username:</strong> {store.manager?.username || '—'}</p>
+              <p><MapPin size={14} /> <strong>Address:</strong> {store.address}</p>
+              <p><User2 size={14} /> <strong>Manager:</strong> {store.manager?.name || 'Not Assigned'}</p>
+              <p><Mail size={14} /> <strong>Email:</strong> {store.manager?.email || '—'}</p>
+              <p><User2 size={14} /> <strong>Username:</strong> {store.manager?.username || '—'}</p>
+
               <div className="store-actions">
                 <button onClick={() => handleEdit(store)}>Edit</button>
                 <button onClick={() => handleDelete(store._id)}>Delete</button>
@@ -196,6 +200,63 @@ const StoresPanel = () => {
             <div className="store-actions">
               <button onClick={() => handleEdit(selectedStore)}>Edit</button>
               <button onClick={() => handleDelete(selectedStore._id)}>Delete</button>
+            </div>
+          </div>
+        </div>
+      )} */}
+
+
+      {loading ? (
+        <p>Loading stores...</p>
+      ) : error ? (
+        <p className="error-msg">{error}</p>
+      ) : selectedStoreId === 'pending' ? (
+        <div className="product-grid">
+          {pendingRequests.length === 0 ? (
+            <p>No pending store requests.</p>
+          ) : (
+            pendingRequests.map((request) => (
+              <div className="product-card" key={request._id}>
+                <h4 title={request.storeName}>{request.storeName}</h4>
+                <p><MapPin size={14} /> <strong>Address:</strong> <span title={request.storeAddress}>{request.storeAddress}</span></p>
+                <p><User2 size={14} /> <strong>Manager:</strong> {request.managerName}</p>
+                <p><Mail size={14} /> <strong>Email:</strong> {request.email}</p>
+                <p><Phone size={14} /> <strong>Phone:</strong> {request.phone}</p>
+                <div className="store-actions">
+                  <button onClick={() => handleApproveRequest(request._id)}><CheckCircle2 size={16} /> Approve</button>
+                  <button onClick={() => handleDeleteRequest(request._id)}><Trash2 size={16} /> Delete</button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      ) : selectedStoreId === 'all' ? (
+        <div className="product-grid">
+          {stores.map((store) => (
+            <div className="product-card" key={store._id}>
+              <h4 title={store.name}> {store.name}</h4>
+              <p><MapPin size={14} /> <strong>Address:</strong> <span title={store.address}>{store.address}</span></p>
+              <p><User2 size={14} /> <strong>Manager:</strong> {store.manager?.name || 'Not Assigned'}</p>
+              <p><Mail size={14} /> <strong>Email:</strong> {store.manager?.email || '—'}</p>
+              <p><User2 size={14} /> <strong>Username:</strong> {store.manager?.username || '—'}</p>
+              <div className="store-actions">
+                <button onClick={() => handleEdit(store)}><Edit2 size={16} /> Edit</button>
+                <button onClick={() => handleDelete(store._id)}><Trash2 size={16} /> Delete</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="product-grid">
+          <div className="product-card">
+            <h4 title={selectedStore?.name}>{selectedStore?.name}</h4>
+            <p><MapPin size={14} /> <strong>Address:</strong> <span title={selectedStore?.address}>{selectedStore?.address}</span></p>
+            <p><User2 size={14} /> <strong>Manager:</strong> {selectedStore?.manager?.name || 'Not Assigned'}</p>
+            <p><Mail size={14} /> <strong>Email:</strong> {selectedStore?.manager?.email || '—'}</p>
+            <p><User2 size={14} /> <strong>Username:</strong> {selectedStore?.manager?.username || '—'}</p>
+            <div className="store-actions">
+              <button onClick={() => handleEdit(selectedStore)}><Edit2 size={16} /> Edit</button>
+              <button onClick={() => handleDelete(selectedStore._id)}><Trash2 size={16} /> Delete</button>
             </div>
           </div>
         </div>

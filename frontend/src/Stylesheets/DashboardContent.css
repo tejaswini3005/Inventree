@@ -162,6 +162,7 @@
     opacity: 0;
     transform: translateY(15px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -174,8 +175,26 @@
 
 /* === RESPONSIVE ADJUSTMENTS === */
 @media (max-width: 1024px) {
+
   .charts-section,
   .lower-section {
     grid-template-columns: 1fr;
   }
+}
+
+
+.low-stock-section {
+  margin-top: 2rem;
+}
+
+.warning-text {
+  color: #f6c23e;
+  /* yellow */
+  font-weight: bold;
+}
+
+.danger-text {
+  color: #e74a3b;
+  /* red */
+  font-weight: bold;
 }

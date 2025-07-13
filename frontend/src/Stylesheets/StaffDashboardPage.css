@@ -46,19 +46,13 @@
 .dashboard-card h3 {
   font-size: 18px;
   font-weight: 600;
-  color: #444;
   margin-bottom: 14px;
   border-bottom: 1px solid #eee;
   padding-bottom: 6px;
   display: flex;
   align-items: center;
-  gap: 8px;
-}
-
-.dashboard-card h3::before {
-  content: '📌';
-  font-size: 18px;
-  display: inline-block;
+  gap: 10px;
+  color: #3c3c60;
 }
 
 .dashboard-card ul {
@@ -74,13 +68,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  transition: all 0.25s ease;
+  padding: 6px 8px;
+  border-radius: 8px;
+  animation: fadeItem 0.4s ease-in;
+  transition: background-color 0.3s ease;
 }
 
 .dashboard-card li:hover {
-  background-color: #f7f9ff;
-  padding: 6px 10px;
-  border-radius: 8px;
+  background-color: #eef2ff;
 }
 
 .dashboard-card li.overdue {
@@ -96,19 +91,20 @@
 }
 
 .status {
-  color: #28a745;
   font-weight: 600;
   font-size: 13px;
 }
 
-.status.rejected {
-  color: red;
-  font-weight: bold;
+.status.green {
+  color: #28a745;
 }
 
-.status.approved {
-  color: #28a745;
-  font-weight: bold;
+.status.red {
+  color: red;
+}
+
+.status.orange {
+  color: #e69500;
 }
 
 .dashboard-card.rejected {
@@ -125,7 +121,7 @@
   margin-bottom: 10px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 14px;
 }
 
@@ -151,6 +147,9 @@
   cursor: pointer;
   font-weight: 600;
   font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   transition: background-color 0.3s ease, transform 0.2s ease;
 }
 
@@ -158,7 +157,7 @@
   background-color: #554dd2;
   transform: translateY(-1px);
 }
-/* Icon-text alignment inside li */
+
 .icon-text {
   display: flex;
   align-items: center;
@@ -168,7 +167,6 @@
   font-size: 14px;
 }
 
-/* Customize Inventory Card for contrast */
 .dashboard-card.inventory {
   background: #f9faff;
   border-left: 5px solid #6c63ff;
@@ -180,50 +178,27 @@
   box-shadow: 0 10px 24px rgba(108, 99, 255, 0.15);
 }
 
-/* Stronger hover for list items */
 .dashboard-card.inventory li:hover {
   background: rgba(108, 99, 255, 0.07);
   transform: scale(1.02);
 }
 
-/* Add subtle indicator bullets if needed */
-.dashboard-card.inventory li::before {
-  content: "●";
-  color: #6c63ff;
-  font-size: 10px;
-  margin-right: 8px;
-  display: none; /* you can enable if needed */
-}
-
 @keyframes fadeInSlide {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeInCard {
-  from {
-    opacity: 0;
-    transform: scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.98); }
+  to   { opacity: 1; transform: scale(1); }
 }
 
 @keyframes fadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  0%   { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeItem {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
