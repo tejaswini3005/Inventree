@@ -7,6 +7,10 @@ const AdminSchema = new mongoose.Schema({
 
     password : {
         type : String
+    },
+
+    email : {
+        type : String
     }
 });
 

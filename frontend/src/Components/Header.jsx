@@ -15,7 +15,7 @@ const Header = (props) => {
         </Link>
         <div className="profile">
           <div className="details">
-            <span>Taylor Swift </span>
+            <span>Mehadia Sales</span>
           </div>
         </div>
         <Link to="/logs">
