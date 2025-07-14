@@ -291,7 +291,7 @@ const StaffRequests = () => {
       <div className="main-section">
         <Header staff={true} />
         <div className="return-wrapper">
-          <div className="return-form-card fade-in">
+          <div className="return-request-form fade-in">
             <h2 className="return-form-title">
               <Boxes size={22} style={{ marginRight: '8px' }} />
               Return Item Request

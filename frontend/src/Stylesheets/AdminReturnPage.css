@@ -120,18 +120,15 @@
 }
 
 .badge.pending {
-  background: #fff7ed;
-  color: #f97316;
+  color: white;
 }
 
 .badge.approved {
-  background: #ecfdf5;
-  color: #10b981;
+  color: white;
 }
 
 .badge.rejected {
-  background: #fef2f2;
-  color: #ef4444;
+  color: white;
 }
 
 /* Action Buttons */
