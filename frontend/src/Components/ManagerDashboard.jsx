@@ -120,12 +120,12 @@ const ManagerDashboard = () => {
       <div className="dashboard-stats">
         <StatCard
           label="Total Sales"
-          value={`$${data.totalSales.toLocaleString()}`}
+          value={`₹${data.totalSales.toLocaleString()}`}
           icon={<ShoppingCart />}
         />
         <StatCard
           label="Inventory Value"
-          value={`$${data.inventoryValue.toLocaleString()}`}
+          value={`₹${data.inventoryValue.toLocaleString()}`}
           icon={<PackageSearch />}
         />
         <StatCard
